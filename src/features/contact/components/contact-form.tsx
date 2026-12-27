@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
-import { m, useReducedMotion } from "framer-motion";
+import { useActionState, useEffect, useRef, useState } from "react";
+import { Check, Loader2, Send } from "lucide-react";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { toast } from "sonner";
 
 import { submitContact } from "../actions/contact";
@@ -27,6 +28,8 @@ export function ContactForm({
 		submitContact,
 		initialContactState,
 	);
+	const [dismissedSuccessState, setDismissedSuccessState] =
+		useState(initialContactState);
 	const reduced = useReducedMotion();
 	const rootRef = useRef<HTMLDivElement>(null);
 	const mountedAtRef = useRef<HTMLInputElement>(null);
@@ -61,6 +64,14 @@ export function ContactForm({
 		const detail = state.formError ?? Object.values(state.errors ?? {})[0];
 		if (detail) toast.error(dict.errorGeneric, { description: detail });
 	}, [dict.errorGeneric, dict.successBody, dict.successTitle, locale, state]);
+
+	useEffect(() => {
+		if (!state.ok) return;
+		const timer = window.setTimeout(() => {
+			setDismissedSuccessState(state);
+		}, 2600);
+		return () => window.clearTimeout(timer);
+	}, [state]);
 
 	useEffect(() => {
 		let highlightTimer: number | undefined;
@@ -183,42 +194,78 @@ export function ContactForm({
 				) : null}
 
 				<div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-					<Button
-						type="submit"
-						disabled={pending}
-						className="relative shrink-0 overflow-hidden sm:px-7"
-					>
-						<span className="relative z-10">
-							{pending ? dict.sending : dict.submit}
-						</span>
-						<m.span
-							aria-hidden
-							initial={false}
-							animate={
-								!pending
-									? { scaleX: 0 }
-									: reduced
-										? { scaleX: 1 }
-										: { scaleX: [0.08, 1, 0.08] }
-							}
-							transition={
-								pending && !reduced
-									? { duration: 1.4, ease: MOTION_EASE, repeat: Infinity }
-									: { duration: 0.25, ease: MOTION_EASE }
-							}
-							className="bg-accent-fill absolute inset-x-0 bottom-0 block h-0.5 origin-left"
-						/>
-					</Button>
+					{(() => {
+						const status = pending
+							? "sending"
+							: state.ok && dismissedSuccessState !== state
+								? "success"
+								: "idle";
+
+						return (
+							<Button
+								type="submit"
+								disabled={pending}
+								aria-live="polite"
+								className="relative min-w-[216px] shrink-0 overflow-hidden sm:px-7"
+							>
+								<AnimatePresence mode="wait" initial={false}>
+									<m.span
+										key={status}
+										initial={
+											reduced ? { opacity: 0 } : { opacity: 0, y: 12 }
+										}
+										animate={{ opacity: 1, y: 0 }}
+										exit={
+											reduced ? { opacity: 0 } : { opacity: 0, y: -12 }
+										}
+										transition={{ duration: 0.22, ease: MOTION_EASE }}
+										className="relative z-10 inline-flex items-center gap-2"
+									>
+										{status === "idle" ? (
+											<>
+												<Send aria-hidden size={14} strokeWidth={1.75} />
+												<span>{dict.submit}</span>
+											</>
+										) : null}
+
+										{status === "sending" ? (
+											<>
+												<Loader2
+													aria-hidden
+													size={14}
+													strokeWidth={1.75}
+													className="animate-spin"
+												/>
+												<span>{dict.sending}</span>
+											</>
+										) : null}
+
+										{status === "success" ? (
+											<>
+												<m.span
+													initial={reduced ? false : { scale: 0.6 }}
+													animate={{ scale: 1 }}
+													transition={{
+														type: "spring",
+														stiffness: 420,
+														damping: 22,
+													}}
+													className="inline-flex"
+												>
+													<Check aria-hidden size={15} strokeWidth={2.25} />
+												</m.span>
+												<span>{dict.successTitle}</span>
+											</>
+										) : null}
+									</m.span>
+								</AnimatePresence>
+							</Button>
+						);
+					})()}
 					<p className="text-meta text-text-dim max-w-[34ch]">
 						{dict.privacyNote}
 					</p>
 				</div>
-				<p
-					className={pending ? "u-label text-text-dim" : "sr-only"}
-					aria-live="polite"
-				>
-					{pending ? dict.sendingHint : ""}
-				</p>
 			</form>
 		</div>
 	);

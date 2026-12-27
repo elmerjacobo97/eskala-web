@@ -4,9 +4,9 @@ import { useMemo, useState } from "react";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
+import { SegmentedTabs } from "@/shared/components/ui/segmented-tabs";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionary";
-import { cn } from "@/shared/lib/cn";
 import { MOTION_EASE } from "@/shared/lib/motion";
 import type { GithubActivityData } from "../services/github";
 import { GithubContributionChart } from "./github-contribution-chart";
@@ -73,32 +73,15 @@ export function GithubActivityPanel({
 					</p>
 				</div>
 
-				<div
-					role="tablist"
-					aria-label={dict.label}
-					className="border-rule bg-surface inline-flex rounded-lg border p-1"
-				>
-					{(["trend", "calendar"] as const).map((tabKey) => {
-						const selected = view === tabKey;
-						return (
-							<button
-								key={tabKey}
-								type="button"
-								role="tab"
-								aria-selected={selected}
-								onClick={() => setView(tabKey)}
-								className={cn(
-									"u-meta cursor-pointer rounded-md px-3.5 py-2 transition-colors duration-200",
-									selected
-										? "bg-accent-fill text-on-accent"
-										: "text-text-dim hover:text-text",
-								)}
-							>
-								{dict.tabs[tabKey]}
-							</button>
-						);
-					})}
-				</div>
+				<SegmentedTabs
+					ariaLabel={dict.label}
+					value={view}
+					onChange={setView}
+					items={[
+						{ id: "trend", label: dict.tabs.trend },
+						{ id: "calendar", label: dict.tabs.calendar },
+					]}
+				/>
 			</div>
 
 			<dl className="border-rule bg-surface divide-rule mt-6 grid grid-cols-2 divide-y overflow-hidden rounded-xl border sm:grid-cols-4 sm:divide-x sm:divide-y-0">

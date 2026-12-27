@@ -5,6 +5,7 @@ import { t } from "@/shared/i18n/t";
 import { Reveal } from "@/shared/components/motion/reveal";
 import { Numeral } from "@/shared/components/ui/numeral";
 import { SectionHeader } from "@/shared/components/ui/section-header";
+import { SpotlightOverlay } from "@/shared/components/ui/spotlight-overlay";
 
 export function Process({
 	dict,
@@ -30,9 +31,10 @@ export function Process({
 							key={step.code}
 							as="article"
 							stepIndex={index}
-							className="border-rule bg-surface-inset hover:border-rule-strong flex flex-col justify-between rounded-2xl border p-6 transition-colors duration-250 sm:p-8 lg:p-10"
+							className="border-rule bg-surface-inset hover:border-rule-strong relative flex flex-col justify-between overflow-hidden rounded-2xl border p-6 transition-colors duration-250 sm:p-8 lg:p-10"
 						>
-							<div className="flex items-start justify-between gap-4">
+							<SpotlightOverlay />
+							<div className="relative z-10 flex items-start justify-between gap-4">
 								<Numeral className="!text-[clamp(2.75rem,5vw,4.75rem)] leading-none text-transparent [-webkit-text-stroke:1px_var(--color-accent-fill)]">
 									{step.code}
 								</Numeral>
@@ -42,7 +44,7 @@ export function Process({
 								</p>
 							</div>
 
-							<div className="mt-10">
+							<div className="relative z-10 mt-10">
 								<h3 className="text-h2 u-wide">{t(step.title, locale)}</h3>
 								<p className="text-body text-text-secondary mt-4 max-w-[46ch]">
 									{t(step.body, locale)}

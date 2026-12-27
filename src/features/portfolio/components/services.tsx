@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { m, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, ChevronDown } from "lucide-react";
 
@@ -14,7 +14,15 @@ import { MOTION_EASE, prefersReducedMotion } from "@/shared/lib/motion";
 import { Reveal } from "@/shared/components/motion/reveal";
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
 import { SectionHeader } from "@/shared/components/ui/section-header";
+import { SpotlightOverlay } from "@/shared/components/ui/spotlight-overlay";
 import { ServiceTimeline } from "./service-timeline";
+
+const SERVICE_SPRING = {
+	type: "spring",
+	stiffness: 360,
+	damping: 30,
+	mass: 0.85,
+} as const;
 
 export function Services({
 	dict,
@@ -25,6 +33,43 @@ export function Services({
 }) {
 	const [active, setActive] = useState(0);
 	const reduced = useReducedMotion();
+	const [indicator, setIndicator] = useState({
+		y: 0,
+		height: 0,
+		hasMeasured: false,
+	});
+
+	const listRef = useRef<HTMLDivElement>(null);
+	const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+	const measure = useCallback(
+		(animate: boolean) => {
+			const list = listRef.current;
+			const btn = buttonRefs.current[active];
+			if (!list || !btn) return;
+			const listRect = list.getBoundingClientRect();
+			const btnRect = btn.getBoundingClientRect();
+			setIndicator({
+				y: btnRect.top - listRect.top,
+				height: btnRect.height,
+				hasMeasured: animate,
+			});
+		},
+		[active],
+	);
+
+	useLayoutEffect(() => {
+		measure(indicator.height > 0);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [measure]);
+
+	useEffect(() => {
+		const node = listRef.current;
+		if (!node) return;
+		const ro = new ResizeObserver(() => measure(false));
+		ro.observe(node);
+		return () => ro.disconnect();
+	}, [measure]);
 
 	const handleQuote = (
 		event: React.MouseEvent<HTMLAnchorElement>,
@@ -66,15 +111,32 @@ export function Services({
 				className="grid-page mt-12 items-start gap-y-4 md:mt-16 lg:items-stretch"
 			>
 				<div className="border-rule bg-surface-inset col-span-12 flex flex-col justify-between gap-8 rounded-2xl border p-6 sm:p-8 lg:col-span-5 lg:p-10">
-					<div className="flex flex-col gap-1.5">
+					<div ref={listRef} className="relative flex flex-col gap-1.5">
+					{indicator.height > 0 ? (
+						<m.span
+							aria-hidden
+							initial={false}
+							animate={{ y: indicator.y, height: indicator.height }}
+							transition={
+								reduced || !indicator.hasMeasured
+									? { duration: 0 }
+									: SERVICE_SPRING
+							}
+							className="bg-surface-raised border-rule-strong pointer-events-none absolute inset-x-0 top-0 z-0 hidden rounded-xl border shadow-xs lg:block"
+						/>
+					) : null}
+
 					{services.map((service, index) => {
 						const selected = index === active;
 						const mobilePanelId = `service-panel-${service.code}-mobile`;
 						const desktopPanelId = `service-panel-${service.code}-desktop`;
 
 						return (
-							<div key={service.code} className="flex flex-col">
+							<div key={service.code} className="relative z-10 flex flex-col">
 								<button
+									ref={(el) => {
+										buttonRefs.current[index] = el;
+									}}
 									id={`service-button-${service.code}`}
 									type="button"
 									aria-expanded={selected}
@@ -83,7 +145,9 @@ export function Services({
 									className={cn(
 										"group grid w-full cursor-pointer grid-cols-[2.25rem_1fr_auto] items-center gap-3.5 rounded-xl border px-4 py-4 text-left transition-[background-color,border-color,color] duration-250 ease-(--ease-motion) lg:py-4.5",
 										selected
-											? "bg-surface-raised border-rule-strong text-text shadow-xs"
+											? indicator.height > 0
+												? "bg-surface-raised border-rule-strong text-text shadow-xs lg:border-transparent lg:bg-transparent lg:shadow-none"
+												: "bg-surface-raised border-rule-strong text-text shadow-xs"
 											: "border-transparent text-text-secondary hover:bg-surface/75 hover:text-text",
 									)}
 								>
@@ -172,7 +236,8 @@ export function Services({
 					</div>
 				</div>
 
-				<div className="surface-sheen border-rule bg-surface-inset relative col-span-12 hidden overflow-hidden rounded-2xl border lg:col-span-7 lg:grid">
+				<div className="border-rule bg-surface-inset relative col-span-12 hidden overflow-hidden rounded-2xl border lg:col-span-7 lg:grid">
+					<SpotlightOverlay size={400} />
 					{/* Every panel shares one grid cell, so the tallest sets a constant height. */}
 					{services.map((service, index) => {
 						const selected = index === active;
