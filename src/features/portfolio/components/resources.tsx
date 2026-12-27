@@ -1,4 +1,4 @@
-import { resources } from "../data/resources";
+import { pdfResources } from "../data/resources";
 import { ResourcesGrid } from "./resources-grid";
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import type { Locale } from "@/shared/i18n/config";
@@ -16,8 +16,8 @@ export function Resources({
 	dict: Dictionary["resources"];
 	locale: Locale;
 }) {
-	const preview = resources.slice(0, HOME_LIMIT);
-	const hasMore = resources.length > HOME_LIMIT;
+	const preview = pdfResources.slice(0, HOME_LIMIT);
+	const hasMore = pdfResources.length > HOME_LIMIT;
 
 	return (
 		<section
@@ -33,8 +33,17 @@ export function Resources({
 				<div className="col-span-12 lg:col-span-10 lg:col-start-2">
 					<ResourcesGrid resources={preview} locale={locale} dict={dict} />
 
-					{hasMore ? (
-						<div className="mt-10 flex justify-center">
+					<div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+						<ArrowLink
+							href={`/${locale}/resources/microinteractions`}
+							tone="action"
+							analyticsEvent="resource_view"
+							analyticsSource="home-microinteractions"
+							className="u-meta"
+						>
+							{dict.microinteractionsCta}
+						</ArrowLink>
+						{hasMore ? (
 							<ArrowLink
 								href={`/${locale}/resources`}
 								tone="outline"
@@ -44,8 +53,8 @@ export function Resources({
 							>
 								{dict.viewAllLabel}
 							</ArrowLink>
-						</div>
-					) : null}
+						) : null}
+					</div>
 				</div>
 			</div>
 		</section>

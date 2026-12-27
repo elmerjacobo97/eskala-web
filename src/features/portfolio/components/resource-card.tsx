@@ -1,13 +1,18 @@
 import { ViewTransition } from "react";
-import { BookOpen, Download, FileText } from "lucide-react";
+import { ArrowUpRight, BookOpen, Download, FileText, Sparkles } from "lucide-react";
 
-import { resourceCategory, type Resource } from "../data/resources";
+import {
+	isPdfResource,
+	resourceCategory,
+	type Resource,
+} from "../data/resources";
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import type { Locale } from "@/shared/i18n/config";
 import { t } from "@/shared/i18n/t";
 import { cn } from "@/shared/lib/cn";
 import { TransitionLink } from "@/shared/components/motion/transition-link";
 import { buttonClasses } from "@/shared/components/ui/button";
+import { SpotlightOverlay } from "@/shared/components/ui/spotlight-overlay";
 
 const ICON_PROPS = {
 	"aria-hidden": true,
@@ -35,7 +40,10 @@ export function ResourceCard({
 
 	const category = resourceCategory(resource, locale);
 	const guideHref = `/${locale}/resources/${resource.slug}`;
-	const downloadHref = `/downloads/${resource.file.split("/").pop()}`;
+	const pdf = isPdfResource(resource);
+	const downloadHref = pdf
+		? `/downloads/${resource.file.split("/").pop()}`
+		: null;
 	const searchText = [
 		t(resource.title, locale),
 		t(resource.description, locale),
@@ -50,13 +58,14 @@ export function ResourceCard({
 	return (
 		<article
 			className={cn(
-				"resource-item surface-sheen surface-sheen-hover border-rule bg-surface-inset hover:border-rule-strong relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-2xl border p-6 transition-colors duration-250 [&[hidden]]:hidden",
+				"resource-item border-rule bg-surface-inset hover:border-rule-strong relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-2xl border p-6 transition-colors duration-250 [&[hidden]]:hidden",
 				!isGrid && "sm:p-8",
 			)}
 			data-resource-search={searchText}
 			data-resource-kind={resource.kind}
 		>
-			<div className="min-w-0">
+			<SpotlightOverlay />
+			<div className="relative z-10 min-w-0">
 				<div className="u-label flex flex-wrap items-center gap-x-3 gap-y-2">
 					<span data-resource-number className="u-meta text-accent tabular-nums">
 						{String(index + 1).padStart(2, "0")}
@@ -65,7 +74,7 @@ export function ResourceCard({
 						/
 					</span>
 					<span className="text-accent">{category}</span>
-					{dict.languageBadge ? (
+					{pdf && dict.languageBadge ? (
 						<span className="border-rule-strong bg-surface text-text-dim rounded-md border px-2 py-0.5">
 							{dict.languageBadge}
 						</span>
@@ -101,34 +110,58 @@ export function ResourceCard({
 				</ul>
 			</div>
 
-			<div className="border-rule flex flex-col gap-4 border-t pt-5">
-				<p className="u-label text-text-dim flex items-center gap-2">
-					<FileText {...ICON_PROPS} size={14} />
-					{dict.formatLabel} · {resource.sizeKb} KB · {resource.pages}{" "}
-					{dict.pagesUnit}
-				</p>
+			<div className="border-rule relative z-10 flex flex-col gap-4 border-t pt-5">
+				{pdf ? (
+					<>
+						<p className="u-label text-text-dim flex items-center gap-2">
+							<FileText {...ICON_PROPS} size={14} />
+							{dict.formatLabel} · {resource.sizeKb} KB · {resource.pages}{" "}
+							{dict.pagesUnit}
+						</p>
 
-				<div className="flex flex-wrap items-center gap-3">
-					<TransitionLink
-						href={guideHref}
-						className={buttonClasses("action", "u-meta gap-2")}
-					>
-						<BookOpen {...ICON_PROPS} />
-						<span>{dict.readGuideLabel}</span>
-					</TransitionLink>
-					<a
-						href={downloadHref}
-						download
-						data-analytics-event="resource_download"
-						data-analytics-source={resource.slug}
-						className={buttonClasses("outline", "u-meta gap-2")}
-					>
-						<Download {...ICON_PROPS} />
-						<span>
-							{dict.downloadLabel} {dict.formatLabel}
-						</span>
-					</a>
-				</div>
+						<div className="flex flex-wrap items-center gap-3">
+							<TransitionLink
+								href={guideHref}
+								className={buttonClasses("action", "u-meta gap-2")}
+							>
+								<BookOpen {...ICON_PROPS} />
+								<span>{dict.readGuideLabel}</span>
+							</TransitionLink>
+							{downloadHref ? (
+								<a
+									href={downloadHref}
+									download
+									data-analytics-event="resource_download"
+									data-analytics-source={resource.slug}
+									className={buttonClasses("outline", "u-meta gap-2")}
+								>
+									<Download {...ICON_PROPS} />
+									<span>
+										{dict.downloadLabel} {dict.formatLabel}
+									</span>
+								</a>
+							) : null}
+						</div>
+					</>
+				) : (
+					<>
+						<p className="u-label text-text-dim flex items-center gap-2">
+							<Sparkles {...ICON_PROPS} size={14} />
+							{dict.interactiveFormatLabel} · {resource.itemCount}{" "}
+							{dict.demosUnit}
+						</p>
+
+						<div className="flex flex-wrap items-center gap-3">
+							<TransitionLink
+								href={guideHref}
+								className={buttonClasses("action", "u-meta gap-2")}
+							>
+								<span>{dict.exploreInteractiveLabel}</span>
+								<ArrowUpRight {...ICON_PROPS} />
+							</TransitionLink>
+						</div>
+					</>
+				)}
 			</div>
 		</article>
 	);

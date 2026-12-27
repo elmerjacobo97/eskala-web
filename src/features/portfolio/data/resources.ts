@@ -1,20 +1,35 @@
 import type { Locale } from "@/shared/i18n/config";
 import { t, type Localized } from "@/shared/i18n/t";
+import { microinteractions } from "./microinteractions";
 
-export type ResourceKind = "checklist" | "cheatsheet";
+export type ResourceKind = "interactive" | "checklist" | "cheatsheet";
 
-export type Resource = {
+type BaseResource = {
 	slug: string;
-	kind: ResourceKind;
 	category: string | Localized;
 	title: Localized;
 	description: Localized;
 	tags: readonly string[];
+};
+
+export type PdfResource = BaseResource & {
+	kind: "checklist" | "cheatsheet";
 	/** Path under `public/`. */
 	file: string;
 	sizeKb: number;
 	pages: number;
 };
+
+export type InteractiveResource = BaseResource & {
+	kind: "interactive";
+	itemCount: number;
+};
+
+export type Resource = PdfResource | InteractiveResource;
+
+export function isPdfResource(resource: Resource): resource is PdfResource {
+	return resource.kind !== "interactive";
+}
 
 export function resourceCategory(resource: Resource, locale: Locale): string {
 	return typeof resource.category === "string"
@@ -23,6 +38,21 @@ export function resourceCategory(resource: Resource, locale: Locale): string {
 }
 
 export const resources: readonly Resource[] = [
+	{
+		slug: "microinteractions",
+		kind: "interactive",
+		category: { es: "UI y animaciones", en: "UI & Motion" },
+		title: {
+			es: "Microinteracciones para tu web",
+			en: "Microinteractions for your site",
+		},
+		description: {
+			es: "Botones, inputs, navegación y tarjetas interactivas hechas con React, Tailwind y Framer Motion. Pruébalas en vivo y copia el prompt para tu IA o el código directo.",
+			en: "Interactive buttons, inputs, navigation, and cards built with React, Tailwind, and Framer Motion. Try them live and copy the AI prompt or the React code directly.",
+		},
+		tags: ["Framer Motion", "Tailwind", "React", "Prompts", "UI"],
+		itemCount: microinteractions.length,
+	},
 	{
 		slug: "ai-code-review-checklist",
 		kind: "checklist",
@@ -245,3 +275,6 @@ export const resources: readonly Resource[] = [
 		pages: 2,
 	},
 ];
+
+export const pdfResources: readonly PdfResource[] =
+	resources.filter(isPdfResource);

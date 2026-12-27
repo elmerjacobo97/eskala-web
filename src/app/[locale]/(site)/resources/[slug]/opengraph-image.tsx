@@ -5,8 +5,8 @@ import { getDictionary } from "@/shared/i18n/get-dictionary";
 import { site } from "@/shared/lib/site";
 import { t } from "@/shared/i18n/t";
 import {
+	pdfResources,
 	resourceCategory,
-	resources,
 } from "@/features/portfolio/data/resources";
 import { OgLogo } from "../../_components/og-logo";
 
@@ -16,7 +16,7 @@ export const contentType = "image/png";
 
 export function generateStaticParams() {
 	return locales.flatMap((locale) =>
-		resources.map((resource) => ({ locale, slug: resource.slug })),
+		pdfResources.map((resource) => ({ locale, slug: resource.slug })),
 	);
 }
 
@@ -28,7 +28,7 @@ export default async function OpengraphImage({
 	const { locale: raw, slug } = await params;
 	const locale = hasLocale(raw) ? raw : defaultLocale;
 	const dict = await getDictionary(locale);
-	const resource = resources.find((item) => item.slug === slug);
+	const resource = pdfResources.find((item) => item.slug === slug);
 
 	const title = resource ? t(resource.title, locale) : dict.resources.title;
 	const rawDescription = resource

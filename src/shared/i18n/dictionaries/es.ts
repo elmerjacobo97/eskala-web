@@ -247,11 +247,15 @@ const es = {
     title: "Recursos",
     lead: "Guías y cheatsheets en PDF que uso en mi día a día. Ábrelos aquí o descárgalos gratis.",
     readGuideLabel: "Ver guía interactiva",
+    exploreInteractiveLabel: "Explorar microinteracciones",
+    interactiveFormatLabel: "Interactivo",
+    demosUnit: "demos",
     openLabel: "Abrir",
     downloadLabel: "Descargar",
     formatLabel: "PDF",
     pagesUnit: "págs.",
     viewAllLabel: "Ver todos los recursos",
+    microinteractionsCta: "Microinteracciones",
     backToResources: "Volver a recursos",
     filterLabel: "Filtrar en esta guía",
     filterPlaceholder: "Comando, atajo o tema...",
@@ -267,8 +271,174 @@ const es = {
     noResults: "No encontré recursos con esa búsqueda.",
     allKindsLabel: "Todos",
     kindLabels: {
+      interactive: "Interactivos",
       checklist: "Checklists",
       cheatsheet: "Cheatsheets",
+    },
+  },
+
+  microinteractions: {
+    title: "Microinteracciones",
+    lead: "Botones, inputs y detalles de interfaz que responden cuando alguien los usa. Pruébalos aquí y copia el prompt para tu IA o el código React + Tailwind + Framer Motion. Sin registro.",
+    metaTitle: "Microinteracciones gratis para tu web",
+    copyPrompt: "Copiar prompt",
+    copiedPrompt: "Prompt copiado",
+    copyCode: "Copiar código",
+    copiedCode: "Código copiado",
+    viewCode: "Ver código",
+    requirementsLabel: "Requisitos",
+    allCategories: "Todas",
+    categories: {
+      buttons: "Botones",
+      inputs: "Inputs",
+      navigation: "Navegación",
+      cards: "Tarjetas",
+      feedback: "Feedback",
+      text: "Texto",
+    },
+    demos: {
+      holdToConfirm: {
+        idle: "Mantén para eliminar",
+        holding: "Sigue manteniendo…",
+        confirmed: "Eliminado",
+      },
+      slidingTabs: {
+        tablistLabel: "Tipo de proyecto",
+        items: [
+          {
+            id: "landing",
+            label: "Landing",
+            caption: "Una página para convertir visitas.",
+          },
+          {
+            id: "webapp",
+            label: "Web App",
+            caption: "Panel con usuarios y lógica a medida.",
+          },
+          {
+            id: "saas",
+            label: "SaaS",
+            caption: "Producto con suscripciones y cobros.",
+          },
+        ],
+      },
+      springSwitch: {
+        label: "Recibir novedades",
+        on: "Activado",
+        off: "Desactivado",
+      },
+      spotlightCard: {
+        kicker: "01 · Spotlight",
+        title: "Superficie reactiva",
+        description: "Luz radial con inercia suave que sigue el cursor.",
+      },
+      floatingSlider: {
+        ariaLabel: "Presupuesto estimado",
+        prefix: "USD",
+      },
+      submitStateButton: {
+        idle: "Enviar consulta",
+        loading: "Enviando…",
+        success: "Enviado",
+      },
+      magneticDock: {
+        navLabel: "Accesos rápidos",
+        items: ["Inicio", "Proyectos", "Recursos", "Blog", "Contacto"],
+      },
+      tiltCard: {
+        badge: "3D · Perspectiva",
+        title: "Tarjeta interactiva",
+        meta: "Inclinación física + reflejo suave",
+      },
+      likeBurst: {
+        likeLabel: "Dar me gusta",
+        unlikeLabel: "Quitar me gusta",
+      },
+      otpCode: {
+        digitLabel: "Dígito",
+        hint: "Escribe o pega 6 dígitos",
+        verified: "Código verificado",
+        reset: "Limpiar",
+      },
+      springMenu: {
+        trigger: "Compartir",
+        items: [
+          { id: "copy", label: "Copiar enlace", feedback: "Copiado" },
+          { id: "whatsapp", label: "Enviar por WhatsApp", feedback: "WhatsApp listo" },
+          { id: "email", label: "Enviar por email", feedback: "Email listo" },
+        ],
+      },
+      stackedCards: {
+        toggleLabel: "Expandir tarjetas apiladas",
+        items: [
+          { id: "deploy", title: "Deploy en producción", meta: "main · 180 páginas", time: "Ahora" },
+          { id: "payment", title: "Pago confirmado", meta: "Stripe · Plan Pro", time: "2m" },
+          { id: "lead", title: "Nueva consulta", meta: "Landing + Web App", time: "14m" },
+        ],
+      },
+      slideToConfirm: {
+        idle: "Desliza para confirmar",
+        confirmed: "Pedido confirmado",
+        ariaLabel: "Deslizar para confirmar el pedido",
+      },
+      passwordStrength: {
+        inputLabel: "Contraseña",
+        placeholder: "Escribe una contraseña…",
+        showLabel: "Mostrar contraseña",
+        hideLabel: "Ocultar contraseña",
+        emptyHint: "Nivel de seguridad",
+        levels: ["Débil", "Media", "Buena", "Fuerte"],
+        rules: ["8+ car.", "A–Z", "0–9", "Símbolo"],
+      },
+      expandablePill: {
+        status: "Pedido en camino",
+        eta: "12 min",
+        detail: "El repartidor está a 3 cuadras de tu dirección.",
+        steps: ["Listo", "En camino", "Entrega"],
+      },
+      hoverPreviewList: {
+        items: [
+          { id: "landing", title: "Landing SaaS", tag: "Conversión", year: "2026" },
+          { id: "dashboard", title: "Panel FinTech", tag: "Analytics", year: "2026" },
+          { id: "mobile", title: "App Móvil", tag: "iOS · Android", year: "2025" },
+          { id: "erp", title: "Sistema interno", tag: "Operaciones", year: "2025" },
+        ],
+      },
+      quantityStepper: {
+        addLabel: "Agregar",
+        decreaseLabel: "Restar uno",
+        removeLabel: "Quitar producto",
+        increaseLabel: "Sumar uno",
+        itemMeta: "Plan Pro · USD 49",
+      },
+      toastStack: {
+        trigger: "Mostrar aviso",
+        dismissLabel: "Cerrar aviso",
+        messages: [
+          "Cambios guardados",
+          "Enlace copiado",
+          "Deploy completado",
+        ],
+      },
+      rollingPrice: {
+        monthly: "Mensual",
+        yearly: "Anual",
+        perMonth: "/ mes",
+        saveBadge: "−20%",
+      },
+      scrambleText: {
+        label: "DESPLEGAR AHORA",
+      },
+      copyCommand: {
+        command: "pnpm add framer-motion",
+        copy: "Copiar",
+        copied: "Copiado",
+        ariaLabel: "Copiar comando al portapapeles",
+      },
+      bookmarkSave: {
+        idle: "Guardar",
+        saved: "Guardado",
+      },
     },
   },
 
@@ -321,7 +491,6 @@ const es = {
       submit: "Enviar mensaje",
       privacyNote: "Uso tus datos solo para responderte. No se comparten.",
       sending: "Enviando mensaje…",
-      sendingHint: "El envío seguro está en curso",
       successTitle: "Mensaje enviado",
       successBody: "Te respondo en menos de 24 horas. Gracias por escribir.",
       errorGeneric:

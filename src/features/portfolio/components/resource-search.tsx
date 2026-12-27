@@ -6,7 +6,11 @@ import { useEffect, useRef, useState } from "react";
 import type { ResourceKind } from "../data/resources";
 import { normalizeText } from "@/shared/lib/text";
 
-const VALID_KINDS: readonly ResourceKind[] = ["checklist", "cheatsheet"];
+const VALID_KINDS: readonly ResourceKind[] = [
+	"interactive",
+	"checklist",
+	"cheatsheet",
+];
 
 function readFiltersFromUrl(): { nextQuery: string; nextKind: ResourceKind | "" } {
 	const params = new URLSearchParams(window.location.search);
@@ -116,6 +120,7 @@ export function ResourceSearch({
 
 	const filterOptions: readonly { value: ResourceKind | ""; label: string }[] = [
 		{ value: "", label: allKindsLabel },
+		{ value: "interactive", label: kindLabels.interactive },
 		{ value: "checklist", label: kindLabels.checklist },
 		{ value: "cheatsheet", label: kindLabels.cheatsheet },
 	];

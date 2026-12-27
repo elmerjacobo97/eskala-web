@@ -249,11 +249,15 @@ const en = {
     title: "Resources",
     lead: "PDF guides and cheatsheets I use day to day. Open them here or download them for free.",
     readGuideLabel: "Interactive guide",
+    exploreInteractiveLabel: "Explore microinteractions",
+    interactiveFormatLabel: "Interactive",
+    demosUnit: "demos",
     openLabel: "Open",
     downloadLabel: "Download",
     formatLabel: "PDF",
     pagesUnit: "pp.",
     viewAllLabel: "View all resources",
+    microinteractionsCta: "Microinteractions",
     backToResources: "Back to resources",
     filterLabel: "Filter this guide",
     filterPlaceholder: "Command, shortcut, or topic...",
@@ -269,8 +273,174 @@ const en = {
     noResults: "No resources match that search.",
     allKindsLabel: "All",
     kindLabels: {
+      interactive: "Interactive",
       checklist: "Checklists",
       cheatsheet: "Cheatsheets",
+    },
+  },
+
+  microinteractions: {
+    title: "Microinteractions",
+    lead: "Buttons, inputs, and interface details that respond when someone uses them. Try them live and copy the AI prompt or the React + Tailwind + Framer Motion code. No sign-up.",
+    metaTitle: "Free web microinteractions",
+    copyPrompt: "Copy prompt",
+    copiedPrompt: "Prompt copied",
+    copyCode: "Copy code",
+    copiedCode: "Code copied",
+    viewCode: "View code",
+    requirementsLabel: "Requirements",
+    allCategories: "All",
+    categories: {
+      buttons: "Buttons",
+      inputs: "Inputs",
+      navigation: "Navigation",
+      cards: "Cards",
+      feedback: "Feedback",
+      text: "Text",
+    },
+    demos: {
+      holdToConfirm: {
+        idle: "Hold to delete",
+        holding: "Keep holding…",
+        confirmed: "Deleted",
+      },
+      slidingTabs: {
+        tablistLabel: "Project type",
+        items: [
+          {
+            id: "landing",
+            label: "Landing",
+            caption: "One focused page built to convert.",
+          },
+          {
+            id: "webapp",
+            label: "Web App",
+            caption: "Custom dashboard with users and roles.",
+          },
+          {
+            id: "saas",
+            label: "SaaS",
+            caption: "Recurring product with subscriptions.",
+          },
+        ],
+      },
+      springSwitch: {
+        label: "Receive updates",
+        on: "Enabled",
+        off: "Disabled",
+      },
+      spotlightCard: {
+        kicker: "01 · Spotlight",
+        title: "Reactive surface",
+        description: "Soft radial glow with smooth inertia following the cursor.",
+      },
+      floatingSlider: {
+        ariaLabel: "Estimated budget",
+        prefix: "USD",
+      },
+      submitStateButton: {
+        idle: "Send inquiry",
+        loading: "Sending…",
+        success: "Sent",
+      },
+      magneticDock: {
+        navLabel: "Quick shortcuts",
+        items: ["Home", "Projects", "Resources", "Blog", "Contact"],
+      },
+      tiltCard: {
+        badge: "3D · Perspective",
+        title: "Interactive card",
+        meta: "Spring tilt + subtle glare",
+      },
+      likeBurst: {
+        likeLabel: "Like",
+        unlikeLabel: "Remove like",
+      },
+      otpCode: {
+        digitLabel: "Digit",
+        hint: "Type or paste 6 digits",
+        verified: "Code verified",
+        reset: "Reset",
+      },
+      springMenu: {
+        trigger: "Share",
+        items: [
+          { id: "copy", label: "Copy link", feedback: "Copied" },
+          { id: "whatsapp", label: "Send via WhatsApp", feedback: "WhatsApp ready" },
+          { id: "email", label: "Send by email", feedback: "Email ready" },
+        ],
+      },
+      stackedCards: {
+        toggleLabel: "Expand stacked cards",
+        items: [
+          { id: "deploy", title: "Production deploy", meta: "main · 180 pages", time: "Now" },
+          { id: "payment", title: "Payment confirmed", meta: "Stripe · Pro Plan", time: "2m" },
+          { id: "lead", title: "New project inquiry", meta: "Landing + Web App", time: "14m" },
+        ],
+      },
+      slideToConfirm: {
+        idle: "Slide to confirm",
+        confirmed: "Order confirmed",
+        ariaLabel: "Slide to confirm order",
+      },
+      passwordStrength: {
+        inputLabel: "Password",
+        placeholder: "Type a password…",
+        showLabel: "Show password",
+        hideLabel: "Hide password",
+        emptyHint: "Password strength",
+        levels: ["Weak", "Fair", "Good", "Strong"],
+        rules: ["8+ chars", "A–Z", "0–9", "Symbol"],
+      },
+      expandablePill: {
+        status: "Order on the way",
+        eta: "12 min",
+        detail: "Your courier is 3 blocks away from your address.",
+        steps: ["Packed", "On the way", "Delivered"],
+      },
+      hoverPreviewList: {
+        items: [
+          { id: "landing", title: "SaaS Landing", tag: "Conversion", year: "2026" },
+          { id: "dashboard", title: "FinTech Panel", tag: "Analytics", year: "2026" },
+          { id: "mobile", title: "Mobile App", tag: "iOS · Android", year: "2025" },
+          { id: "erp", title: "Internal Suite", tag: "Operations", year: "2025" },
+        ],
+      },
+      quantityStepper: {
+        addLabel: "Add",
+        decreaseLabel: "Decrease quantity",
+        removeLabel: "Remove item",
+        increaseLabel: "Increase quantity",
+        itemMeta: "Pro Plan · USD 49",
+      },
+      toastStack: {
+        trigger: "Show toast",
+        dismissLabel: "Dismiss notification",
+        messages: [
+          "Changes saved",
+          "Link copied",
+          "Deploy completed",
+        ],
+      },
+      rollingPrice: {
+        monthly: "Monthly",
+        yearly: "Yearly",
+        perMonth: "/ mo",
+        saveBadge: "−20%",
+      },
+      scrambleText: {
+        label: "DEPLOY TO PROD",
+      },
+      copyCommand: {
+        command: "pnpm add framer-motion",
+        copy: "Copy",
+        copied: "Copied",
+        ariaLabel: "Copy command to clipboard",
+      },
+      bookmarkSave: {
+        idle: "Save",
+        saved: "Saved",
+      },
     },
   },
 
@@ -323,7 +493,6 @@ const en = {
       submit: "Send message",
       privacyNote: "I use your details only to reply. Nothing is shared.",
       sending: "Sending message…",
-      sendingHint: "Secure delivery is in progress",
       successTitle: "Message sent",
       successBody:
         "I will get back to you within 24 hours. Thanks for writing.",

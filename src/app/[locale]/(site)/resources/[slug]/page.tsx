@@ -7,7 +7,7 @@ import { getDictionary } from "@/shared/i18n/get-dictionary";
 import { t } from "@/shared/i18n/t";
 import { buildAlternates } from "@/shared/lib/seo";
 import { site } from "@/shared/lib/site";
-import { resourceCategory, resources } from "@/features/portfolio/data/resources";
+import { pdfResources, resourceCategory } from "@/features/portfolio/data/resources";
 import { getCheatsheetHtml } from "@/features/portfolio/services/cheatsheets";
 import { InteractiveCheatsheet } from "@/features/portfolio/components/interactive-cheatsheet";
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
@@ -17,7 +17,7 @@ type Params = Promise<{ locale: string; slug: string }>;
 
 export function generateStaticParams() {
 	return locales.flatMap((locale) =>
-		resources.map((resource) => ({ locale, slug: resource.slug })),
+		pdfResources.map((resource) => ({ locale, slug: resource.slug })),
 	);
 }
 
@@ -29,7 +29,7 @@ export async function generateMetadata({
 	const { locale, slug } = await params;
 	if (!hasLocale(locale)) return {};
 
-	const resource = resources.find((item) => item.slug === slug);
+	const resource = pdfResources.find((item) => item.slug === slug);
 	if (!resource) return {};
 
 	const title = t(resource.title, locale);
@@ -60,7 +60,7 @@ export default async function ResourceDetail({ params }: { params: Params }) {
 	if (!hasLocale(raw)) notFound();
 	const locale = raw;
 
-	const resource = resources.find((item) => item.slug === slug);
+	const resource = pdfResources.find((item) => item.slug === slug);
 	if (!resource) notFound();
 
 	const dict = await getDictionary(locale);
