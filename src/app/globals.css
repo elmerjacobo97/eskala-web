@@ -183,11 +183,20 @@
   background: linear-gradient(
     90deg,
     transparent,
-    color-mix(in srgb, var(--color-accent) 38%, transparent),
+    color-mix(in srgb, var(--color-accent) 26%, transparent),
     transparent
   );
   opacity: 0.7;
   transition: opacity 250ms var(--ease-motion);
+}
+
+html.light .surface-sheen::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-surface-raised) 85%, transparent),
+    transparent
+  );
 }
 
 .surface-sheen-hover::before {
@@ -342,12 +351,25 @@
 }
 
 /* Shiki emits both palettes as variables; html.light picks the light one. */
-.post-body pre.shiki span {
+.post-body pre.shiki span,
+.shiki-code pre.shiki span {
   color: var(--shiki-dark);
 }
 
-html.light .post-body pre.shiki span {
+html.light .post-body pre.shiki span,
+html.light .shiki-code pre.shiki span {
   color: var(--shiki-light);
+}
+
+.shiki-code pre.shiki {
+  margin: 0;
+  overflow-x: auto;
+  background: transparent !important;
+  padding: 1.25rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  tab-size: 2;
 }
 
 .post-body :not(pre) > code {
@@ -431,6 +453,8 @@ html.light .post-body aside :not(pre) > code {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    --spotlight-tint: color-mix(in srgb, var(--color-accent) 5.5%, transparent);
+    --spotlight-demo-tint: color-mix(in srgb, var(--color-accent) 12%, transparent);
     --diagram-danger-bg: #2a1412;
     --diagram-danger-border: #c44536;
     --diagram-danger-text: #ffaba0;
@@ -467,6 +491,8 @@ html.light .post-body aside :not(pre) > code {
     --color-on-accent: #f3f0e8;
     --color-scrim: #0a0a09;
     --color-print: #ffffff;
+    --spotlight-tint: color-mix(in srgb, var(--color-surface-raised) 62%, transparent);
+    --spotlight-demo-tint: color-mix(in srgb, var(--color-surface-raised) 78%, transparent);
     --diagram-danger-bg: #fdebe8;
     --diagram-danger-border: #c44536;
     --diagram-danger-text: #8c2318;
@@ -614,6 +640,112 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
+}
+
+/* Smooth top-layer entry & exit transitions for modal <dialog> elements. */
+.modal-dialog {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 220ms;
+  transition-timing-function: var(--ease-motion);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .modal-dialog {
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+.modal-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+
+    @starting-style {
+      transform: translateY(10px) scale(0.97);
+    }
+  }
+}
+
+.modal-dialog::backdrop {
+  background-color: transparent;
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 220ms;
+  transition-timing-function: var(--ease-motion);
+  transition-behavior: allow-discrete;
+}
+
+.modal-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: color-mix(in srgb, var(--color-scrim) 80%, transparent);
+  backdrop-filter: blur(12px);
+
+  @starting-style {
+    background-color: transparent;
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-dialog,
+  .modal-dialog::backdrop,
+  .mobile-menu-dialog,
+  .mobile-menu-dialog::backdrop {
+    transition-duration: 100ms;
+  }
+}
+
+/* Fullscreen mobile menu top-layer entrance & exit. */
+.mobile-menu-dialog {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-motion);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-menu-dialog {
+    transform: translateY(-16px);
+  }
+}
+
+.mobile-menu-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0);
+
+    @starting-style {
+      transform: translateY(-16px);
+    }
+  }
+}
+
+.mobile-menu-dialog::backdrop {
+  background-color: transparent;
+  transition-property: background-color, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-motion);
+  transition-behavior: allow-discrete;
+}
+
+.mobile-menu-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: color-mix(in srgb, var(--color-scrim) 80%, transparent);
+
+  @starting-style {
+    background-color: transparent;
+  }
 }
 
 .cheatsheet-body {

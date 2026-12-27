@@ -6,7 +6,10 @@ import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { site } from "@/shared/lib/site";
-import { useModalDialog } from "@/shared/lib/use-modal-dialog";
+import {
+	closeModalDialog,
+	useModalDialog,
+} from "@/shared/lib/use-modal-dialog";
 import type { Locale } from "@/shared/i18n/config";
 import { ChannelRow } from "./channel-row";
 
@@ -29,26 +32,36 @@ export function CalButton({
 	locale: Locale;
 }) {
 	const [open, setOpen] = useState(false);
+	const [hasOpened, setHasOpened] = useState(false);
 	const dialogRef = useRef<HTMLDialogElement>(null);
 
 	useModalDialog(open, dialogRef);
 
+	function requestClose() {
+		void closeModalDialog(dialogRef.current);
+	}
+
 	const dialog = (
 		<dialog
 			ref={dialogRef}
+			{...({ closedby: "any" } as Record<string, string>)}
 			aria-label={label}
+			onCancel={(event) => {
+				event.preventDefault();
+				requestClose();
+			}}
 			onClose={() => setOpen(false)}
 			onClick={(event) => {
-				if (event.target === event.currentTarget) dialogRef.current?.close();
+				if (event.target === event.currentTarget) requestClose();
 			}}
-			className="bg-canvas/95 border-rule-strong text-text m-auto h-[94dvh] max-h-none w-[min(72rem,96vw)] max-w-none overflow-hidden rounded-2xl border p-0 shadow-2xl backdrop:bg-canvas/70 backdrop:backdrop-blur-md open:flex open:flex-col"
+			className="modal-dialog bg-canvas/95 border-rule-strong text-text m-auto h-[94dvh] max-h-none w-[min(72rem,96vw)] max-w-none overflow-hidden rounded-2xl border p-0 shadow-2xl open:flex open:flex-col"
 		>
 			<div className="page-pad flex justify-end py-5">
 				<button
 					type="button"
 					autoFocus
-					onClick={() => dialogRef.current?.close()}
-					className="u-meta text-text hover:text-accent hover:bg-surface-inset inline-flex items-center gap-2 rounded-lg px-3 py-2 transition-colors duration-200"
+					onClick={requestClose}
+					className="u-label border-rule-strong text-text hover:text-accent hover:bg-surface-raised inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 transition-colors duration-200"
 				>
 					{closeLabel}
 					<X aria-hidden size={16} strokeWidth={1.75} />
@@ -69,18 +82,18 @@ export function CalButton({
 				icon={CalendarDays}
 				analyticsEvent="contact_cta_click"
 				analyticsSource="booking"
-				onActivateAction={() => setOpen(true)}
+				onActivateAction={() => {
+					setHasOpened(true);
+					setOpen(true);
+				}}
 			/>
 
 			{/*
-			 * Portalled to <body>. This component renders inside #smooth-content,
-			 * whose transform creates a containing block — a `position: fixed`
-			 * dialog left in place would anchor to the scrolling content instead of
-			 * the viewport, putting the close button thousands of pixels off-screen.
+			 * Portalled to <body>. Keep mounted after first open so the CSS
+			 * top-layer exit animation completes without unmounting mid-fade,
+			 * while still costing 0 KB until the visitor clicks Book.
 			 */}
-			{/* No mounted guard needed: `open` can only be set by a click, so this
-          branch is unreachable during server rendering. */}
-			{open ? createPortal(dialog, document.body) : null}
+			{hasOpened ? createPortal(dialog, document.body) : null}
 		</>
 	);
 }

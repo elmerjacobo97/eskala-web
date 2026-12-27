@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Reveal } from "@/shared/components/motion/reveal";
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
 import { SectionHeader } from "@/shared/components/ui/section-header";
+import { SpotlightOverlay } from "@/shared/components/ui/spotlight-overlay";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import { t } from "@/shared/i18n/t";
@@ -23,6 +24,12 @@ export function Experience({
 	locale: Locale;
 }) {
 	const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+	const [dialogOpen, setDialogOpen] = useState(false);
+
+	function handleOpenDetails(project: Project) {
+		setSelectedProject(project);
+		setDialogOpen(true);
+	}
 
 	return (
 		<section
@@ -40,9 +47,10 @@ export function Experience({
 						<Reveal
 							key={project.slug}
 							as="article"
-							className="experience-row border-rule bg-surface-inset hover:border-rule-strong relative grid grid-cols-12 gap-x-[var(--spacing-gutter)] gap-y-6 rounded-2xl border p-6 transition-colors duration-250 sm:p-8 lg:p-10"
+							className="experience-row border-rule bg-surface-inset hover:border-rule-strong relative grid grid-cols-12 gap-x-[var(--spacing-gutter)] gap-y-6 overflow-hidden rounded-2xl border p-6 transition-colors duration-250 sm:p-8 lg:p-10"
 						>
-							<div className="col-span-12 md:col-span-3">
+							<SpotlightOverlay size={380} />
+							<div className="relative z-10 col-span-12 md:col-span-3">
 								<p className="u-meta text-accent">
 									{String(index + 1).padStart(2, "0")}
 									<span aria-hidden className="text-outline mx-2">
@@ -58,12 +66,12 @@ export function Experience({
 								</p>
 							</div>
 
-							<div className="col-span-12 md:col-span-9">
+							<div className="relative z-10 col-span-12 md:col-span-9">
 								<h3 className="text-h2 u-wide">
 									{project.body.length > 0 ? (
 										<button
 											type="button"
-											onClick={() => setSelectedProject(project)}
+											onClick={() => handleOpenDetails(project)}
 											data-analytics-event="project_view"
 											data-analytics-source={`${project.slug}-title`}
 											className="decoration-accent hover:text-accent cursor-pointer text-left underline-offset-4 transition-colors duration-250 hover:underline focus-visible:underline"
@@ -125,7 +133,7 @@ export function Experience({
 									{project.body.length > 0 ? (
 										<button
 											type="button"
-											onClick={() => setSelectedProject(project)}
+											onClick={() => handleOpenDetails(project)}
 											data-analytics-event="project_view"
 											data-analytics-source={`${project.slug}-details`}
 											className="u-meta border-rule-strong text-text hover:border-accent hover:text-accent inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border px-4 py-3 whitespace-nowrap transition-[scale,transform,background-color,color,border-color] duration-250 ease-(--ease-motion) hover:scale-[1.01] active:scale-[0.99]"
@@ -165,6 +173,7 @@ export function Experience({
 			</div>
 
 			<CaseStudyDialog
+				open={dialogOpen}
 				project={selectedProject}
 				locale={locale}
 				labels={{
@@ -173,7 +182,7 @@ export function Experience({
 					openRepo: dict.openRepo,
 					stackLabel: dict.stackLabel,
 				}}
-				onClose={() => setSelectedProject(null)}
+				onClose={() => setDialogOpen(false)}
 			/>
 		</section>
 	);

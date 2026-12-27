@@ -17,6 +17,12 @@ export function Projects({
 	locale: Locale;
 }) {
 	const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+	const [dialogOpen, setDialogOpen] = useState(false);
+
+	function handleOpenDetails(project: Project) {
+		setSelectedProject(project);
+		setDialogOpen(true);
+	}
 
 	return (
 		<section
@@ -37,12 +43,13 @@ export function Projects({
 						viewDetailsLabel={dict.viewDetails}
 						openLiveLabel={dict.openLive}
 						openRepoLabel={dict.openRepo}
-						onOpenDetails={setSelectedProject}
+						onOpenDetails={handleOpenDetails}
 					/>
 				))}
 			</div>
 
 			<CaseStudyDialog
+				open={dialogOpen}
 				project={selectedProject}
 				locale={locale}
 				labels={{
@@ -51,7 +58,7 @@ export function Projects({
 					openRepo: dict.openRepo,
 					stackLabel: dict.stackLabel,
 				}}
-				onClose={() => setSelectedProject(null)}
+				onClose={() => setDialogOpen(false)}
 			/>
 		</section>
 	);

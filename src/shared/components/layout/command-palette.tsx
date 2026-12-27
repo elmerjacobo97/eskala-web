@@ -23,7 +23,10 @@ import type { Dictionary } from "@/shared/i18n/dictionary";
 import { prefersReducedMotion } from "@/shared/lib/motion";
 import { site } from "@/shared/lib/site";
 import { normalizeText } from "@/shared/lib/text";
-import { useModalDialog } from "@/shared/lib/use-modal-dialog";
+import {
+	closeModalDialog,
+	useModalDialog,
+} from "@/shared/lib/use-modal-dialog";
 
 const OPEN_EVENT = "portfolio:command-palette";
 
@@ -95,6 +98,7 @@ export function CommandPalette({
 	const listRef = useRef<HTMLDivElement>(null);
 
 	const [open, setOpen] = useState(false);
+	const [hasOpened, setHasOpened] = useState(false);
 	const [query, setQuery] = useState("");
 	const [activeIndex, setActiveIndex] = useState(0);
 
@@ -175,9 +179,10 @@ export function CommandPalette({
 				event.preventDefault();
 				setOpen((prev) => {
 					if (prev) {
-						dialogRef.current?.close();
+						void closeModalDialog(dialogRef.current);
 						return false;
 					}
+					setHasOpened(true);
 					setQuery("");
 					setActiveIndex(0);
 					return true;
@@ -186,6 +191,7 @@ export function CommandPalette({
 		};
 
 		const onOpenEvent = () => {
+			setHasOpened(true);
 			setQuery("");
 			setActiveIndex(0);
 			setOpen(true);
@@ -213,8 +219,7 @@ export function CommandPalette({
 	}, [clampedActiveIndex, open]);
 
 	function closeDialog() {
-		dialogRef.current?.close();
-		setOpen(false);
+		void closeModalDialog(dialogRef.current);
 	}
 
 	function navigateInternal(href: string) {
@@ -305,7 +310,7 @@ export function CommandPalette({
 		}
 	}
 
-	if (!open) return null;
+	if (!hasOpened) return null;
 
 	const activeOptionId =
 		clampedActiveIndex >= 0
@@ -317,12 +322,15 @@ export function CommandPalette({
 			ref={dialogRef}
 			{...({ closedby: "any" } as Record<string, string>)}
 			aria-label={dict.label}
+			onCancel={(event) => {
+				event.preventDefault();
+				closeDialog();
+			}}
 			onClose={() => {
 				inputRef.current?.blur();
 				setOpen(false);
 			}}
 			onClick={(event) => {
-				if ("closedBy" in HTMLDialogElement.prototype) return;
 				const dialog = dialogRef.current;
 				if (!dialog || event.target !== dialog) return;
 				const rect = dialog.getBoundingClientRect();
@@ -331,9 +339,9 @@ export function CommandPalette({
 					event.clientY <= rect.bottom &&
 					rect.left <= event.clientX &&
 					event.clientX <= rect.right;
-				if (!inside) dialog.close();
+				if (!inside) closeDialog();
 			}}
-			className="bg-canvas border-rule-strong text-text backdrop:bg-scrim/80 backdrop:backdrop-blur-md fixed inset-0 z-[70] mx-auto mt-[10dvh] mb-auto max-h-[78dvh] w-[min(42rem,94vw)] max-w-none flex-col overflow-hidden rounded-2xl border p-0 shadow-2xl open:flex"
+			className="modal-dialog bg-canvas border-rule-strong text-text fixed inset-0 z-[70] mx-auto mt-[10dvh] mb-auto max-h-[78dvh] w-[min(42rem,94vw)] max-w-none flex-col overflow-hidden rounded-2xl border p-0 shadow-2xl open:flex"
 		>
 			<div className="border-rule bg-surface-inset flex items-center gap-3 border-b px-4 py-3">
 				<Search {...ICON_PROPS} size={17} className="text-accent shrink-0" />

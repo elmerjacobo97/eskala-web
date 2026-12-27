@@ -9,7 +9,10 @@ import { formatMetricValue, type Project } from "../data/projects";
 import type { Locale } from "@/shared/i18n/config";
 import { t } from "@/shared/i18n/t";
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
-import { useModalDialog } from "@/shared/lib/use-modal-dialog";
+import {
+	closeModalDialog,
+	useModalDialog,
+} from "@/shared/lib/use-modal-dialog";
 import { MediaPlate } from "./media-plate";
 
 const INLINE_COMMAND_PATTERN =
@@ -56,11 +59,13 @@ function renderFormattedText(text: string) {
 }
 
 export function CaseStudyDialog({
+	open,
 	project,
 	locale,
 	labels,
 	onClose,
 }: {
+	open: boolean;
 	project: Project | null;
 	locale: Locale;
 	labels: {
@@ -73,18 +78,25 @@ export function CaseStudyDialog({
 }) {
 	const dialogRef = useRef<HTMLDialogElement>(null);
 
-	useModalDialog(Boolean(project), dialogRef);
+	useModalDialog(open && Boolean(project), dialogRef);
 
 	if (!project || typeof document === "undefined") return null;
+
+	function requestClose() {
+		void closeModalDialog(dialogRef.current);
+	}
 
 	return createPortal(
 		<dialog
 			ref={dialogRef}
 			{...({ closedby: "any" } as Record<string, string>)}
 			aria-labelledby="case-study-dialog-title"
+			onCancel={(event) => {
+				event.preventDefault();
+				requestClose();
+			}}
 			onClose={onClose}
 			onClick={(event) => {
-				if ("closedBy" in HTMLDialogElement.prototype) return;
 				const dialog = dialogRef.current;
 				if (!dialog || event.target !== dialog) return;
 				const rect = dialog.getBoundingClientRect();
@@ -93,9 +105,9 @@ export function CaseStudyDialog({
 					event.clientY <= rect.bottom &&
 					rect.left <= event.clientX &&
 					event.clientX <= rect.right;
-				if (!inside) dialog.close();
+				if (!inside) requestClose();
 			}}
-			className="bg-canvas border-rule-strong text-text backdrop:bg-scrim/80 backdrop:backdrop-blur-md fixed inset-0 z-[60] m-auto h-[92dvh] max-h-none w-[min(64rem,94vw)] max-w-none flex-col overflow-hidden rounded-2xl border p-0 shadow-2xl open:flex"
+			className="modal-dialog bg-canvas border-rule-strong text-text fixed inset-0 z-[60] m-auto h-[92dvh] max-h-none w-[min(64rem,94vw)] max-w-none flex-col overflow-hidden rounded-2xl border p-0 shadow-2xl open:flex"
 		>
 			<div className="border-rule bg-surface-inset flex items-center justify-between gap-4 border-b px-6 py-4 sm:px-8">
 				<p className="u-label text-text-dim truncate">
@@ -104,8 +116,8 @@ export function CaseStudyDialog({
 				<button
 					type="button"
 					autoFocus
-					onClick={() => dialogRef.current?.close()}
-					className="u-label border-rule-strong text-text hover:text-accent hover:bg-surface-raised inline-flex min-h-10 shrink-0 items-center gap-2 rounded-lg border px-3 py-2 transition-colors duration-200"
+					onClick={requestClose}
+					className="u-label border-rule-strong text-text hover:text-accent hover:bg-surface-raised inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 transition-colors duration-200"
 				>
 					{labels.close}
 					<X aria-hidden size={16} strokeWidth={1.75} />
