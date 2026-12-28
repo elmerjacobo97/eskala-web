@@ -34,7 +34,8 @@ export function Footer({
           </Marquee>
         </div>
 
-        <div className="grid-page items-baseline gap-y-8 py-10">
+        {/* The extra bottom space keeps the floating back-to-top button off the text. */}
+        <div className="grid-page items-baseline gap-y-8 pt-10 pb-20">
           <div className="u-meta text-text-dim col-span-6 md:col-span-3">
             <span className="block">{dict.localTime}</span>
             <span className="text-text mt-1 block">

@@ -2,12 +2,14 @@
 
 import { ArrowUpRight } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { Fragment } from "react";
 
 import type { AnalyticsEvent } from "@/shared/lib/analytics";
 
 /**
  * Label above value, not beside it — a long value (the email) would otherwise
- * push the arrow past the column edge at the widest breakpoints.
+ * push the arrow past the column edge at the widest breakpoints. On narrow
+ * screens an email wraps after the `@` so the full address stays readable.
  *
  * `onActivateAction` turns the row into a button-like control that still
  * carries a real href, so it works without JS and on middle-click.
@@ -65,7 +67,14 @@ export function ChannelRow({
 					{label}
 				</span>
 				<span className="text-h3 u-wide group-hover:text-on-accent group-focus-visible:text-on-accent mt-2 flex min-w-0 items-baseline gap-3 transition-colors duration-250">
-					<span className="min-w-0 flex-1 truncate">{value}</span>
+					<span className="min-w-0 flex-1 break-words">
+						{value.split(/(?<=@)/).map((part, index) => (
+							<Fragment key={part}>
+								{index > 0 ? <wbr /> : null}
+								{part}
+							</Fragment>
+						))}
+					</span>
 					<ArrowUpRight
 						aria-hidden
 						size={16}
