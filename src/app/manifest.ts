@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: `${site.brand}, por ${site.shortName}`,
     short_name: site.brand,
     description:
-      'Eskala, por Elmer Jacobo: landing pages, webs, apps móviles y sistemas a medida.',
+      'Eskala por Elmer Jacobo: landing pages, webs, apps móviles y sistemas a medida.',
     start_url: '/es',
     scope: '/',
     display: 'standalone',

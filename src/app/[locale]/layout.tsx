@@ -33,7 +33,7 @@ export async function generateMetadata({
 		metadataBase: new URL(site.url),
 			title: {
 				default: dict.meta.title,
-				template: `%s — ${site.brand}`,
+				template: `%s | ${site.brand}`,
 			},
 			description: dict.meta.description,
 			applicationName: site.brand,

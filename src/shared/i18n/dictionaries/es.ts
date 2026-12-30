@@ -1,9 +1,9 @@
 const es = {
   meta: {
-    title: "Eskala, por Elmer Jacobo · Desarrollador full stack",
+    title: "Eskala por Elmer Jacobo | Desarrollador full stack",
     description:
       "Desarrollador full stack freelance en Trujillo, Perú, para clientes en LatAm y remoto. Creo landing pages, webs, apps móviles y sistemas a medida.",
-    ogAlt: "Eskala, por Elmer Jacobo, desarrollador full stack freelance: webs, apps móviles y sistemas",
+    ogAlt: "Eskala por Elmer Jacobo, desarrollador full stack freelance: webs, apps móviles y sistemas",
   },
 
   nav: {

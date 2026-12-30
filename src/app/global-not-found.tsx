@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 	const dict = await getDictionary(defaultLocale);
 
 	return {
-		title: `${dict.notFound.title} — ${site.brand}`,
+		title: `${dict.notFound.title} | ${site.brand}`,
 		description: dict.notFound.body,
 	};
 }

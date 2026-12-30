@@ -2,10 +2,10 @@ import type { Dictionary } from "../dictionary";
 
 const en = {
   meta: {
-    title: "Eskala, by Elmer Jacobo · Full-stack developer",
+    title: "Eskala by Elmer Jacobo | Full-stack developer",
     description:
       "Freelance full-stack developer in Trujillo, Peru, working with clients in Latin America and remotely. I build landing pages, websites, mobile apps, and custom software.",
-    ogAlt: "Eskala, by Elmer Jacobo, freelance full-stack developer: websites, mobile apps, and software",
+    ogAlt: "Eskala by Elmer Jacobo, freelance full-stack developer: websites, mobile apps, and software",
   },
 
   nav: {
