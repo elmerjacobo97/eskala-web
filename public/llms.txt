@@ -1,6 +1,6 @@
-# Elmer Jacobo
+# Eskala, by Elmer Jacobo
 
-> Full-stack software engineer based in Trujillo, Peru. Builds websites, mobile apps, custom internal systems, Stripe/API integrations, and applied AI workflows (Claude Code, Agent Skills, MCP) for small and mid-sized businesses.
+> Eskala is the brand of Elmer Jacobo, who builds websites, apps, and software for businesses and shares the tools and articles that come out of that work. Full-stack software engineer based in Trujillo, Peru. Builds websites, mobile apps, custom internal systems, Stripe/API integrations, and applied AI workflows (Claude Code, Agent Skills, MCP) for small and mid-sized businesses.
 
 - Website (ES): https://eskala.dev/es
 - Website (EN): https://eskala.dev/en

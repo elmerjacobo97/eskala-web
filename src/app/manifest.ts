@@ -4,10 +4,10 @@ import { site } from '@/shared/lib/site'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${site.shortName} | Desarrollador full stack`,
-    short_name: site.shortName,
+    name: `${site.brand}, por ${site.shortName}`,
+    short_name: site.brand,
     description:
-      'Portfolio de Elmer Jacobo: landing pages, webs, apps móviles y sistemas a medida.',
+      'Eskala, por Elmer Jacobo: landing pages, webs, apps móviles y sistemas a medida.',
     start_url: '/es',
     scope: '/',
     display: 'standalone',

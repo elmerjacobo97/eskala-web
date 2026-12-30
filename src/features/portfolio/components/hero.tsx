@@ -12,6 +12,7 @@ import { SpotlightOverlay } from "@/shared/components/ui/spotlight-overlay";
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import { cn } from "@/shared/lib/cn";
 import { MOTION_EASE } from "@/shared/lib/motion";
+import { site } from "@/shared/lib/site";
 import { whatsappUrl } from "@/shared/lib/whatsapp";
 
 const STEP_SPRING = {
@@ -84,8 +85,10 @@ export function Hero({
 					className="col-span-12 lg:col-start-1 lg:row-start-1"
 				>
 					<h1 className="hero-name text-mega u-wide text-text">
-						<span className="block whitespace-nowrap">{dict.lineOne}</span>
-						<span className="block whitespace-nowrap">{dict.lineTwo}</span>
+						<span className="block whitespace-nowrap">{site.brand}</span>{" "}
+						<span className="text-h1 text-text-secondary mt-3 block">
+							{dict.byline}
+						</span>
 					</h1>
 				</Reveal>
 
@@ -93,9 +96,7 @@ export function Hero({
 					variant="hero"
 					className="hero-meta order-2 col-span-12 mt-10 lg:order-none lg:col-span-3 lg:col-start-10 lg:row-start-1 lg:mt-0 lg:self-end lg:text-right"
 				>
-					<p className="u-label text-accent mb-4">{dict.role}
-						<span className="block">{dict.brand}</span>
-					</p>
+					<p className="u-label text-accent mb-4">{dict.role}</p>
 					<ul className="u-meta text-text-dim space-y-1.5">
 						{dict.meta.map((item) => (
 							<li key={item}>{item}</li>

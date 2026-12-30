@@ -29,7 +29,7 @@ export async function generateMetadata({
 			type: "website",
 			url: `/${locale}/resources/microinteractions`,
 			locale: localeTag[locale].replace("-", "_"),
-			siteName: site.shortName,
+			siteName: site.brand,
 			title: dict.microinteractions.metaTitle,
 			description: dict.microinteractions.lead,
 		},

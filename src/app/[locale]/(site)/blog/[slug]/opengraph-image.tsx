@@ -10,7 +10,7 @@ import {
 } from "@/features/blog/services/posts";
 import { OgLogo } from "../../_components/og-logo";
 
-export const alt = `${site.shortName} — Blog`;
+export const alt = `${site.brand} — Blog`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -83,7 +83,7 @@ export default async function OpengraphImage({
 						<span
 							style={{ fontSize: 22, letterSpacing: 4, color: "#7F8BAA" }}
 						>
-							{site.shortName.toUpperCase()} / {dict.blog.title.toUpperCase()}
+							{site.brand.toUpperCase()} / {dict.blog.title.toUpperCase()}
 						</span>
 					</div>
 					{metaParts.length > 0 ? (

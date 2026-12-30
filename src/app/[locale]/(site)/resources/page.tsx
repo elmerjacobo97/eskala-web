@@ -28,7 +28,7 @@ export async function generateMetadata({
 			type: "website",
 			url: `/${locale}/resources`,
 			locale: localeTag[locale].replace("-", "_"),
-			siteName: site.shortName,
+			siteName: site.brand,
 			title: dict.resources.title,
 			description: dict.resources.lead,
 		},

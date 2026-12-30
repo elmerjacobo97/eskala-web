@@ -43,7 +43,7 @@ export async function generateMetadata({
 			type: "article",
 			url: `/${locale}/resources/${slug}`,
 			locale: localeTag[locale].replace("-", "_"),
-			siteName: site.shortName,
+			siteName: site.brand,
 			title,
 			description,
 		},

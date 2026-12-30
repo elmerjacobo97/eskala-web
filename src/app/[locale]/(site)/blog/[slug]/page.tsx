@@ -88,7 +88,7 @@ export async function generateMetadata({
 			locale: localeTag[locale].replace("-", "_"),
 			title: post.title,
 			description: post.description,
-			siteName: site.shortName,
+			siteName: site.brand,
 			publishedTime: post.date.toISOString(),
 			modifiedTime: (post.updated ?? post.date).toISOString(),
 			authors: [site.name],

@@ -25,7 +25,7 @@ export function BrandMark() {
           />
         ))}
       </svg>
-      <span className="sr-only">{site.name}</span>
+      <span className="sr-only">{site.brand}</span>
     </span>
   )
 }

@@ -32,10 +32,10 @@ export async function generateMetadata({
 		metadataBase: new URL(site.url),
 			title: {
 				default: dict.meta.title,
-				template: `%s — ${site.shortName}`,
+				template: `%s — ${site.brand}`,
 			},
 			description: dict.meta.description,
-			applicationName: site.shortName,
+			applicationName: site.brand,
 			authors: [{ name: site.name, url: site.url }],
 			creator: site.name,
 			alternates: {
@@ -46,7 +46,7 @@ export async function generateMetadata({
 			},
 			openGraph: {
 				type: "website",
-				siteName: site.shortName,
+				siteName: site.brand,
 				title: dict.meta.title,
 				description: dict.meta.description,
 				url: `/${locale}`,

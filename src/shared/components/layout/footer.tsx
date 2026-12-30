@@ -50,7 +50,7 @@ export function Footer({
 
           <div className="u-label col-span-12 md:col-span-3 md:text-right">
             <span className="block">
-              &copy; {new Date().getFullYear()} {site.shortName}
+              &copy; {new Date().getFullYear()} {site.brand} · {site.shortName}
             </span>
             <span className="text-text-dim mt-1 block">v{packageJson.version}</span>
           </div>

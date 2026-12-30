@@ -1,9 +1,9 @@
 const es = {
   meta: {
-    title: "Elmer Jacobo — Desarrollador full stack · Webs, apps y sistemas",
+    title: "Eskala, por Elmer Jacobo · Desarrollador full stack",
     description:
       "Desarrollador full stack freelance en Trujillo, Perú, para clientes en LatAm y remoto. Creo landing pages, webs, apps móviles y sistemas a medida.",
-    ogAlt: "Elmer Jacobo, desarrollador full stack freelance: webs, apps móviles y sistemas",
+    ogAlt: "Eskala, por Elmer Jacobo, desarrollador full stack freelance: webs, apps móviles y sistemas",
   },
 
   nav: {
@@ -30,10 +30,8 @@ const es = {
   },
 
   hero: {
-    lineOne: "Elmer",
-    lineTwo: "Jacobo",
+    byline: "por Elmer Jacobo",
     role: "Desarrollador full stack",
-    brand: "Creador de Eskala",
     statement: "Creo landing pages, webs, apps móviles y sistemas a medida para negocios.",
     supporting:
       "Trabajo contigo desde la idea hasta el lanzamiento: diseño, programación, pagos y una base que tu equipo pueda mantener. Freelance, remoto desde Perú.",
@@ -66,7 +64,7 @@ const es = {
   projects: {
     index: "04",
     title: "Proyectos",
-    lead: "Herramientas propias y open source que construí para problemas reales de mi día a día y que uso en trabajo real.",
+    lead: "En Eskala publico las herramientas que construyo para problemas reales de mi día a día. Varias son open source.",
     openProject: "Abrir proyecto",
     viewDetails: "Ver detalles",
     close: "Cerrar",
@@ -93,7 +91,8 @@ const es = {
     index: "05",
     title: "Sobre mí",
     bio: [
-      "Trabajo con negocios y emprendedores que necesitan una web, una app o un sistema. Conecto una decisión de negocio con una interfaz clara y una base técnica que el equipo pueda mantener.",
+      "Soy Elmer Jacobo, desarrollador full stack. Eskala es mi marca: aquí construyo webs, apps y sistemas para negocios, y comparto las herramientas y los artículos que salen de ese trabajo.",
+      "Conecto cada decisión de negocio con una interfaz clara y una base técnica que el equipo pueda mantener.",
       "Llevo más de {years} años construyendo productos web y móviles que se usan de verdad: paneles de control, plataformas con suscripción, pagos y herramientas internas. En mi trabajo actual lideré decisiones técnicas de una plataforma con más de 200 usuarios activos, actualicé su base técnica e integré pagos con Stripe.",
       "Puedo entrar para definir una primera versión, mejorar algo que ya tiene usuarios u ordenar un sistema que cada vez cuesta más cambiar. No necesitas tener todo resuelto; basta con contarme qué quieres lograr o qué te está frenando.",
     ],
@@ -265,7 +264,7 @@ const es = {
     copiedLabel: "Copiado",
     languageBadge: "",
     languageNotice: "",
-    ogAlt: "Guías y cheatsheets en PDF de Elmer Jacobo: Claude Code, React, Next.js, Laravel y más",
+    ogAlt: "Guías y cheatsheets en PDF de Eskala: Claude Code, React, Next.js, Laravel y más",
     searchLabel: "Buscar recursos",
     searchPlaceholder: "Título, tecnología o etiqueta...",
     clearSearch: "Limpiar búsqueda",
@@ -465,7 +464,7 @@ const es = {
     booking: "Agendar 30 min",
     email: "hola@eskala.dev",
     whatsappPrefill:
-      "Hola Elmer, vi tu portafolio y quiero conversar sobre un proyecto.",
+      "Hola Elmer, vi tu web Eskala y quiero conversar sobre un proyecto.",
     directLabel: "Trato directo",
     directNote:
       "Hablas directo conmigo, sin intermediarios ni vendedores. Te digo con claridad si puedo ayudarte y cuál es el mejor siguiente paso.",
@@ -569,7 +568,7 @@ const es = {
     ctaSubject: "Leí tu blog y quiero hablar de mi proyecto",
     ctaPrefill:
       "Hola Elmer,\n\nEncontré tu blog y me gustaría conversar sobre un proyecto que quiero construir o mejorar.\n\n",
-    ogAlt: "Blog de Elmer Jacobo sobre webs, apps y sistemas para negocios",
+    ogAlt: "Blog de Eskala sobre webs, apps y sistemas para negocios",
   },
 
   newsletter: {

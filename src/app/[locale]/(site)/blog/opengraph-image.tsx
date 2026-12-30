@@ -5,7 +5,7 @@ import { defaultLocale, hasLocale, locales } from '@/shared/i18n/config'
 import { getDictionary } from '@/shared/i18n/get-dictionary'
 import { OgLogo } from '../_components/og-logo'
 
-export const alt = `${site.shortName} — Blog`
+export const alt = `${site.brand} — Blog`
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -49,7 +49,7 @@ export default async function OpengraphImage({
           <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
             <OgLogo />
             <span style={{ fontSize: 24, letterSpacing: 4, color: '#7F8BAA' }}>
-              {site.shortName.toUpperCase()}
+              {site.brand.toUpperCase()}
             </span>
           </div>
           <span style={{ fontSize: 24, letterSpacing: 4, color: '#6B8AFF' }}>

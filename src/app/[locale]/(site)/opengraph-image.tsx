@@ -5,7 +5,7 @@ import { defaultLocale, hasLocale, locales } from '@/shared/i18n/config'
 import { getDictionary } from '@/shared/i18n/get-dictionary'
 import { OgLogo } from './_components/og-logo'
 
-export const alt = `${site.shortName} — Full-Stack & Mobile Engineer`
+export const alt = `${site.brand} — ${site.shortName}, Full-Stack & Mobile Engineer`
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -22,7 +22,7 @@ export default async function OpengraphImage({
   const { locale: raw } = await params
   const locale = hasLocale(raw) ? raw : defaultLocale
   const dict = await getDictionary(locale)
-  const socials = site.social.map((s) => s.label.toUpperCase()).join(' · ')
+  const domain = new URL(site.url).host
 
   // No custom font is loaded: next/og would need a .ttf shipped in the repo,
   // and Satori cannot use the variable axes of the site fonts anyway. The system grotesque keeps the card on-brand without the binary.
@@ -51,24 +51,22 @@ export default async function OpengraphImage({
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontSize: 118, fontWeight: 800, lineHeight: 0.9, letterSpacing: -4 }}>
-            {dict.hero.lineOne.toUpperCase()}
+          {/* The negative margin cancels the side bearing of the E, so it lines up with the text below. */}
+          <div style={{ fontSize: 208, fontWeight: 800, lineHeight: 0.9, letterSpacing: -2, marginLeft: -17 }}>
+            {site.brand.toUpperCase()}
           </div>
-          <div style={{ fontSize: 118, fontWeight: 800, lineHeight: 0.9, letterSpacing: -4 }}>
-            {dict.hero.lineTwo.toUpperCase()}
-          </div>
-          <div style={{ fontSize: 40, fontWeight: 800, letterSpacing: 2, marginTop: 16, color: '#B4BFDB' }}>
-            {dict.hero.role.toUpperCase()}
+          <div style={{ fontSize: 44, fontWeight: 800, letterSpacing: -0.5, marginTop: 20, color: '#B4BFDB' }}>
+            {dict.hero.byline}
           </div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           <div style={{ display: 'flex', height: 2, background: '#6B8AFF' }} />
-          <div style={{ display: 'flex', fontSize: 28, color: '#B4BFDB' }}>
+          <div style={{ display: 'flex', fontSize: 26, color: '#B4BFDB' }}>
             {dict.hero.statement}
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 20, letterSpacing: 3, color: '#7F8BAA' }}>
-            <span>{socials}</span>
+            <span>{domain.toUpperCase()}</span>
             <span>{site.city.toUpperCase()}, {site.country}</span>
           </div>
         </div>

@@ -50,7 +50,7 @@ export function JsonLd({
 		{
 			'@type': 'ProfessionalService',
 			'@id': businessId,
-			name: site.shortName,
+			name: site.brand,
 			description,
 			url: `${site.url}/${locale}`,
 			image: profileImage,

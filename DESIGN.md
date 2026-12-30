@@ -98,7 +98,7 @@ Two companion Geist typefaces loaded on `<html>` (`src/app/[locale]/layout.tsx` 
 
 | Token | Fluid CSS size | Role |
 | --- | --- | --- |
-| `mega` | `clamp(3.25rem, 10.5vw, 10.5rem)` | Two-line Hero name |
+| `mega` | `clamp(3.25rem, 10.5vw, 10.5rem)` | Hero brand name (the `byline` below it uses `h1`) |
 | `display` | `clamp(2.5rem, 6vw, 5.5rem)` | Closing Contact headline |
 | `h1` | `clamp(2rem, 4vw, 3.5rem)` | Section headings (`SectionHeader`) & internal page `<h1>` (`PageHeader`) |
 | `h2` | `clamp(1.375rem, 2.2vw, 2rem)` | Card titles across Services, Experience, Projects, Process, Resources, Blog & Footer marquee |

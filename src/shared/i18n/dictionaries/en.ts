@@ -2,10 +2,10 @@ import type { Dictionary } from "../dictionary";
 
 const en = {
   meta: {
-    title: "Elmer Jacobo — Full-stack developer · Web, apps & software",
+    title: "Eskala, by Elmer Jacobo · Full-stack developer",
     description:
       "Freelance full-stack developer in Trujillo, Peru, working with clients in Latin America and remotely. I build landing pages, websites, mobile apps, and custom software.",
-    ogAlt: "Elmer Jacobo, freelance full-stack developer: websites, mobile apps, and software",
+    ogAlt: "Eskala, by Elmer Jacobo, freelance full-stack developer: websites, mobile apps, and software",
   },
 
   nav: {
@@ -32,10 +32,8 @@ const en = {
   },
 
   hero: {
-    lineOne: "Elmer",
-    lineTwo: "Jacobo",
+    byline: "by Elmer Jacobo",
     role: "Full-stack developer",
-    brand: "Creator of Eskala",
     statement: "I build landing pages, websites, mobile apps, and custom software for businesses.",
     supporting:
       "I work with you from idea to launch: design, development, payments, and a foundation your team can maintain. Freelance, remote from Peru.",
@@ -68,7 +66,7 @@ const en = {
   projects: {
     index: "04",
     title: "Projects",
-    lead: "Personal and open-source tools I built to solve real problems in my daily workflow and use in real work.",
+    lead: "Eskala is where I publish the tools I build for real problems in my daily work. Several are open source.",
     openProject: "Open project",
     viewDetails: "View details",
     close: "Close",
@@ -95,7 +93,8 @@ const en = {
     index: "05",
     title: "About",
     bio: [
-      "I work with businesses and founders who need a website, an app, or a system. I connect a business decision to a clear interface and a technical foundation the team can maintain.",
+      "I am Elmer Jacobo, a full-stack developer. Eskala is my brand: here I build websites, apps, and software for businesses, and share the tools and articles that come out of that work.",
+      "I connect every business decision to a clear interface and a technical foundation the team can maintain.",
       "I have spent more than {years} years building web and mobile products that people use every day: dashboards, subscription platforms, payments, and internal tools. In my current work I led technical decisions for a platform with more than 200 active users, updated its technical base, and integrated Stripe payments.",
       "I can join to define a first version, improve something that already has users, or bring order to a system that keeps getting harder to change. You do not need everything figured out; just tell me what you want to achieve or what is slowing you down.",
     ],
@@ -267,7 +266,7 @@ const en = {
     copiedLabel: "Copied",
     languageBadge: "In Spanish",
     languageNotice: "This resource is written in Spanish; commands and code snippets are universal.",
-    ogAlt: "PDF guides and cheatsheets by Elmer Jacobo: Claude Code, React, Next.js, Laravel, and more",
+    ogAlt: "PDF guides and cheatsheets by Eskala: Claude Code, React, Next.js, Laravel, and more",
     searchLabel: "Search resources",
     searchPlaceholder: "Title, technology, or tag...",
     clearSearch: "Clear search",
@@ -467,7 +466,7 @@ const en = {
     booking: "Book 30 min",
     email: "hola@eskala.dev",
     whatsappPrefill:
-      "Hi Elmer, I saw your portfolio and I would like to talk about a project.",
+      "Hi Elmer, I saw your website Eskala and I would like to talk about a project.",
     directLabel: "Direct with me",
     directNote:
       "You talk straight to me, with no middlemen or account managers. I will tell you clearly if I can help and the best next step.",
@@ -572,7 +571,7 @@ const en = {
     ctaSubject: "I read your blog and want to talk about my project",
     ctaPrefill:
       "Hi Elmer,\n\nI found your blog and I'd like to talk about a project I want to build or improve.\n\n",
-    ogAlt: "Elmer Jacobo's blog on websites, apps, and software for businesses",
+    ogAlt: "The Eskala blog on websites, apps, and software for businesses",
   },
 
   newsletter: {
