@@ -72,7 +72,7 @@ Projects in `projects.ts` with `category: "experience"` belong to an employer or
 - **Never name them** in a post, code sample, diagram, folder tree, or example, and never name the employer. Use generic wording ("un SaaS B2B con suscripciones", "una app de monitoreo"), and only when it adds real value.
 - **Never share their internals**: user counts, customer data, revenue, scale, infrastructure, migrations, or anything that identifies the product by its details. If the idea only works by describing the company system, ask Elmer first or pick another angle.
 - **No pointers into the site**: never write "puedes verlo en la sección de proyectos" / "see it in the projects section" (there is no single section, and it ties the post to the company work).
-- **Allowed by name**: personal and open-source projects (`category: "project"`: Eskala Sweep, Forge, Eskala Spec, Eskala Arch, DriftWatch, Eskala Cash, Eskala Book).
+- **Allowed by name**: personal and open-source projects (`category: "project"`: Eskala Sweep, Eskala Desk, Eskala Spec, Eskala Arch, DriftWatch, Eskala Cash, Eskala Book).
 - Phrases like "en mis proyectos" or "las APIs que construyo" are fine when generic. If unsure whether a fact comes from company work, ask ONE short question.
 - Before step 6, run `grep -rniE "tarjetly|tlalo|pluviora|sismol|ibc|abeha|t-store|t-shop|sección de proyectos|projects section" content/blog` and fix any new hit. Also apply this to LinkedIn/TikTok captions drafted from the post.
 
