@@ -11,7 +11,7 @@ export function ScrollProgress() {
 	const { scrollYProgress } = useScroll();
 
 	return (
-		<div aria-hidden className="bg-rule fixed inset-x-0 top-0 z-[70] h-0.5">
+		<div aria-hidden className="fixed inset-x-0 top-0 z-[70] h-0.5">
 			<m.span
 				className="bg-accent-fill block h-full w-full origin-left"
 				style={{ scaleX: scrollYProgress }}

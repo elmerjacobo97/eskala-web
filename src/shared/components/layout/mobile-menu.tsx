@@ -43,7 +43,7 @@ export function MobileMenu({
 				requestClose();
 			}}
 			onClose={onCloseAction}
-			className="mobile-menu-dialog bg-accent-fill text-on-accent overscroll-contain fixed inset-0 z-[60] m-0 h-dvh max-h-none w-full max-w-none flex-col p-0 open:flex xl:hidden"
+			className="mobile-menu-dialog bg-accent-fill text-on-accent overscroll-contain fixed inset-0 z-[60] m-0 h-dvh max-h-none w-full max-w-none flex-col p-0 open:flex lg:hidden"
 		>
 			<div className="grid-page items-center py-4">
 				<div className="col-span-12 flex justify-end">

@@ -6,7 +6,7 @@ import { getDictionary } from '@/shared/i18n/get-dictionary'
 import { OgLogo } from './_components/og-logo'
 import { OG_COLORS } from './_components/og-colors'
 
-export const alt = `${site.brand} — ${site.shortName}, Full-Stack & Mobile Engineer`
+export const alt = `${site.brand} by ${site.shortName}, Full-Stack & Mobile Engineer`
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -43,7 +43,7 @@ export default async function OpengraphImage({
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <OgLogo />
+          <OgLogo variant="symbol" />
           <span style={{ fontSize: 24, color: OG_COLORS.accent }}>
             {dict.hero.available}
           </span>

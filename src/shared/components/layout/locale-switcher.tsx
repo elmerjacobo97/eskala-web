@@ -27,7 +27,7 @@ export function LocaleSwitcher({
 		<Link
 			href={href}
 			scroll={false}
-			className="u-meta text-text-dim hover:text-accent hover:bg-surface-inset inline-flex items-center rounded-lg px-2.5 py-2 transition-colors duration-200"
+			className="u-label hover:text-accent hover:bg-surface-inset inline-flex items-center rounded-lg px-2.5 py-2 transition-colors duration-200"
 		>
 			{/*
 			 * No aria-label here. An aria-label that does not contain the visible
@@ -38,8 +38,8 @@ export function LocaleSwitcher({
 			<span
 				className={
 					locale === "es"
-						? "text-text decoration-accent underline decoration-2 underline-offset-4"
-						: "text-text-dim/70"
+						? "text-text font-medium"
+						: undefined
 				}
 			>
 				ES
@@ -50,8 +50,8 @@ export function LocaleSwitcher({
 			<span
 				className={
 					locale === "en"
-						? "text-text decoration-accent underline decoration-2 underline-offset-4"
-						: "text-text-dim/70"
+						? "text-text font-medium"
+						: undefined
 				}
 			>
 				EN

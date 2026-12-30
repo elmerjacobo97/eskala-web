@@ -167,6 +167,19 @@
   }
 }
 
+/* Images that exist once per theme, such as the logo files. */
+@utility only-dark {
+  html.light & {
+    display: none;
+  }
+}
+
+@utility only-light {
+  html:not(.light) & {
+    display: none;
+  }
+}
+
 /* The display voice, only at h2 size and up: Geist Pixel ships one weight and blurs when small. */
 @utility u-wide {
   font-family: var(--font-display);

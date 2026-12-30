@@ -4,7 +4,7 @@ import type { TokenActionState } from "../actions/newsletter-state";
 import { NoticePanel } from "./notice-panel";
 import { TokenActionForm, type TokenActionCopy } from "./token-action-form";
 import type { Locale } from "@/shared/i18n/config";
-import { BrandMark } from "@/shared/components/layout/brand-mark";
+import { BrandLogo } from "@/shared/components/layout/brand-logo";
 import { TransitionLink } from "@/shared/components/motion/transition-link";
 
 /**
@@ -39,7 +39,7 @@ export function NewsletterTokenPage({
 						href={`/${locale}`}
 						className="group inline-flex w-fit items-center py-1"
 					>
-						<BrandMark />
+						<BrandLogo />
 					</TransitionLink>
 
 					<h1 className="text-h1 u-wide mt-12">{title}</h1>

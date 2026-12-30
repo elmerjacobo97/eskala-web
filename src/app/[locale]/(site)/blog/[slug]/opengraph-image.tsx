@@ -82,7 +82,7 @@ export default async function OpengraphImage({
 						<span
 							style={{ fontSize: 22, color: OG_COLORS.textMuted }}
 						>
-							{site.brand} / {dict.blog.title}
+							{dict.blog.title}
 						</span>
 					</div>
 					{metaParts.length > 0 ? (

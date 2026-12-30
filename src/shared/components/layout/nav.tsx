@@ -8,7 +8,7 @@ import type { Locale } from "@/shared/i18n/config";
 import { cn } from "@/shared/lib/cn";
 import type { NavLink } from "./nav-types";
 import { TransitionLink } from "@/shared/components/motion/transition-link";
-import { BrandMark } from "./brand-mark";
+import { BrandLogo } from "./brand-logo";
 import { openCommandPalette } from "./command-palette";
 import { LocaleSwitcher } from "./locale-switcher";
 import { MobileMenu } from "./mobile-menu";
@@ -106,19 +106,17 @@ export function Nav({
 				data-nav
 				className="bg-canvas/80 border-rule fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md"
 			>
-				<div className="grid-page items-center py-3">
-					{/* `py-3` on each nav link: 12px mono gives a ~37px hit box, above
-              the 24px minimum touch target (axe: target-size). */}
+				<div className="page-pad flex h-15 items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr]">
 					<TransitionLink
 						href={`/${locale}`}
-						className="group col-span-6 inline-flex w-fit items-center py-1 xl:col-span-1"
+						className="inline-flex w-fit shrink-0 items-center py-3"
 					>
-						<BrandMark />
+						<BrandLogo />
 					</TransitionLink>
 
 					<nav
 						aria-label="Primary"
-						className="relative z-10 col-span-6 hidden items-center justify-center gap-1 xl:col-span-9 xl:flex 2xl:gap-1.5"
+						className="hidden items-center lg:flex xl:gap-1"
 					>
 						{links.map((link) => (
 							<TransitionLink
@@ -126,7 +124,7 @@ export function Nav({
 								href={link.href}
 								aria-current={isActive(link.href) ? "location" : undefined}
 								className={cn(
-									"u-label hover:text-accent hover:bg-surface-inset focus-visible:text-accent inline-flex items-center rounded-lg px-3.5 py-2 whitespace-nowrap transition-colors duration-200",
+									"u-label hover:text-accent hover:bg-surface-inset focus-visible:text-accent inline-flex items-center rounded-lg px-2.5 py-2 xl:px-3.5 whitespace-nowrap transition-colors duration-200",
 									isActive(link.href)
 										? "bg-surface-raised text-text"
 										: link.highlight
@@ -147,7 +145,7 @@ export function Nav({
 						))}
 					</nav>
 
-					<div className="col-span-6 flex items-center justify-end gap-2.5 xl:col-span-2">
+					<div className="flex items-center justify-end gap-1">
 						<Button
 							onClick={openCommandPalette}
 							aria-label={searchLabel}
@@ -155,7 +153,7 @@ export function Nav({
 							size="sm"
 						>
 							<Search aria-hidden size={14} strokeWidth={1.75} />
-							<kbd className="hidden font-mono text-[0.6875rem] sm:pointer-fine:inline">
+							<kbd className="hidden font-mono text-xs sm:pointer-fine:inline lg:pointer-fine:hidden xl:pointer-fine:inline">
 								{shortcutLabel}
 							</kbd>
 						</Button>
@@ -170,9 +168,9 @@ export function Nav({
 							aria-expanded={open}
 							tone="soft"
 							size="sm"
-							className="xl:hidden"
+							className="ml-2 lg:hidden"
 						>
-							{menuLabel}
+							<span className="max-[22.5rem]:sr-only">{menuLabel}</span>
 							<Menu aria-hidden size={14} strokeWidth={1.75} />
 						</Button>
 					</div>

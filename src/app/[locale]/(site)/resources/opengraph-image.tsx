@@ -47,12 +47,7 @@ export default async function OpengraphImage({
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-            <OgLogo />
-            <span style={{ fontSize: 24, color: OG_COLORS.textMuted }}>
-              {site.brand}
-            </span>
-          </div>
+          <OgLogo />
           <span style={{ fontSize: 24, color: OG_COLORS.accent }}>
             {site.city}, {site.country}
           </span>

@@ -76,7 +76,6 @@ export default async function OpengraphImage({
 						<span
 							style={{ fontSize: 22, color: OG_COLORS.textMuted }}
 						>
-							{site.brand} /{" "}
 							{dict.resources.title}
 						</span>
 					</div>
