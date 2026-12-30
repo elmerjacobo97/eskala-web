@@ -43,10 +43,10 @@ Aim for 2 pages, two columns each. Start from this skeleton; `opencode-cheatshee
 
 ```html
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><title>NAME: guía de comandos · elmerjacobo.dev</title><link rel="stylesheet" href="cheatsheet.css"></head>
+<html lang="es"><head><meta charset="utf-8"><title>NAME: guía de comandos · eskala.dev</title><link rel="stylesheet" href="cheatsheet.css"></head>
 <body>
 <div class="page">
-  <header class="hero"><div class="top"><span>[ Referencia rápida · VERSION · Español ]</span><span>elmerjacobo.dev</span></div><h1>NAME</h1><p>One line on what is inside.</p></header>
+  <header class="hero"><div class="top"><span>[ Referencia rápida · VERSION · Español ]</span><span>eskala.dev</span></div><h1>NAME</h1><p>One line on what is inside.</p></header>
   <div class="cols">
     <div class="col">
       <section><h2><i>01</i>Section</h2>
@@ -58,10 +58,10 @@ Aim for 2 pages, two columns each. Start from this skeleton; `opencode-cheatshee
       <div class="tip"><small>Tip</small><b>Title</b><p>Text.</p></div>
     </div>
   </div>
-  <footer><span>NAME · Cheatsheet</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 1 / 2</span></footer>
+  <footer><span>NAME · Cheatsheet</span><span><a href="https://eskala.dev">eskala.dev</a> · 1 / 2</span></footer>
 </div>
 <div class="page">
-  <div class="strip"><span>[ NAME ]</span><span>elmerjacobo.dev</span></div>
+  <div class="strip"><span>[ NAME ]</span><span>eskala.dev</span></div>
   <div class="cols">...</div>
   <footer>...</footer>
 </div>

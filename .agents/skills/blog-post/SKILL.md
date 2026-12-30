@@ -91,5 +91,5 @@ Add a fenced ` ```mermaid ` diagram when the post explains a lifecycle, request/
 3. Run the prose through the **humanizer** skill (leave frontmatter and code untouched).
 4. Translate to EN: same order, same code blocks, natural (not literal) English. Run humanizer on it too.
 5. Run `pnpm lint && pnpm exec tsc --noEmit && pnpm build` and check that `/es/blog/<slug>` and `/en/blog/<slug>` appear in the build output. Do not start `pnpm dev`. If the frontmatter fails the schema, the post silently disappears.
-6. If the topic came from a Notion calendar row, update that row's captions: TikTok and Instagram get "Guía completa con ejemplos en elmerjacobo.dev (sección Blog) 🔗" (Instagram: "en el link de mi bio"), Facebook gets `https://elmerjacobo.dev/es/blog/<slug>`. Add a "Antes de publicar: despliega el artículo" note at the top of the row.
+6. If the topic came from a Notion calendar row, update that row's captions: TikTok and Instagram get "Guía completa con ejemplos en eskala.dev (sección Blog) 🔗" (Instagram: "en el link de mi bio"), Facebook gets `https://eskala.dev/es/blog/<slug>`. Add a "Antes de publicar: despliega el artículo" note at the top of the row.
 7. Report in 3 lines: files created, category, which fact Elmer should double-check (and confirm the privacy grep came back clean).
