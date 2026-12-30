@@ -31,7 +31,7 @@ export async function buildPostEmail({
   return renderEmail(
     <EmailLayout
       locale={locale}
-      eyebrow={`${site.brand} / Blog`}
+      eyebrow="Blog"
       preheader={post.description}
       footer={
         <EmailFooter

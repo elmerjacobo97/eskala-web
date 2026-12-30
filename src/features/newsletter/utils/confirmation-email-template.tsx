@@ -28,7 +28,7 @@ export async function buildConfirmationEmail({
   return renderEmail(
     <EmailLayout
       locale={locale}
-      eyebrow={`${site.brand} / Blog`}
+      eyebrow="Blog"
       preheader={copy.confirmBody}
       footer={
         <EmailFooter

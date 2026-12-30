@@ -33,8 +33,9 @@ export const EMAIL_COLORS = {
 
 export const EMAIL_BODY_FONT_STACK = 'Arial,Helvetica,sans-serif'
 
-// Gmail blocks SVG, so the brand mark is the PNG app icon.
-const LOGO_SIZE = 36
+// Gmail blocks SVG, so the logo is a PNG. It carries its own canvas-colored
+// background (4px margin) to stay readable when a client darkens the email.
+const LOGO_SIZE = { width: 90, height: 27 }
 
 const labelStyle: CSSProperties = {
   color: EMAIL_COLORS.textDim,
@@ -216,15 +217,14 @@ export function EmailLayout({
       {preheader ? <Preview>{preheader}</Preview> : null}
       <Body style={{ background: EMAIL_COLORS.canvas, color: EMAIL_COLORS.text, margin: 0, padding: 0 }}>
         <Container style={{ maxWidth: 560, padding: '40px 16px', width: '100%' }}>
-          <Section style={{ padding: '0 4px 16px' }}>
+          <Section style={{ padding: '0 4px 16px 0' }}>
             <Row>
-              <Column style={{ width: LOGO_SIZE + 12, verticalAlign: 'middle' }}>
+              <Column style={{ width: LOGO_SIZE.width + 8, verticalAlign: 'middle' }}>
                 <Img
-                  src={new URL('/icon-192.png', site.url).toString()}
+                  src={new URL('/brand/eskala-logo-email.png', site.url).toString()}
                   alt={site.brand}
-                  width={LOGO_SIZE}
-                  height={LOGO_SIZE}
-                  style={{ borderRadius: 8, display: 'block' }}
+                  {...LOGO_SIZE}
+                  style={{ display: 'block' }}
                 />
               </Column>
               <Column style={{ verticalAlign: 'middle' }}>
