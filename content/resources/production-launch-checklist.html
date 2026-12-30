@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><title>Antes de salir a producción: checklist · Eskala</title><link rel="stylesheet" href="cheatsheet.css"></head>
-<body class="roomy">
-<div class="page">
+<body>
+<div class="page roomy">
   <header class="hero">
     <div class="top"><span>[ Checklist · Lanzamiento · Español ]</span><span>Eskala</span></div>
     <h1>Antes de salir a producción</h1>
@@ -24,6 +24,11 @@
         <div class="row wide"><span class="key text">Permisos mínimos</span><span>La aplicación conecta con un usuario limitado a sus tablas, no con el superusuario</span></div>
         <div class="row wide"><span class="key text">Conexiones y migraciones</span><span>Pool de conexiones configurado y migraciones aplicadas antes o al arrancar sin bloqueos</span></div>
       </section>
+      <div class="tip">
+        <small>Señal de alerta</small>
+        <b>Un backup sin probar no es un backup</b>
+        <p>Restaurar una copia en un entorno aparte toma diez minutos. Descubrir que falla el día de un incidente cuesta mucho más.</p>
+      </div>
     </div>
     <div class="col">
       <section><h2><i>04</i>Seguridad básica</h2>
@@ -42,17 +47,12 @@
         <div class="row wide"><span class="key text">Logs limpios y útiles</span><span>Registra IDs de petición y errores sin imprimir contraseñas, tokens ni tarjetas</span></div>
         <div class="row wide"><span class="key text">Monitor de disponibilidad</span><span>Revisión automática cada minuto contra un endpoint <code>/health</code> que valide la base de datos</span></div>
       </section>
-      <div class="tip">
-        <small>Señal de alerta</small>
-        <b>Un backup sin probar no es un backup</b>
-        <p>Restaurar una copia en un entorno aparte toma diez minutos. Descubrir que falla el día de un incidente cuesta mucho más.</p>
-      </div>
     </div>
   </div>
   <footer><span>Antes de salir a producción · Checklist</span><span><a href="https://eskala.dev">eskala.dev</a> · por Elmer Jacobo · 1 / 2</span></footer>
 </div>
 
-<div class="page">
+<div class="page airy">
   <div class="strip"><span>[ Antes de salir a producción ]</span><span>Eskala</span></div>
   <div class="cols">
     <div class="col">
@@ -72,6 +72,11 @@
         <div class="row wide"><span class="key text">Canal de soporte probado</span><span>El formulario o correo de contacto entrega mensajes reales a alguien que responde</span></div>
         <div class="row wide"><span class="key text">Accesos documentados</span><span>Dominio, hosting y base de datos registrados a nombre del dueño del proyecto con <code>2FA</code></span></div>
       </section>
+      <div class="tip">
+        <small>Regla de oro</small>
+        <b>Lanza cuando puedas responder</b>
+        <p>Evita publicar un viernes por la tarde o justo antes de desconectarte. Las primeras horas son las que sacan a la luz casi todos los fallos.</p>
+      </div>
     </div>
     <div class="col">
       <section><h2><i>10</i>Comprobaciones desde terminal</h2>
@@ -90,11 +95,6 @@
         <div class="step"><i>3</i><div><b>Despliega y prueba como usuario</b><div class="keys"><span class="key">registro</span><span class="key">pago</span><span class="key">celular</span></div></div></div>
         <div class="step"><i>4</i><div><b>Vigila alertas y logs</b><div class="keys"><span class="key">/health</span><span class="key">errores</span><span class="key">uptime</span></div></div></div>
       </section>
-      <div class="tip">
-        <small>Regla de oro</small>
-        <b>Lanza cuando puedas responder</b>
-        <p>Evita publicar un viernes por la tarde o justo antes de desconectarte. Las primeras horas son las que sacan a la luz casi todos los fallos.</p>
-      </div>
     </div>
   </div>
   <footer><span>Antes de salir a producción · Checklist</span><span><a href="https://eskala.dev">eskala.dev</a> · por Elmer Jacobo · 2 / 2</span></footer>

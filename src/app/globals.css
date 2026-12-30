@@ -869,6 +869,8 @@ dialog::backdrop {
 
 .cheatsheet-body pre {
   overflow-x: auto;
+  /* The font is proportional: the samples align their columns with tabs. */
+  tab-size: 6em;
   background: var(--color-surface-inset);
   border: 1px solid var(--color-rule);
   border-radius: 0.75rem;

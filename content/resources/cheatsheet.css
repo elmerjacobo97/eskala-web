@@ -1,19 +1,18 @@
 /* Shared styles for the PDF cheatsheets. Tokens follow DESIGN.md. */
-@font-face { font-family: "Sora"; src: url("fonts/sora-latin.woff2") format("woff2"); font-weight: 100 800; }
-@font-face { font-family: "Geist Mono"; src: url("fonts/geist-mono-latin.woff2") format("woff2"); font-weight: 100 900; }
-@font-face { font-family: "Geist Mono"; src: url("fonts/geist-mono-symbols.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+2000-23FF; }
+/* The static file, never the variable one: Chrome turns a variable font into drawings and the PDF grows from 70 KB to 5 MB. */
+@font-face { font-family: "Geist Pixel"; src: url("fonts/geist-pixel-square.woff2") format("woff2"); font-weight: 100 900; }
 @page { size: A4; margin: 0; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-:root { --ink: #131312; --paper: #fdfcfa; --rule: #dedbd3; --muted: #6b675f; --accent: #f4b740; --accent-ink: #8a5a00; --tint: #eceae4; --chalk: #f0eee8; --soft: #b3b0a7; }
-html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { text-rendering: geometricPrecision; font-family: "Sora", sans-serif; color: var(--ink); background: var(--paper); font-size: 7.7pt; line-height: 1.32; }
+:root { --ink: #131312; --paper: #fdfcfa; --rule: #dedbd3; --muted: #6b675f; --accent: #f4b740; --accent-ink: #8a5a00; --copy: #45423b; --tint: #e4e0d5; --chalk: #f0eee8; --soft: #b3b0a7; }
+html { font-synthesis: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { text-rendering: geometricPrecision; font-family: "Geist Pixel", monospace; color: var(--ink); background: var(--paper); font-size: 8pt; line-height: 1.32; }
 .page { width: 210mm; height: 297mm; overflow: hidden; display: flex; flex-direction: column; break-after: page; }
-.mono, code, .key { font-family: "Geist Mono", monospace; }
+code, pre { font-family: inherit; }
 
 .hero { background: var(--ink); color: var(--chalk); padding: 8mm 12mm 6mm; }
-.hero .top, .strip, footer { display: flex; justify-content: space-between; align-items: center; font-family: "Geist Mono", monospace; font-size: 7pt; letter-spacing: 0.18em; text-transform: uppercase; }
+.hero .top, .strip, footer { display: flex; justify-content: space-between; align-items: center; font-size: 8pt; }
 .hero .top span:first-child { color: var(--accent); }
-.hero h1 { margin-top: 5mm; font-size: 34pt; font-weight: 800; line-height: 0.9; letter-spacing: -0.02em; text-transform: uppercase; }
+.hero h1 { text-wrap: balance; margin-top: 5mm; font-size: 40pt; font-weight: 400; line-height: 0.9; }
 .hero p { margin-top: 2.5mm; font-size: 9pt; color: var(--soft); }
 .strip { background: var(--ink); color: var(--chalk); padding: 4mm 12mm; }
 .strip span:first-child { color: var(--accent); }
@@ -21,28 +20,28 @@ body { text-rendering: geometricPrecision; font-family: "Sora", sans-serif; colo
 .cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; padding: 5mm 12mm 0; }
 .col { display: flex; flex-direction: column; gap: 4.2mm; min-height: 0; }
 
-h2 { display: flex; align-items: baseline; gap: 3mm; border-top: 1.6pt solid var(--ink); padding: 1.6mm 0 0.8mm; font-size: 9.6pt; font-weight: 800; letter-spacing: -0.005em; text-transform: uppercase; }
-h2 i { font-family: "Geist Mono", monospace; font-style: normal; font-weight: 500; font-size: 8pt; color: var(--accent-ink); }
-h3 { margin: 1.8mm 0 0.3mm; font-family: "Geist Mono", monospace; font-size: 6.8pt; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+h2 { display: flex; align-items: baseline; gap: 3mm; border-top: 1.6pt solid var(--ink); padding: 1.6mm 0 0.8mm; font-size: 13pt; font-weight: 400; }
+h2 i { font-style: normal; font-size: 9pt; color: var(--accent-ink); }
+h3 { margin: 1.8mm 0 0.3mm; font-size: 9pt; font-weight: 400; color: var(--accent-ink); }
 
-.row { display: grid; grid-template-columns: 28mm 1fr; gap: 2.4mm; align-items: baseline; padding: 0.8mm 0; border-bottom: 0.5pt solid var(--rule); }
+.row { display: grid; grid-template-columns: 28mm 1fr; gap: 2.4mm; align-items: baseline; padding: 0.7mm 0; border-bottom: 0.5pt solid var(--rule); color: var(--copy); }
 .row.wide { grid-template-columns: 1fr; gap: 0.4mm; }
-.key { justify-self: start; font-size: 7pt; font-weight: 600; background: var(--tint); padding: 0.3mm 1.2mm; }
-.key.text { font-family: "Sora", sans-serif; background: none; padding: 0; font-size: 7.7pt; font-weight: 700; }
-code { font-size: 0.94em; font-weight: 500; background: var(--tint); padding: 0 0.7mm; }
+.key { justify-self: start; font-size: 8pt; color: var(--ink); background: var(--tint); padding: 0.3mm 1.2mm; }
+.key.text { background: none; padding: 0; font-size: 8.6pt; }
+code { font-size: 1em; color: var(--ink); background: var(--tint); padding: 0 0.7mm; }
 .alias { color: var(--muted); }
-.fine { margin-top: 1.2mm; font-size: 6.9pt; color: var(--muted); }
+.fine { margin-top: 1.2mm; font-size: 7.6pt; color: var(--muted); }
 
 .col > section + .tip { margin-top: auto; }
 .tip { background: var(--ink); color: var(--chalk); padding: 3mm 3.4mm; }
-.tip small { display: block; font-family: "Geist Mono", monospace; font-size: 6.8pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
-.tip b { display: block; margin: 1.4mm 0 1mm; font-size: 8.6pt; }
+.tip small { display: block; font-size: 7.6pt; color: var(--accent); }
+.tip b { display: block; margin: 1.2mm 0 1mm; font-size: 10.5pt; font-weight: 400; }
 .tip p { color: var(--soft); }
 .tip code { background: #252522; color: var(--accent); }
 
-.step { display: grid; grid-template-columns: 11mm 1fr; gap: 3mm; padding: 1.6mm 0; border-bottom: 0.5pt solid var(--rule); }
-.step > i { font-style: normal; font-size: 20pt; font-weight: 800; line-height: 1; color: transparent; -webkit-text-stroke: 0.8pt var(--ink); }
-.step b { display: block; font-size: 8.6pt; text-transform: uppercase; }
+.step { color: var(--copy); display: grid; grid-template-columns: 11mm 1fr; gap: 3mm; padding: 1.6mm 0; border-bottom: 0.5pt solid var(--rule); }
+.step > i { font-style: normal; font-size: 20pt; line-height: 1; color: var(--accent-ink); }
+.step b { display: block; font-size: 10.5pt; font-weight: 400; color: var(--ink); }
 .step .keys { margin-top: 1.4mm; display: flex; gap: 1.4mm; flex-wrap: wrap; }
 
 footer { margin: 0 12mm; padding: 3mm 0 5mm; border-top: 0.5pt solid var(--rule); color: var(--muted); margin-top: 3mm; }
@@ -52,20 +51,50 @@ footer a { color: var(--ink); text-decoration: none; }
 .keyset { display: flex; flex-wrap: wrap; gap: 1mm; }
 
 /* Shorter guides get a larger scale. */
-body.roomy { font-size: 8.2pt; }
-.roomy .key { font-size: 7.4pt; }
-.roomy .key.text { font-size: 8.2pt; }
+.roomy { font-size: 8.6pt; }
+.roomy .key { font-size: 8.4pt; }
+.roomy .key.text { font-size: 9.2pt; }
 .roomy .row { padding: 1mm 0; }
-.roomy .fine { font-size: 7.3pt; }
-.roomy .step b, .roomy .tip b { font-size: 9pt; }
+.roomy .fine { font-size: 8pt; }
+.roomy .step b, .roomy .tip b { font-size: 11pt; }
+
+/* Short guides: larger text and more air, so a page never looks half empty. */
+.airy { font-size: 9.6pt; }
+.airy .key { font-size: 9.2pt; }
+.airy .key.text { font-size: 10pt; }
+.airy .row { padding: 1.7mm 0; }
+.airy pre { font-size: 9pt; }
+.airy .fine { font-size: 8.8pt; }
+.airy .col { gap: 6.5mm; }
+.airy .step { padding: 2.4mm 0; }
+.airy .step b, .airy .tip b { font-size: 12.5pt; }
+
+/* Roomy text with the spacing of the airy pages. */
+.open .row { padding: 1.6mm 0; }
+.open .col { gap: 6mm; }
+
+/* Same text size, tighter rows: for a page that misses by a few millimetres. */
+.snug .row, .dense .row { padding: 0.55mm 0; }
+.snug .col, .dense .col { gap: 3.2mm; }
+
+/* Gives the fuller second column a little more width. */
+.wide-right .cols { grid-template-columns: 0.94fr 1.06fr; }
+
+/* Very full guides: the smallest scale that still reads well in print. */
+.dense { font-size: 7.7pt; }
+.dense .key { font-size: 7.7pt; }
+.dense .step { padding: 1mm 0; }
+.dense .step b { font-size: 9.5pt; }
+.dense .tip { padding: 2.4mm 3.2mm; }
+.dense h2 { font-size: 12pt; padding: 1.3mm 0 0.5mm; }
 
 /* Code sample block. */
-pre { background: var(--ink); color: var(--chalk); padding: 3mm 3.4mm; margin: 1.2mm 0; font-family: "Geist Mono", monospace; font-size: 6.9pt; line-height: 1.5; white-space: pre; }
+pre { background: var(--ink); color: var(--chalk); padding: 3mm 3.4mm; margin: 1.2mm 0; font-size: 7.6pt; line-height: 1.5; white-space: pre; tab-size: 16mm; } /* the font is proportional: align columns with tabs, never with spaces */
 pre i { font-style: normal; color: var(--accent); }
-.hero .facts { margin-top: 3mm; display: flex; gap: 2mm; font-family: "Geist Mono", monospace; font-size: 6.8pt; letter-spacing: 0.1em; text-transform: uppercase; }
+.hero .facts { margin-top: 3mm; display: flex; gap: 2mm; font-size: 7.6pt; }
 .hero .facts span { border: 0.6pt solid #4c4b45; padding: 1mm 2mm; }
 .group { padding: 0.8mm 0; border-bottom: 0.5pt solid var(--rule); }
 .group h3 { margin: 0 0 0.8mm; }
 
-/* Eskala "Peldaños" mark ahead of the site address in the header of every page. */
-.hero .top > span:last-child::before, .strip > span:last-child::before { content: ""; display: inline-block; width: 3.6mm; height: 3.6mm; margin: -1mm 2mm -1mm 0; vertical-align: -0.6mm; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23f4b740' d='M2 0h6v2H2z'/%3E%3Cpath fill='%23f0eee8' d='M1 3h6v2H1zM0 6h6v2H0z'/%3E%3C/svg%3E") left center / contain no-repeat; }
+/* The Eskala logo file replaces the text in the header of every page. 82 x 19 pixel grid. */
+.hero .top > span:last-child, .strip > span:last-child { width: 20.5mm; height: 4.75mm; margin: -1mm 0; overflow: hidden; font-size: 0; background: url("../../public/brand/eskala-logo-dark.svg") right center / contain no-repeat; }
