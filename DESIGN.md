@@ -161,5 +161,6 @@ Icons follow the label (16px in `md`, 14px in `sm`). Only the previous chevron, 
 
 ## Icons & Motion
 
-- **Icons:** Lucide React with rounded default strokes (`strokeWidth={1.75}`), harmonized with the rounded surfaces. The Eskala "Peldaños" mark (`src/shared/lib/brand-mark.ts`) remains separate.
+- **Icons:** Lucide React with rounded default strokes (`strokeWidth={1.75}`), harmonized with the rounded surfaces. The Eskala brand files remain separate.
+- **Logo:** the Peldaños steps are the E of "Eskala". It is a drawn file (`public/brand/eskala-logo-{dark,light}.svg`), never live text or shapes written in a component, and it renders at whole multiples of its 82×19 grid. Small square spots (favicon, app icon, avatar) use the symbol alone. Product names are always written in full ("Eskala Cash").
 - **Motion:** Framer Motion (`LazyMotion` + `domAnimation` + `MotionConfig reducedMotion="user"`), native scrolling, `cubic-bezier(0.22, 1, 0.36, 1)` curve, non-overlapping `<Reveal>` and `<MediaReveal>` entrances, and `useModalDialog` scroll locking. The steps rising in the hero and in Process are the only authored entrances; everything else uses the quiet reveals. No looping motion, pointer spotlights, or cards that grow on hover.
