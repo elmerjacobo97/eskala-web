@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { Mail } from "lucide-react";
 
 import { Reveal } from "@/shared/components/motion/reveal";
 import { PixelScene } from "@/shared/components/ui/pixel-scene";
@@ -10,8 +9,8 @@ import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import { summitScene } from "../data/summit-scene";
 import { CalButton } from "./cal-button";
-import { ChannelRow } from "./channel-row";
 import { ContactForm } from "./contact-form";
+import { EmailLink } from "./email-link";
 import { WhatsAppLink } from "./whatsapp-link";
 
 export function Contact({
@@ -52,12 +51,7 @@ export function Contact({
 								closeLabel={closeLabel}
 								locale={locale}
 							/>
-							<ChannelRow
-								label="Email"
-								value={site.email}
-								href={`mailto:${site.email}`}
-								icon={Mail}
-							/>
+							<EmailLink copiedLabel={dict.emailCopied} />
 						</div>
 
 						<div className="mt-10 flex items-start gap-5">

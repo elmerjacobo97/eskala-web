@@ -436,6 +436,7 @@ const en = {
     whatsapp: "WhatsApp",
     booking: "Book 30 min",
     email: "hola@eskala.dev",
+    emailCopied: "Email copied",
     whatsappPrefill:
       "Hi Elmer, I saw your website Eskala and I would like to talk about a project.",
     directNote:

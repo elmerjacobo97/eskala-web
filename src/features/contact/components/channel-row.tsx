@@ -12,6 +12,7 @@ import type { AnalyticsEvent } from "@/shared/lib/analytics";
  *
  * `onActivateAction` turns the row into a button-like control that still
  * carries a real href, so it works without JS and on middle-click.
+ * `onFollow` runs next to the normal navigation instead of replacing it.
  */
 export function ChannelRow({
 	label,
@@ -20,6 +21,7 @@ export function ChannelRow({
 	icon: Icon,
 	external,
 	onActivateAction,
+	onFollow,
 	analyticsEvent,
 	analyticsSource,
 }: {
@@ -29,10 +31,12 @@ export function ChannelRow({
 	icon?: LucideIcon;
 	external?: boolean;
 	onActivateAction?: () => void;
+	onFollow?: () => void;
 	analyticsEvent?: AnalyticsEvent;
 	analyticsSource?: string;
 }) {
 	const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+		onFollow?.();
 		if (!onActivateAction) return;
 		if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)
 			return;
