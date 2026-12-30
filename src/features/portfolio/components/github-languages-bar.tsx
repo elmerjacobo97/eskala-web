@@ -39,9 +39,10 @@ export function GithubLanguagesBar({
 
 	return (
 		<div onMouseLeave={() => setActiveName(null)}>
-			<div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+			{/* Always two lines: the hover text is shorter and would change the height. */}
+			<div className="space-y-1">
 				<p className="u-meta text-text">{labels.label}</p>
-				<p className="u-label tabular-nums">
+				<p className="u-label truncate tabular-nums">
 					{activeItem
 						? `${displayName(activeItem)}: ${activeItem.count} ${ofTotalShort} ${totalRepos} ${labels.reposUnit}`
 						: `${totalRepos} ${labels.reposUnit} · ${labels.pixelLegend}`}
@@ -50,7 +51,7 @@ export function GithubLanguagesBar({
 
 			<div
 				aria-hidden
-				className="mt-4 grid grid-flow-col grid-rows-4 gap-[2px] sm:grid-rows-2 sm:gap-[3px]"
+				className="mt-4 grid grid-flow-col grid-rows-4 gap-[2px] sm:max-lg:grid-rows-2"
 			>
 				{items.flatMap((item, index) =>
 					Array.from({ length: item.percentage }, (_, pixel) => (
@@ -67,7 +68,7 @@ export function GithubLanguagesBar({
 				)}
 			</div>
 
-			<ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+			<ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5">
 				{items.map((item, index) => (
 					<li
 						key={item.name}

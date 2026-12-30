@@ -18,7 +18,7 @@ export async function GithubActivity({
 	const profileUrl = site.social.find((link) => link.label === "GitHub")?.href;
 
 	return (
-		<Reveal tall className="col-span-12 mt-14 lg:mt-16">
+		<Reveal tall className="col-span-12 mt-12">
 			<GithubActivityPanel
 				data={data}
 				profileUrl={profileUrl}

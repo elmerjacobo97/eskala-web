@@ -60,28 +60,35 @@ export function GithubActivityPanel({
 	];
 
 	return (
-		<div className="border-rule bg-surface-inset relative overflow-hidden rounded-2xl border p-6 sm:p-8 lg:p-10">
+		<div className="border-rule bg-surface-inset relative overflow-hidden rounded-2xl border p-6 sm:p-8">
 			<div className="flex flex-wrap items-end justify-between gap-6">
 				<div>
 					<h3 className="text-h3">{dict.label}</h3>
-					<p className="text-text-secondary mt-3 flex flex-wrap items-baseline gap-x-3">
+					<p className="text-text-secondary mt-2 flex flex-wrap items-baseline gap-x-3">
 						<span className="text-h2 u-wide text-text">{data.stats.total}</span>
 						{dict.summary}
 					</p>
 				</div>
 
-				<SegmentedTabs
-					ariaLabel={dict.label}
-					value={view}
-					onChange={setView}
-					items={[
-						{ id: "trend", label: dict.tabs.trend },
-						{ id: "calendar", label: dict.tabs.calendar },
-					]}
-				/>
+				<div className="flex flex-wrap items-center gap-3">
+					<SegmentedTabs
+						ariaLabel={dict.label}
+						value={view}
+						onChange={setView}
+						items={[
+							{ id: "trend", label: dict.tabs.trend },
+							{ id: "calendar", label: dict.tabs.calendar },
+						]}
+					/>
+					{profileUrl && (
+						<ArrowLink href={profileUrl} external tone="soft">
+							{dict.cta}
+						</ArrowLink>
+					)}
+				</div>
 			</div>
 
-			<div className="mt-10">
+			<div className="mt-8 grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
 				<AnimatePresence mode="wait" initial={false}>
 					<m.div
 						key={view}
@@ -89,6 +96,7 @@ export function GithubActivityPanel({
 						animate={{ opacity: 1, y: 0 }}
 						exit={reduced ? undefined : { opacity: 0, transition: { duration: 0.1 } }}
 						transition={{ duration: 0.22, ease: MOTION_EASE }}
+						className="min-w-0"
 					>
 						{view === "trend" ? (
 							<GithubMonthlyChart
@@ -109,35 +117,29 @@ export function GithubActivityPanel({
 						)}
 					</m.div>
 				</AnimatePresence>
-			</div>
 
-			<dl className="border-rule divide-rule mt-10 grid divide-y border-y sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-				{kpis.map((kpi) => (
-					<div
-						key={kpi.label}
-						className="flex items-baseline justify-between gap-4 py-4 sm:flex-col sm:justify-start sm:gap-1 sm:px-6 sm:first:pl-0"
-					>
-						<dt className="u-label">{kpi.label}</dt>
-						<dd className="text-h3 text-text tabular-nums">{kpi.value}</dd>
-					</div>
-				))}
-			</dl>
+				<div className="flex min-w-0 flex-col justify-between gap-8">
+					<dl className="divide-rule divide-y">
+						{kpis.map((kpi) => (
+							<div
+								key={kpi.label}
+								className="flex items-baseline justify-between gap-4 py-2.5 first:pt-0"
+							>
+								<dt className="u-label">{kpi.label}</dt>
+								<dd className="u-meta text-text tabular-nums">{kpi.value}</dd>
+							</div>
+						))}
+					</dl>
 
-			<div className="mt-10 flex flex-col gap-8">
-			{data.languages && (
-				<GithubLanguagesBar
-					totalRepos={data.languages.totalRepos}
-					items={data.languages.items}
-					labels={dict.languages}
-					ofTotalShort={dict.chart.ofTotalShort}
-				/>
-			)}
-
-			{profileUrl && (
-				<ArrowLink href={profileUrl} external tone="soft" className="self-start">
-					{dict.cta}
-				</ArrowLink>
-			)}
+					{data.languages && (
+						<GithubLanguagesBar
+							totalRepos={data.languages.totalRepos}
+							items={data.languages.items}
+							labels={dict.languages}
+							ofTotalShort={dict.chart.ofTotalShort}
+						/>
+					)}
+				</div>
 			</div>
 		</div>
 	);

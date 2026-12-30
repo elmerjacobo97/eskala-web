@@ -29,7 +29,7 @@ export function About({
 			<div className="grid-page">
 				<SectionHeader title={dict.title} />
 
-				<MediaReveal className="bg-surface border-rule @container relative col-span-12 mt-16 aspect-4/5 overflow-hidden rounded-2xl border sm:col-span-8 sm:col-start-3 lg:col-span-5 lg:col-start-1">
+				<MediaReveal className="bg-surface border-rule @container relative col-span-12 mt-12 aspect-4/5 overflow-hidden rounded-2xl border sm:col-span-8 sm:col-start-3 lg:col-span-5 lg:col-start-1">
 					<Image
 						src="/images/profile/elmer-jacobo-portrait.webp"
 						alt={dict.portraitAlt}
@@ -43,10 +43,10 @@ export function About({
 					/>
 				</MediaReveal>
 
-				<Reveal className="col-span-12 mt-12 lg:col-span-6 lg:col-start-7 lg:mt-16">
-					<div className="space-y-6">
+				<Reveal className="col-span-12 mt-12 lg:col-span-6 lg:col-start-7">
+					<div className="space-y-5">
 						{dict.bio.map((para) => (
-							<p key={para} className="text-lead text-text-secondary">
+							<p key={para} className="text-body text-text-secondary">
 								{para}
 							</p>
 						))}
@@ -74,7 +74,7 @@ export function About({
 					{/* gap-x-10 and min-w-0: at three equal columns inside a six-column
               band, "100%" at text-h1 all but touched the next cell and pushed
               its own label into the page gutter. */}
-					<dl className="border-rule mt-14 grid border-t sm:grid-cols-3 sm:gap-x-10 sm:gap-y-8 sm:pt-10">
+					<dl className="border-rule mt-10 grid border-t sm:grid-cols-3 sm:gap-x-10 sm:gap-y-8 sm:pt-8">
 						{dict.stats.map((stat) => (
 							<div
 								key={stat.label}

@@ -86,9 +86,10 @@ export function GithubMonthlyChart({
 
 	return (
 		<div>
-			<div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+			{/* Always two lines: month names differ in length and would move the chart. */}
+			<div className="space-y-1">
 				{active ? (
-					<p className="u-meta text-text-secondary tabular-nums">
+					<p className="u-meta text-text-secondary truncate tabular-nums">
 						<span className="text-accent">{formatMonth(active, "full")}</span> ·{" "}
 						<span className="text-text">{active.count}</span> {unit(active.count)}
 						<span className="max-sm:hidden">
