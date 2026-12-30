@@ -67,10 +67,10 @@ pnpm build
 
 ## Deployment
 
-This repository deploys to the existing Vercel project `my-portfolio`, which owns `eskala.dev`.
+This repository deploys to the existing Vercel project `eskala-web`, which owns `eskala.dev`.
 
 ```bash
-vercel link --yes --scope elmer-jacobos-projects --project my-portfolio
+vercel link --yes --scope elmer-jacobos-projects --project eskala-web
 vercel --prod --scope elmer-jacobos-projects
 ```
 

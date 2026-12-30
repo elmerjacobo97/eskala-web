@@ -28,7 +28,7 @@ export const site = {
 	},
 	/** Blog comments live in GitHub Discussions; ids come from https://giscus.app. */
 	giscus: {
-		repo: "elmerjacobo97/portfolio-gsap-v2",
+		repo: "elmerjacobo97/eskala-web",
 		repoId: process.env.NEXT_PUBLIC_GISCUS_REPO_ID ?? "",
 		category: process.env.NEXT_PUBLIC_GISCUS_CATEGORY ?? "Announcements",
 		categoryId: process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID ?? "",
