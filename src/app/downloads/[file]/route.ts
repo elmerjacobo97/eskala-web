@@ -24,7 +24,8 @@ export async function GET(
 			headers: {
 				"Content-Type": "application/octet-stream",
 				"Content-Disposition": `attachment; filename="${file}"`,
-				"Cache-Control": "public, max-age=31536000, immutable",
+				// Not immutable: a PDF keeps its name when its content is updated.
+				"Cache-Control": "public, max-age=3600",
 			},
 		});
 	} catch {
