@@ -52,7 +52,7 @@ document.fonts.ready.then(() => {
         problems.push(`page ${i + 1}: key wraps, make its row "wide": "${key.textContent}"`);
     });
   });
-  for (const font of ["Sora", "Geist Mono"])
+  for (const font of ["Geist Pixel"])
     if (![...document.fonts].some((f) => f.family.replaceAll('"', "") === font && f.status === "loaded"))
       problems.push(`font not loaded: ${font}`);
   const out = document.createElement("pre");

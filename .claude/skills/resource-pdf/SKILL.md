@@ -81,9 +81,11 @@ Aim for 2 pages, two columns each. Start from this skeleton; `opencode-cheatshee
 | `pre` (`<i>` highlights) | A short code sample |
 | `.tip` | Black callout; after a section it sticks to the column bottom |
 | `.hero .facts` | Optional bordered chips under the hero text |
-| `body.roomy` | Larger scale for a shorter guide that would leave the page empty |
+| `.page.roomy`, `.page.airy` | Larger scales for a page that would look empty; add `open` to `roomy` for more air |
+| `.page.snug`, `.page.dense` | Tighter rows, or the smallest readable scale, for a page that overflows |
+| `.page.wide-right` | A wider second column when only that one overflows |
 
-The style comes from `DESIGN.md`: Sora and Geist Mono, the Ocre palette (ink, chalk, ochre), square corners, hairline rules. The header carries the Eskala mark (drawn by `cheatsheet.css`) and the name; the footer carries `eskala.dev · por Elmer Jacobo`. Add a class to `cheatsheet.css` only when no component fits, and re-render the other resources afterwards because they share it.
+The style comes from `DESIGN.md`: Geist Pixel as the only typeface (one weight, sentence case: hierarchy comes from size and color), the Ocre palette (ink, chalk, ochre), square corners, hairline rules. The header carries the real Eskala logo file (placed by `cheatsheet.css` over the last `<span>`; never redraw it); the footer carries `eskala.dev · por Elmer Jacobo`. Geist Pixel is proportional, so align columns inside `pre` with tabs, never with spaces. Use only the static font in `content/resources/fonts/`: the variable one makes each PDF about 5 MB. Add a class to `cheatsheet.css` only when no component fits, and re-render the other resources afterwards because they share it.
 
 ## Render and check
 
@@ -93,9 +95,11 @@ From the repo root, with previews in the session scratchpad:
 python3 .claude/skills/resource-pdf/scripts/render.py <slug> --out <scratchpad>/resources
 ```
 
+If Google Chrome is not installed, set the `CHROME` environment variable to another Chromium binary.
+
 The script reports page count, `sizeKb`, free space per column, and fails on clipped columns, wrapped keys, elements wider than their column or missing fonts. Pages hide overflow, so clipped text never shows up as an extra page.
 
-Then **Read every preview PNG**. The script can't judge balance: look for a column that ends far above its neighbour, a heading stranded at the bottom, or a page that feels crammed. Fix by moving whole sections between columns, trimming content, or switching `roomy` on or off. If letter spacing looks odd, check a 250 dpi crop before changing CSS; it is usually the preview resolution.
+Then **Read every preview PNG**. The script can't judge balance: look for a column that ends far above its neighbour, a heading stranded at the bottom, or a page that feels crammed. Fix by moving whole sections between columns, trimming content, or changing the scale class of that page. If letter spacing looks odd, check a 250 dpi crop before changing CSS; it is usually the preview resolution.
 
 When it looks right, run the same command with `--publish`.
 
