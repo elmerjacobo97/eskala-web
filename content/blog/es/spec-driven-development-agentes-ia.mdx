@@ -17,7 +17,7 @@ Le pides a Claude Code una feature grande en un solo prompt y en un minuto ya ed
 
 En [un artículo anterior](/es/blog/agente-ignora-instrucciones) hablé de por qué un agente ignora reglas del `CLAUDE.md` y qué conviene mover a hooks. Eso frena comandos que nunca deberían correr, pero no resuelve el paso previo: el agente empieza a programar antes de acordar qué va a construir.
 
-Para cortar eso pasé a trabajar con specs cortas versionadas en git. Ese flujo terminó en [Spec Flow Skills](https://github.com/elmerjacobo97/spec-flow-skills), un conjunto de 9 skills open source que uso todos los días en Claude Code.
+Para cortar eso pasé a trabajar con specs cortas versionadas en git. Ese flujo terminó en [Eskala Spec](https://github.com/elmerjacobo97/eskala-spec), un conjunto de 13 skills open source que uso todos los días en Claude Code.
 
 ## Por qué falla el prompt largo
 
@@ -118,10 +118,10 @@ Me la salto para un bug puntual, un refactor mecánico o un experimento rápido.
 
 ## Cómo probarlo
 
-Las 9 skills viven en [elmerjacobo97/spec-flow-skills](https://github.com/elmerjacobo97/spec-flow-skills) bajo licencia MIT. En Claude Code se instalan con un comando:
+Las 13 skills viven en [elmerjacobo97/eskala-spec](https://github.com/elmerjacobo97/eskala-spec) bajo licencia MIT. En Claude Code se instalan con un comando:
 
 ```bash
-npx skills@latest add elmerjacobo97/spec-flow-skills
+npx skills@latest add elmerjacobo97/eskala-spec
 ```
 
 Para Cursor, Codex, Antigravity u OpenCode el repo trae `scripts/install-to-agent.sh <agente>`. Después crea la carpeta `specs/` en la raíz de tu proyecto y corre `/spec` en la siguiente feature que te vaya a tomar más de una hora. Cuando quieras ver qué specs siguen abiertas o a medio camino, `/spec-status` arma el tablero directo desde esa carpeta.

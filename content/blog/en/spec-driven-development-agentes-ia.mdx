@@ -17,7 +17,7 @@ Ask Claude Code for a large feature in one prompt and within a minute it has edi
 
 In [an earlier post](/en/blog/agente-ignora-instrucciones) I wrote about why an agent ignores rules in `CLAUDE.md` and which ones belong in hooks. Hooks stop commands that should never run, but they do not fix the earlier step: the agent starts coding before you have agreed on what it should build.
 
-To break that habit I moved to short specs versioned in git. That workflow turned into [Spec Flow Skills](https://github.com/elmerjacobo97/spec-flow-skills), a set of 9 open-source skills I use every day in Claude Code.
+To break that habit I moved to short specs versioned in git. That workflow turned into [Eskala Spec](https://github.com/elmerjacobo97/eskala-spec), a set of 13 open-source skills I use every day in Claude Code.
 
 ## Why long prompts break down
 
@@ -118,10 +118,10 @@ I skip it for a small bug fix, a mechanical refactor, or a quick experiment. The
 
 ## How to try it
 
-All 9 skills live in [elmerjacobo97/spec-flow-skills](https://github.com/elmerjacobo97/spec-flow-skills) under the MIT license. On Claude Code, one command installs them:
+All 13 skills live in [elmerjacobo97/eskala-spec](https://github.com/elmerjacobo97/eskala-spec) under the MIT license. On Claude Code, one command installs them:
 
 ```bash
-npx skills@latest add elmerjacobo97/spec-flow-skills
+npx skills@latest add elmerjacobo97/eskala-spec
 ```
 
 For Cursor, Codex, Antigravity, or OpenCode, the repo ships `scripts/install-to-agent.sh <agent>`. After that, create a `specs/` folder at your project root and run `/spec` on the next feature that will take more than an hour. When you want to see which specs are open or halfway done, `/spec-status` builds a board straight from that folder.
