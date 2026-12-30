@@ -31,7 +31,7 @@ export async function generateMetadata({
 	if (!hasLocale(locale)) return {};
 
 	const resource = pdfResources.find((item) => item.slug === slug);
-	if (!resource) return {};
+	if (!resource) return { title: (await getDictionary(locale)).notFound.title };
 
 	const title = t(resource.title, locale);
 	const description = t(resource.description, locale);

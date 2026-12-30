@@ -62,7 +62,7 @@ export async function generateMetadata({
 	if (!hasLocale(locale)) return {};
 
 	const post = await getPost(locale, slug);
-	if (!post) return {};
+	if (!post) return { title: (await getDictionary(locale)).notFound.title };
 
 	// hreflang only for locales where the post actually exists — the slug is
 	// shared across locales, but a post may ship in one language first.
@@ -247,7 +247,7 @@ export default async function BlogArticle({ params }: { params: Params }) {
 							width={1200}
 							height={630}
 							sizes="(max-width: 767px) 100vw, 44rem"
-							priority
+							preload
 							unoptimized={!post.cover.startsWith("/")}
 							className="border-rule mt-10 h-auto w-full rounded-2xl border"
 						/>
