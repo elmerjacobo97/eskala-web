@@ -55,9 +55,9 @@
   --color-on-print: var(--color-ink-950);
 
   /* ── TYPE ───────────────────────────────────────────────────────────── */
-  --font-display: var(--font-geist-pixel), ui-monospace, "SF Mono", monospace;
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+  /* One typeface for everything, code included; Tailwind's mono points at it too. */
+  --font-sans: var(--font-geist-pixel), ui-monospace, "SF Mono", monospace;
+  --font-mono: var(--font-sans);
 
   --text-mega: clamp(4rem, 13vw, 13rem);
   --text-mega--line-height: 0.92;
@@ -182,7 +182,6 @@
 
 /* The display voice, only at h2 size and up: Geist Pixel ships one weight and blurs when small. */
 @utility u-wide {
-  font-family: var(--font-display);
   font-weight: 500;
 }
 
@@ -219,7 +218,6 @@
 .post-body h2 {
   margin-top: 3.5rem;
   color: var(--color-text);
-  font-family: var(--font-display);
   font-size: var(--text-h2);
   line-height: var(--text-h2--line-height);
   letter-spacing: var(--text-h2--letter-spacing);
@@ -229,7 +227,6 @@
 .post-body h3 {
   margin-top: 2.5rem;
   color: var(--color-text);
-  font-family: var(--font-sans);
   font-size: 1.125rem;
   line-height: 1.4;
   font-weight: 600;
@@ -296,7 +293,6 @@
   /* Shiki sets an inline background; keep the site's inset surface. */
   background: var(--color-surface-inset) !important;
   padding: 1.25rem 1.5rem;
-  font-family: var(--font-mono);
   font-size: 0.9375rem;
   line-height: 1.7;
   color: var(--color-text);
@@ -318,14 +314,12 @@ html.light .shiki-code pre.shiki span {
   overflow-x: auto;
   background: transparent !important;
   padding: 1.25rem 1.5rem;
-  font-family: var(--font-mono);
   font-size: 0.875rem;
   line-height: 1.7;
   tab-size: 2;
 }
 
 .post-body :not(pre) > code {
-  font-family: var(--font-mono);
   font-size: 0.84em;
   color: var(--color-accent);
   background: var(--color-surface-raised);
@@ -371,7 +365,6 @@ html.light .shiki-code pre.shiki span {
 }
 
 .post-body th {
-  font-family: var(--font-sans);
   font-size: var(--text-micro);
   letter-spacing: var(--text-meta--letter-spacing);
   color: var(--color-text-dim);
@@ -686,14 +679,12 @@ dialog::backdrop {
 
 .cheatsheet-body section h2 i {
   font-style: normal;
-  font-family: var(--font-sans);
   font-size: var(--text-micro);
   letter-spacing: var(--text-micro--letter-spacing);
   color: var(--color-accent);
 }
 
 .cheatsheet-body section h3 {
-  font-family: var(--font-sans);
   font-size: var(--text-micro);
   letter-spacing: var(--text-micro--letter-spacing);
   color: var(--color-text-dim);
@@ -725,7 +716,6 @@ dialog::backdrop {
 }
 
 .cheatsheet-body .key {
-  font-family: var(--font-mono);
   font-size: 0.8125rem;
   line-height: 1.35;
   color: var(--color-accent);
@@ -739,7 +729,6 @@ dialog::backdrop {
 }
 
 .cheatsheet-body .key.text {
-  font-family: var(--font-sans);
   font-weight: 600;
   color: var(--color-text);
   background: transparent;
@@ -768,7 +757,6 @@ dialog::backdrop {
 }
 
 .cheatsheet-body code {
-  font-family: var(--font-mono);
   font-size: 0.85em;
   color: var(--color-accent);
 }
@@ -789,7 +777,6 @@ dialog::backdrop {
 
 .cheatsheet-body .tip small {
   display: block;
-  font-family: var(--font-sans);
   font-size: var(--text-micro);
   letter-spacing: var(--text-micro--letter-spacing);
   color: var(--color-accent);
@@ -821,7 +808,6 @@ dialog::backdrop {
 
 .cheatsheet-body .step > i {
   font-style: normal;
-  font-family: var(--font-sans);
   font-size: var(--text-meta);
   color: var(--color-accent);
   flex-shrink: 0;
@@ -860,7 +846,6 @@ dialog::backdrop {
   top: 0.625rem;
   right: 0.625rem;
   z-index: 1;
-  font-family: var(--font-sans);
   font-size: var(--text-micro);
   letter-spacing: var(--text-micro--letter-spacing);
   font-weight: 500;
@@ -888,7 +873,6 @@ dialog::backdrop {
   border: 1px solid var(--color-rule);
   border-radius: 0.75rem;
   padding: 2.5rem 1.25rem 1rem;
-  font-family: var(--font-mono);
   font-size: 0.8125rem;
   line-height: 1.65;
   color: var(--color-text);

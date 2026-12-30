@@ -450,20 +450,20 @@ export function CommandPalette({
 			<div className="border-rule bg-surface-inset u-label text-text-dim hidden flex-wrap items-center justify-between gap-4 border-t px-5 py-3 pointer-fine:flex">
 				<div className="flex items-center gap-4">
 					<span className="inline-flex items-center gap-1.5">
-						<kbd className="border-rule-strong bg-surface-raised text-text rounded-md border px-1.5 py-0.5 font-mono">
+						<kbd className="border-rule-strong bg-surface-raised text-text rounded-md border px-1.5 py-0.5">
 							↑↓
 						</kbd>
 						{dict.hintNavigate}
 					</span>
 					<span className="inline-flex items-center gap-1.5">
-						<kbd className="border-rule-strong bg-surface-raised text-text rounded-md border px-1.5 py-0.5 font-mono">
+						<kbd className="border-rule-strong bg-surface-raised text-text rounded-md border px-1.5 py-0.5">
 							↵
 						</kbd>
 						{dict.hintSelect}
 					</span>
 				</div>
 				<span className="inline-flex items-center gap-1.5">
-					<kbd className="border-rule-strong bg-surface-raised text-text rounded-md border px-1.5 py-0.5 font-mono">
+					<kbd className="border-rule-strong bg-surface-raised text-text rounded-md border px-1.5 py-0.5">
 						ESC
 					</kbd>
 					{dict.hintClose}

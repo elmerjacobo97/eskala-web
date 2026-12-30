@@ -158,7 +158,7 @@ export function MicrointeractionCodeDialog({
 								onClick={() => handleCopy("install")}
 								title={currentItem.installCommand}
 								className={cn(
-									"inline-flex cursor-pointer items-center gap-2 rounded-md border px-2.5 py-1.5 font-mono text-xs transition-colors duration-200",
+									"inline-flex cursor-pointer items-center gap-2 rounded-md border px-2.5 py-1.5 text-xs transition-colors duration-200",
 									copiedKind === "install"
 										? "border-accent bg-surface-raised text-accent"
 										: "border-rule bg-surface-inset text-text-secondary hover:border-rule-strong hover:text-accent",
@@ -194,7 +194,7 @@ export function MicrointeractionCodeDialog({
 				{/* IDE-style code window with sticky bar & dedicated internal scroll */}
 				<div className="border-rule bg-surface-inset flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border">
 					<div className="border-rule bg-surface flex shrink-0 items-center justify-between gap-3 border-b px-4 py-2.5">
-						<span className="text-text-dim truncate font-mono text-xs">
+						<span className="text-text-dim truncate text-xs">
 							{filename}
 						</span>
 

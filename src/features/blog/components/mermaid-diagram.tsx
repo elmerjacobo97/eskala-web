@@ -130,12 +130,11 @@ function fitEdgeLabelPills(svg: string): string {
 
 function polishSvg(rawSvg: string, scopeId: string): string {
 	const cleaned = rawSvg
-		// Remove external Google Fonts import — use crisp native UI sans-serif so
-		// text matches beautiful-mermaid's Inter layout metrics and stays legible.
+		// Drop the external Google Fonts import and draw the text in the site font.
 		.replace(/@import\s+url\([^)]*\);\s*/g, "")
 		.replace(
 			/font-family:\s*'[^']+',\s*system-ui,\s*sans-serif;/g,
-			"font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;",
+			"font-family: var(--font-sans);",
 		)
 		// Scope arrowhead marker IDs so multiple diagrams on one page never collide.
 		.replaceAll('id="arrowhead"', `id="arrowhead-${scopeId}"`)

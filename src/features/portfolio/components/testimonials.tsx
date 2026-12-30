@@ -45,7 +45,7 @@ export function Testimonials({
 
 						<div className="col-span-12 pl-14 md:col-span-9 md:pl-0 lg:col-span-8 lg:col-start-4">
 							<blockquote>
-								<p className="font-display text-[clamp(1.7rem,3.8vw,4.5rem)] leading-[1.03] font-semibold tracking-[-0.035em] text-balance">
+								<p className="text-[clamp(1.7rem,3.8vw,4.5rem)] leading-[1.03] font-semibold tracking-[-0.035em] text-balance">
 									{t(testimonial.quote, locale)}
 								</p>
 							</blockquote>

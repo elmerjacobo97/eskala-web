@@ -5,6 +5,7 @@ import { defaultLocale, hasLocale, locales } from '@/shared/i18n/config'
 import { getDictionary } from '@/shared/i18n/get-dictionary'
 import { OgLogo } from '../_components/og-logo'
 import { OG_COLORS } from '../_components/og-colors'
+import { loadOgFonts, OG_FONT_FAMILY } from '../_components/og-fonts'
 
 export const alt = `${site.brand} by ${site.shortName}, My story`
 export const size = { width: 1200, height: 630 }
@@ -30,7 +31,7 @@ export default async function OpengraphImage({
       ? `${dict.story.lead.slice(0, 110).trimEnd()}…`
       : dict.story.lead
 
-  // Same card language as the home OG image: system grotesque, ochre on near-black.
+  // Same card language as the home OG image: pixel type, ochre on near-black.
   return new ImageResponse(
     (
       <div
@@ -43,7 +44,7 @@ export default async function OpengraphImage({
           backgroundColor: OG_COLORS.canvas,
           color: OG_COLORS.text,
           padding: 72,
-          fontFamily: 'sans-serif',
+          fontFamily: OG_FONT_FAMILY,
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -59,10 +60,10 @@ export default async function OpengraphImage({
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontSize: 132, fontWeight: 800, lineHeight: 0.9, letterSpacing: -4 }}>
+          <div style={{ fontSize: 132, lineHeight: 0.9 }}>
             {dict.story.title}
           </div>
-          <div style={{ fontSize: 40, fontWeight: 800, marginTop: 16, color: OG_COLORS.textSecondary }}>
+          <div style={{ fontSize: 40, marginTop: 16, color: OG_COLORS.textSecondary }}>
             {dict.hero.role}
           </div>
         </div>
@@ -73,6 +74,6 @@ export default async function OpengraphImage({
         </div>
       </div>
     ),
-    size,
+    { ...size, fonts: await loadOgFonts() },
   )
 }

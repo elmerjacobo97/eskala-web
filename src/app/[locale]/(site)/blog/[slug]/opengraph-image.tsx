@@ -10,6 +10,7 @@ import {
 } from "@/features/blog/services/posts";
 import { OgLogo } from "../../_components/og-logo";
 import { OG_COLORS } from "../../_components/og-colors";
+import { loadOgFonts, OG_FONT_FAMILY } from "../../_components/og-fonts";
 
 export const alt = `${site.brand} — Blog`;
 export const size = { width: 1200, height: 630 };
@@ -67,7 +68,7 @@ export default async function OpengraphImage({
 					backgroundColor: OG_COLORS.canvas,
 					color: OG_COLORS.text,
 					padding: 72,
-					fontFamily: "sans-serif",
+					fontFamily: OG_FONT_FAMILY,
 				}}
 			>
 				<div
@@ -98,9 +99,7 @@ export default async function OpengraphImage({
 					<div
 						style={{
 							fontSize: titleSize,
-							fontWeight: 800,
 							lineHeight: 1.04,
-							letterSpacing: -2,
 							color: OG_COLORS.text,
 						}}
 					>
@@ -116,6 +115,6 @@ export default async function OpengraphImage({
 				</div>
 			</div>
 		),
-		size,
+		{ ...size, fonts: await loadOgFonts() },
 	);
 }

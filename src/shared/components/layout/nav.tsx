@@ -153,7 +153,7 @@ export function Nav({
 							size="sm"
 						>
 							<Search aria-hidden size={14} strokeWidth={1.75} />
-							<kbd className="hidden font-mono text-xs sm:pointer-fine:inline lg:pointer-fine:hidden xl:pointer-fine:inline">
+							<kbd className="hidden text-xs sm:pointer-fine:inline lg:pointer-fine:hidden xl:pointer-fine:inline">
 								{shortcutLabel}
 							</kbd>
 						</Button>

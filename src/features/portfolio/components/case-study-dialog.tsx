@@ -40,7 +40,7 @@ function renderFormattedText(text: string) {
 		parts.push(
 			<code
 				key={`c-${tokenStart}`}
-				className="bg-surface-raised border-rule-strong text-accent inline-block rounded-md border px-1.5 py-0.5 align-baseline font-mono text-[0.85em] leading-none font-medium"
+				className="bg-surface-raised border-rule-strong text-accent inline-block rounded-md border px-1.5 py-0.5 align-baseline text-[0.85em] leading-none font-medium"
 			>
 				{token}
 			</code>,

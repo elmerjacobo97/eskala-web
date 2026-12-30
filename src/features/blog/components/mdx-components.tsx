@@ -80,7 +80,7 @@ function createHeading(tag: "h2" | "h3", anchorLabel: string) {
 					<a
 						href={`#${id}`}
 						aria-label={anchorLabel}
-						className="text-text-dim hover:text-accent ml-2 inline-block font-mono text-[0.75em] font-normal no-underline opacity-0 transition-opacity duration-200 group-hover:opacity-100 focus-visible:opacity-100"
+						className="text-text-dim hover:text-accent ml-2 inline-block text-[0.75em] font-normal no-underline opacity-0 transition-opacity duration-200 group-hover:opacity-100 focus-visible:opacity-100"
 					>
 						#
 					</a>
