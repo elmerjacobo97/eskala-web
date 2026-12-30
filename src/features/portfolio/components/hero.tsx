@@ -7,7 +7,7 @@ import { PixelScene } from "@/shared/components/ui/pixel-scene";
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import { site } from "@/shared/lib/site";
 import { whatsappUrl } from "@/shared/lib/whatsapp";
-import { climbScene } from "../data/climb-scene";
+import { CLIMB_COLUMNS, climbScene } from "../data/climb-scene";
 
 export function Hero({
 	dict,
@@ -19,7 +19,7 @@ export function Hero({
 	return (
 		<section
 			data-hero
-			className="relative flex min-h-svh flex-col justify-between gap-8 pt-28 pb-8 lg:gap-0"
+			className="relative flex min-h-svh overflow-x-clip flex-col justify-between gap-8 pt-28 pb-8 lg:gap-0"
 		>
 			<div className="hero-inner grid-page flex-1 content-center lg:grid-rows-[auto_1fr] lg:content-stretch">
 				<Reveal
@@ -86,7 +86,8 @@ export function Hero({
 					variant="hero"
 					className="order-3 col-span-12 mt-12 lg:order-none lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:self-end"
 				>
-					<PixelScene rows={climbScene} />
+					{/* The range spills past the grid and the section clips it at the screen edge. */}
+					<PixelScene rows={climbScene} columns={CLIMB_COLUMNS} />
 				</Reveal>
 			</div>
 

@@ -34,17 +34,20 @@ function toPaths(rows: PixelRows): Map<string, string> {
 /** Decorative: the text next to it carries the meaning. */
 export function PixelScene({
 	rows,
+	columns = rows[0].length,
 	className,
 }: {
 	rows: PixelRows;
+	/** Width of the frame. Pixels past it spill out to the right of the drawing. */
+	columns?: number;
 	className?: string;
 }) {
 	return (
 		<svg
 			aria-hidden
-			viewBox={`0 0 ${rows[0].length} ${rows.length}`}
+			viewBox={`0 0 ${columns} ${rows.length}`}
 			shapeRendering="crispEdges"
-			className={cn("block h-auto w-full", className)}
+			className={cn("block h-auto w-full overflow-visible", className)}
 		>
 			{[...toPaths(rows)].map(([pixel, path]) => (
 				<path key={pixel} d={path} className={FILLS[pixel]} />
