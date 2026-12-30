@@ -596,12 +596,12 @@ export const projects: readonly Project[] = [
     ],
   },
   {
-    slug: "gastly",
+    slug: "eskala-cash",
     category: "project",
     order: 1,
     year: 2025,
     client: { es: "Producto personal", en: "Personal product" },
-    repoUrl: "https://github.com/elmerjacobo97/Gastly",
+    repoUrl: "https://github.com/elmerjacobo97/eskala-cash",
     stack: [
       "Next.js",
       "React",
@@ -613,7 +613,7 @@ export const projects: readonly Project[] = [
       "Node.js CLI",
     ],
     role: { es: "Fundador y desarrollador", en: "Solo founder · Full Stack" },
-    title: { es: "Gastly", en: "Gastly" },
+    title: { es: "Eskala Cash", en: "Eskala Cash" },
     tagline: {
       es: "Finanzas personales diseñadas alrededor de uso diario real.",
       en: "Personal finance designed around real daily use.",
@@ -634,12 +634,12 @@ export const projects: readonly Project[] = [
       },
     ],
     cover: {
-      src: "/images/projects/gastly.webp",
+      src: "/images/projects/eskala-cash.webp",
       width: 1586,
       height: 992,
       alt: {
-        es: "Repositorio de Gastly en GitHub en modo oscuro junto al panel web de finanzas personales y su CLI",
-        en: "Gastly GitHub repository in dark mode alongside the personal finance web dashboard and CLI",
+        es: "Repositorio de Eskala Cash en GitHub en modo oscuro junto al panel web de finanzas personales y su CLI",
+        en: "Eskala Cash GitHub repository in dark mode alongside the personal finance web dashboard and CLI",
       },
     },
     gallery: [],
@@ -663,8 +663,8 @@ export const projects: readonly Project[] = [
         kind: "list",
         items: [
           {
-            es: "Monorepo con pnpm y Turborepo: app web en Next.js 16 (App Router, Server Components y Server Actions) y CLI publicado en npm (@codigoconelmer/gastly-cli) con skill para agentes de IA.",
-            en: "pnpm + Turborepo monorepo: Next.js 16 web app (App Router, Server Components, and Server Actions) and an npm-published CLI (@codigoconelmer/gastly-cli) with an AI agent skill.",
+            es: "Monorepo con pnpm y Turborepo: app web en Next.js 16 (App Router, Server Components y Server Actions) y CLI publicado en npm (@eskaladev/cash) con skill para agentes de IA.",
+            en: "pnpm + Turborepo monorepo: Next.js 16 web app (App Router, Server Components, and Server Actions) and an npm-published CLI (@eskaladev/cash) with an AI agent skill.",
           },
           {
             es: "Supabase para base de datos y autenticación, separado entre browser, server y proxy.",

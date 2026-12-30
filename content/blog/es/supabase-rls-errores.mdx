@@ -72,7 +72,7 @@ Cuatro policies, cada una con la operación que realmente quieres permitir. `to 
 
 En proyectos nuevos la clave se llama `sb_secret_...`, pero el problema es el mismo. Si esa clave termina en el navegador, RLS deja de importar. Y termina ahí por dos caminos típicos: una variable `NEXT_PUBLIC_` con el nombre equivocado, o un cliente de Supabase creado en un archivo que también importa un componente de cliente.
 
-En Gastly, mi app de finanzas, el cliente de Supabase está partido en tres: browser, server y proxy. Solo el de server recibe la secret key, y ese archivo nunca se importa desde un componente con `'use client'`.
+En Eskala Cash, mi app de finanzas, el cliente de Supabase está partido en tres: browser, server y proxy. Solo el de server recibe la secret key, y ese archivo nunca se importa desde un componente con `'use client'`.
 
 ```ts
 // src/shared/lib/supabase/admin.ts

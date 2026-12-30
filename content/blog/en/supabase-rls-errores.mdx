@@ -72,7 +72,7 @@ Four policies, each one with the operation you actually want to allow. `to authe
 
 In new projects the key is called `sb_secret_...`, but the problem is the same. If that key ends up in the browser, RLS stops mattering. And it gets there two typical ways: a `NEXT_PUBLIC_` variable with the wrong name, or a Supabase client created in a file that also imports a client component.
 
-In Gastly, my personal finance app, the Supabase client is split into three: browser, server, and proxy. Only the server one receives the secret key, and that file is never imported from a component with `'use client'`.
+In Eskala Cash, my personal finance app, the Supabase client is split into three: browser, server, and proxy. Only the server one receives the secret key, and that file is never imported from a component with `'use client'`.
 
 ```ts
 // src/shared/lib/supabase/admin.ts
