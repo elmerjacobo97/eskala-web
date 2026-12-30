@@ -25,6 +25,8 @@ import { buildAlternates } from "@/shared/lib/seo";
 import { TransitionLink } from "@/shared/components/motion/transition-link";
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
 import { PageHeader } from "@/shared/components/ui/page-header";
+import { PixelScene } from "@/shared/components/ui/pixel-scene";
+import { postScene } from "@/features/blog/data/post-scenes";
 import { createMdxComponents } from "@/features/blog/components/mdx-components";
 import { AuthorBox } from "@/features/blog/components/author-box";
 import { PostComments } from "@/features/blog/components/post-comments";
@@ -124,7 +126,7 @@ export default async function BlogArticle({ params }: { params: Params }) {
 	]);
 	const headings = extractHeadings(post.content);
 	const hasToc = headings.length >= 2;
-	const mdxComponents = createMdxComponents(locale, {
+	const mdxComponents = createMdxComponents({
 		copyCode: dict.blog.copyCode,
 		copiedCode: dict.blog.copiedCode,
 		copyHeadingLink: dict.blog.copyHeadingLink,
@@ -191,11 +193,12 @@ export default async function BlogArticle({ params }: { params: Params }) {
 						backLabel={dict.blog.backToBlog}
 						title={post.title}
 						titleTransitionName={`post-title-${slug}`}
+						hasLongTitle
 						lead={post.description}
 						meta={
 							<>
 								<div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-									<time dateTime={isoDate} className="u-meta text-accent">
+									<time dateTime={isoDate} className="u-meta text-text-dim">
 										{formatPostDate(post.date, locale)}
 									</time>
 									{updatedAt ? (
@@ -217,31 +220,22 @@ export default async function BlogArticle({ params }: { params: Params }) {
 									<span className="u-meta text-text-dim">
 										{post.readingMinutes} {dict.blog.readingUnit}
 									</span>
+									{post.category ? (
+										<>
+											<span aria-hidden className="u-meta text-outline">
+												/
+											</span>
+											<span className="u-meta text-text-dim">
+												{post.category}
+											</span>
+										</>
+									) : null}
 									<PostViews
 										oneLabel={dict.blog.viewsOne}
 										manyLabel={dict.blog.viewsMany}
 										numberLocale={localeTag[locale]}
 									/>
 								</div>
-
-								{post.category || tags.length > 0 ? (
-									<ul className="mt-4 flex flex-wrap gap-2">
-										{post.category ? (
-											<li>
-												<span className="u-label border-rule bg-surface-inset text-text-dim inline-flex rounded-md border px-3 py-1.5">
-													{post.category}
-												</span>
-											</li>
-										) : null}
-										{tags.map((tag) => (
-											<li key={tag}>
-												<span className="u-label border-rule bg-surface-inset text-text-dim inline-flex rounded-md border px-3 py-1.5">
-													{tag}
-												</span>
-											</li>
-										))}
-									</ul>
-								) : null}
 							</>
 						}
 					/>
@@ -284,6 +278,19 @@ export default async function BlogArticle({ params }: { params: Params }) {
 						/>
 					</div>
 
+					{tags.length > 0 ? (
+						<ul className="mt-12 flex flex-wrap gap-2">
+							{tags.map((tag) => (
+								<li
+									key={tag}
+									className="u-label border-rule bg-surface-inset text-text-dim rounded-md border px-3 py-1.5"
+								>
+									{tag}
+								</li>
+							))}
+						</ul>
+					) : null}
+
 					<Reactions
 						title={dict.blog.reactionsTitle}
 						labels={dict.blog.reactionLabels}
@@ -321,7 +328,7 @@ export default async function BlogArticle({ params }: { params: Params }) {
 						>
 							<h2
 								id="related-posts-heading"
-								className="u-label text-accent"
+								className="u-label text-text"
 							>
 								{dict.blog.relatedTitle}
 							</h2>
@@ -330,9 +337,12 @@ export default async function BlogArticle({ params }: { params: Params }) {
 									<li key={related.slug}>
 										<TransitionLink
 											href={`/${locale}/blog/${related.slug}`}
-											className="group hover:bg-surface/60 flex flex-col gap-2 px-6 py-5 transition-colors duration-200 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+											className="group hover:bg-surface flex items-center gap-4 px-5 py-5 transition-colors duration-200 sm:gap-6 sm:px-6"
 										>
-											<div className="min-w-0">
+											<div className="w-12 shrink-0">
+												<PixelScene rows={postScene(related.slug)} />
+											</div>
+											<div className="min-w-0 flex-1">
 												<p className="text-h3 text-text decoration-accent group-hover:text-accent underline-offset-4 transition-colors duration-200 group-hover:underline group-focus-visible:underline">
 													{related.title}
 												</p>
@@ -365,7 +375,7 @@ export default async function BlogArticle({ params }: { params: Params }) {
 							tone="action"
 							analyticsEvent="contact_cta_click"
 							analyticsSource="blog-article"
-							className="u-meta mt-8"
+							className="mt-8"
 						>
 							{dict.blog.cta}
 						</ArrowLink>

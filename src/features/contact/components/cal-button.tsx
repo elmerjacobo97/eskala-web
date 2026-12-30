@@ -12,6 +12,7 @@ import {
 } from "@/shared/lib/use-modal-dialog";
 import type { Locale } from "@/shared/i18n/config";
 import { ChannelRow } from "./channel-row";
+import { Button } from "@/shared/components/ui/button";
 
 /**
  * The Cal embed is the heaviest thing on the page and almost nobody clicks it
@@ -57,15 +58,15 @@ export function CalButton({
 			className="modal-dialog bg-canvas/95 border-rule-strong text-text m-auto h-[94dvh] max-h-none w-[min(72rem,96vw)] max-w-none overflow-hidden rounded-2xl border p-0 shadow-2xl open:flex open:flex-col"
 		>
 			<div className="page-pad flex justify-end py-5">
-				<button
-					type="button"
+				<Button
 					autoFocus
 					onClick={requestClose}
-					className="u-label border-rule-strong text-text hover:text-accent hover:bg-surface-raised inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 transition-colors duration-200"
+					tone="soft"
+					size="sm"
 				>
 					{closeLabel}
 					<X aria-hidden size={16} strokeWidth={1.75} />
-				</button>
+				</Button>
 			</div>
 			<div className="page-pad flex-1 overflow-auto pb-8">
 				<CalEmbed locale={locale} />

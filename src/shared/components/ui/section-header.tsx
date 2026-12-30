@@ -1,11 +1,9 @@
 import { Reveal } from "@/shared/components/motion/reveal";
 
 export function SectionHeader({
-	index,
 	title,
 	lead,
 }: {
-	index: string;
 	title: string;
 	lead?: string;
 }) {
@@ -14,7 +12,6 @@ export function SectionHeader({
 			as="header"
 			className="section-header col-span-12 grid grid-cols-12 gap-x-[var(--spacing-gutter)]"
 		>
-			<p className="u-label text-accent col-span-12 mb-4">{index}</p>
 			<h2 className="text-h1 u-wide col-span-12 lg:col-span-6">{title}</h2>
 
 			{lead ? (

@@ -21,7 +21,7 @@ export function Testimonials({
 			className="border-rule border-t"
 		>
 			<div className="grid-page pt-[var(--spacing-section)] pb-16 md:pb-20">
-				<SectionHeader index={dict.index} title={dict.title} lead={dict.lead} />
+				<SectionHeader title={dict.title} lead={dict.lead} />
 			</div>
 
 			<div className="pb-[var(--spacing-section)]">
@@ -38,7 +38,7 @@ export function Testimonials({
 
 						<span
 							aria-hidden
-							className="u-wide text-accent absolute top-14 left-[var(--spacing-gutter)] text-[4.5rem] leading-[0.62] opacity-35 md:static md:col-span-2 md:text-[clamp(4.5rem,10vw,10rem)]"
+							className="u-wide text-text absolute top-14 left-[var(--spacing-gutter)] text-[4.5rem] leading-[0.62] opacity-35 md:static md:col-span-2 md:text-[clamp(4.5rem,10vw,10rem)]"
 						>
 							“
 						</span>
@@ -63,7 +63,7 @@ export function Testimonials({
 										href={testimonial.source}
 										target="_blank"
 										rel="noopener noreferrer"
-										className="u-label text-accent md:text-right"
+										className="u-label text-text md:text-right"
 									>
 										{dict.source}
 									</a>

@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GeistMono } from "geist/font/mono";
 import { GeistPixel } from "geist/font/pixel/variable";
+import { GeistSans } from "geist/font/sans";
 
 import "./globals.css";
 
@@ -32,7 +33,7 @@ export default async function GlobalNotFound() {
 	return (
 		<html
 			lang={localeTag[defaultLocale]}
-			className={`${GeistPixel.variable} ${GeistMono.variable}`}
+			className={`${GeistSans.variable} ${GeistPixel.variable} ${GeistMono.variable}`}
 			suppressHydrationWarning
 		>
 			<body className="bg-canvas text-text">

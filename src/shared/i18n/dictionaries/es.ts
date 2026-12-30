@@ -45,16 +45,6 @@ const es = {
       { value: "3", label: "países con una app" },
     ],
     scroll: "Explorar",
-    artifactLabel: "De problema a producto",
-    artifactKind: "Método",
-    artifactStatus: "Cada paso deja una decisión visible",
-    artifactSteps: ["Problema", "Decisión", "Construcción", "Lanzamiento"],
-    artifactDeliverables: [
-      "Alcance y prioridades por escrito antes de cotizar.",
-      "Arquitectura, costo cerrado y fecha de entrega.",
-      "Demos reales cada semana en un enlace de pruebas.",
-      "Código documentado, deploy en producción y repo en tu cuenta.",
-    ],
   },
 
   ticker: {
@@ -62,7 +52,6 @@ const es = {
   },
 
   projects: {
-    index: "04",
     title: "Proyectos",
     lead: "En Eskala publico las herramientas que construyo para problemas reales de mi día a día. Varias son open source.",
     openProject: "Abrir proyecto",
@@ -74,12 +63,12 @@ const es = {
   },
 
   experience: {
-    index: "03",
     title: "Experiencia",
     lead: "Productos de empresas y clientes en los que trabajé. Explico qué hice yo en cada uno.",
     contribution: "Contribución profesional",
     role: "Rol",
     openProject: "Abrir proyecto",
+    productsUnit: "productos",
     viewDetails: "Ver detalles",
     close: "Cerrar",
     openLive: "Ver sitio",
@@ -88,7 +77,6 @@ const es = {
   },
 
   about: {
-    index: "05",
     title: "Sobre mí",
     bio: [
       "Soy Elmer Jacobo, desarrollador full stack. Eskala es mi marca: aquí construyo webs, apps y sistemas para negocios, y comparto las herramientas y los artículos que salen de ese trabajo.",
@@ -112,7 +100,6 @@ const es = {
         calendar: "Calendario",
       },
       stats: {
-        total: "Contribuciones",
         activeDays: "Días activos",
         bestStreak: "Mejor racha",
         peakMonth: "Mes pico",
@@ -125,7 +112,7 @@ const es = {
         contributionPlural: "contribuciones",
         noContributions: "Sin contribuciones",
         activeDaysShort: "días activos",
-        dayPeakShort: "máx. diario",
+        pixelLegend: "Cada cuadro son {count} contribuciones",
         ofYearShort: "del año",
         ofTotalShort: "de",
         hoverHint: "Pasa o selecciona un periodo para ver el detalle",
@@ -135,7 +122,7 @@ const es = {
       languages: {
         label: "Lenguajes en repos públicos",
         reposUnit: "repos",
-        repoSingular: "repo",
+        pixelLegend: "cada cuadro es 1%",
         other: "Otros",
       },
     },
@@ -217,36 +204,24 @@ const es = {
   },
 
   services: {
-    index: "01",
     title: "Servicios",
     lead: "Elijo la entrega según lo que tu negocio necesita: desde una landing hasta un sistema a medida. Podemos empezar con una sesión corta para definir qué se va a hacer.",
-    modeLabel: "Servicio",
-    timelineLabel: "Ruta estimada de entrega",
-    weekPrefix: "S",
-    cta: "Cotizar este servicio",
+    weeksUnit: "semanas",
+    cta: "Cotizar",
     unsureTitle: "¿No encaja en una sola opción?",
     unsureBody:
       "Hablamos 30 minutos para definir qué conviene construir primero, cuánto cuesta y por dónde empezar.",
     unsureCta: "Ir a contacto",
-    fitTitle: "Podemos trabajar juntos si...",
-    fit: [
-      "Tienes una idea o un problema concreto en tu negocio y necesitas convertirlo en una web, app o sistema real.",
-      "Prefieres ver avances reales cada semana en lugar de esperar meses sin saber cómo va el proyecto.",
-      "Quieres tener claro qué se va a construir, cuánto cuesta y cuándo se entrega antes de empezar.",
-    ],
   },
 
   process: {
-    index: "02",
     title: "Proceso",
     lead: "Te enseño el trabajo mientras ocurre. Hablamos de los cambios antes de convertirlos en código y cada semana tienes algo que puedes abrir.",
   },
 
   resources: {
-    index: "06",
     title: "Recursos",
     lead: "Guías y cheatsheets en PDF que uso en mi día a día. Ábrelos aquí o descárgalos gratis.",
-    readGuideLabel: "Ver guía interactiva",
     exploreInteractiveLabel: "Explorar microinteracciones",
     interactiveFormatLabel: "Interactivo",
     demosUnit: "demos",
@@ -255,7 +230,6 @@ const es = {
     formatLabel: "PDF",
     pagesUnit: "págs.",
     viewAllLabel: "Ver todos los recursos",
-    microinteractionsCta: "Microinteracciones",
     backToResources: "Volver a recursos",
     filterLabel: "Filtrar en esta guía",
     filterPlaceholder: "Comando, atajo o tema...",
@@ -443,20 +417,17 @@ const es = {
   },
 
   testimonials: {
-    index: "07",
     title: "Lo que dicen",
     lead: "Referencias de personas con las que he trabajado: lo que vieron en mi trabajo, cómo colaboramos y qué cambió en los proyectos que construimos juntos.",
     source: "Ver original",
   },
 
   faq: {
-    index: "07",
     title: "Preguntas",
     lead: "Lo que suelen preguntarme antes de empezar: cómo trabajo, cuánto tarda, qué necesito de ti y cómo acordamos qué se entrega y cuándo.",
   },
 
   contact: {
-    index: "08",
     title: "Contacto",
     lead: "Cuéntame qué quieres construir, mejorar o resolver. Respondo en menos de 24 horas.",
     channelsTitle: "Canales directos",
@@ -465,7 +436,6 @@ const es = {
     email: "hola@eskala.dev",
     whatsappPrefill:
       "Hola Elmer, vi tu web Eskala y quiero conversar sobre un proyecto.",
-    directLabel: "Trato directo",
     directNote:
       "Hablas directo conmigo, sin intermediarios ni vendedores. Te digo con claridad si puedo ayudarte y cuál es el mejor siguiente paso.",
     form: {
@@ -508,16 +478,6 @@ const es = {
   },
 
   footer: {
-    marquee: [
-      "Contacto",
-      "Landing",
-      "Web",
-      "App",
-      "Sistema",
-      "Consultoría",
-      "24h",
-      "Trujillo",
-    ],
     localTime: "Hora local",
     social: "Redes",
     rights: "Todos los derechos reservados",

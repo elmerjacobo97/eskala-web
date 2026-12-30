@@ -13,6 +13,7 @@ import {
 	useModalDialog,
 } from "@/shared/lib/use-modal-dialog";
 import type { Microinteraction } from "../../data/microinteractions";
+import { Button } from "@/shared/components/ui/button";
 
 type CopyTarget = "code" | "install";
 
@@ -111,7 +112,7 @@ export function MicrointeractionCodeDialog({
 			{/* Pinned modal header */}
 			<div className="border-rule bg-surface-inset flex shrink-0 flex-col gap-4 border-b px-6 py-5 sm:flex-row sm:items-start sm:justify-between sm:px-8">
 				<div className="min-w-0">
-					<p className="u-label text-accent">{categoryLabel}</p>
+					<p className="u-label text-text">{categoryLabel}</p>
 					<h2
 						id="microinteraction-code-dialog-title"
 						className="text-h2 u-wide text-text mt-1.5"
@@ -121,15 +122,16 @@ export function MicrointeractionCodeDialog({
 					<p className="text-body text-text-secondary mt-1 text-sm">{hint}</p>
 				</div>
 
-				<button
-					type="button"
+				<Button
 					autoFocus
 					onClick={requestClose}
-					className="u-label border-rule-strong text-text hover:text-accent hover:bg-surface-raised inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 self-end rounded-lg border px-3 py-2 transition-colors duration-200 sm:self-start"
+					tone="soft"
+					size="sm"
+					className="self-end sm:self-start"
 				>
 					{closeLabel}
 					<X aria-hidden size={16} strokeWidth={1.75} />
-				</button>
+				</Button>
 			</div>
 
 			{/* Body with fixed requirements bar + internal-scroll code pane */}
@@ -196,22 +198,21 @@ export function MicrointeractionCodeDialog({
 							{filename}
 						</span>
 
-						<button
-							type="button"
+						<Button
 							onClick={() => handleCopy("code")}
 							data-analytics-event="microinteraction_copy"
 							data-analytics-source={`${currentItem.id}-dialog-code`}
-							className="u-label bg-accent-fill text-on-accent hover:bg-accent-fill/90 inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 transition-[scale,background-color] duration-200 active:scale-[0.98]"
+							size="sm"
 						>
-							{copiedKind === "code" ? (
-								<Check aria-hidden size={13} strokeWidth={2.25} />
-							) : (
-								<Copy aria-hidden size={13} strokeWidth={1.75} />
-							)}
 							<span>
 								{copiedKind === "code" ? dict.copiedCode : dict.copyCode}
 							</span>
-						</button>
+							{copiedKind === "code" ? (
+								<Check aria-hidden size={14} strokeWidth={2.25} />
+							) : (
+								<Copy aria-hidden size={14} strokeWidth={1.75} />
+							)}
+						</Button>
 					</div>
 
 					<div

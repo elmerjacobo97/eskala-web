@@ -17,7 +17,7 @@ export function AuthorBox({ title, bio }: { title: string; bio: string }) {
 				className="border-rule size-18 shrink-0 rounded-xl border object-cover"
 			/>
 			<div className="min-w-0">
-				<h2 id="author-heading" className="u-label text-accent">
+				<h2 id="author-heading" className="u-label text-text">
 					{title}
 				</h2>
 				<p className="text-h3 text-text mt-3">{site.shortName}</p>

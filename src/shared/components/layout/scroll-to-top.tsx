@@ -46,7 +46,7 @@ export function ScrollToTop({ label }: { label: string }) {
 					behavior: prefersReducedMotion() ? "auto" : "smooth",
 				})
 			}
-			className={`border-rule-strong bg-canvas/90 text-text-dim hover:border-accent hover:text-accent fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 inline-flex size-11 items-center justify-center rounded-lg border backdrop-blur-md transition-[opacity,transform,color,border-color] duration-250 ease-(--ease-motion) ${
+			className={`border-rule-strong bg-canvas/90 text-text-dim hover:border-text fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 inline-flex size-11 items-center justify-center rounded-lg border backdrop-blur-md transition-[opacity,transform,color,border-color] duration-250 ease-(--ease-motion) ${
 				visible
 					? "pointer-events-auto translate-y-0 opacity-100"
 					: "pointer-events-none translate-y-2 opacity-0"

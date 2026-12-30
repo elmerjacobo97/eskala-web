@@ -30,19 +30,16 @@ export function Projects({
 			className="border-rule border-t py-[var(--spacing-section)]"
 		>
 			<div className="grid-page">
-				<SectionHeader index={dict.index} title={dict.title} lead={dict.lead} />
+				<SectionHeader title={dict.title} lead={dict.lead} />
 			</div>
 
-			<div className="grid-page mt-16 gap-y-16 md:mt-20 md:gap-y-24 lg:gap-y-[12vh]">
-				{personalProjects().map((project, i) => (
+			<div className="grid-page mt-12 gap-y-[var(--spacing-gutter)] md:mt-16">
+				{personalProjects().map((project) => (
 					<ProjectCard
 						key={project.slug}
 						project={project}
 						locale={locale}
-						index={i}
-						viewDetailsLabel={dict.viewDetails}
-						openLiveLabel={dict.openLive}
-						openRepoLabel={dict.openRepo}
+						labels={dict}
 						onOpenDetails={handleOpenDetails}
 					/>
 				))}

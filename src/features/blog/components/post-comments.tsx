@@ -26,7 +26,7 @@ export function PostComments({
 
 	return (
 		<section aria-labelledby="comments-heading" className="mt-16">
-			<h2 id="comments-heading" className="u-label text-accent">
+			<h2 id="comments-heading" className="u-label text-text">
 				{title}
 			</h2>
 			<p className="text-body text-text-secondary mt-3 max-w-[58ch]">{note}</p>

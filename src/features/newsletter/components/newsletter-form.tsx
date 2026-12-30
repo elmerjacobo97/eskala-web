@@ -90,7 +90,7 @@ export function NewsletterForm({
 				error={state.error}
 				defaultValue={state.email}
 				action={
-					<Button type="submit" disabled={pending} className="shrink-0 sm:px-7">
+					<Button type="submit" disabled={pending}>
 						{pending ? dict.sending : dict.submit}
 					</Button>
 				}

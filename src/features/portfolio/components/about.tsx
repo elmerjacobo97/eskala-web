@@ -8,7 +8,6 @@ import { MediaReveal, Reveal } from "@/shared/components/motion/reveal";
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
 import { buttonClasses } from "@/shared/components/ui/button";
 import { SectionHeader } from "@/shared/components/ui/section-header";
-import { cn } from "@/shared/lib/cn";
 import { site } from "@/shared/lib/site";
 
 export function About({
@@ -28,7 +27,7 @@ export function About({
 			className="border-rule border-t py-[var(--spacing-section)]"
 		>
 			<div className="grid-page">
-				<SectionHeader index={dict.index} title={dict.title} />
+				<SectionHeader title={dict.title} />
 
 				<MediaReveal className="bg-surface border-rule @container relative col-span-12 mt-16 aspect-4/5 overflow-hidden rounded-2xl border sm:col-span-8 sm:col-start-3 lg:col-span-5 lg:col-start-1">
 					<Image
@@ -59,15 +58,14 @@ export function About({
 							download
 							data-analytics-event="cv_download"
 							data-analytics-source="about"
-							className={cn(buttonClasses("outline"), "u-meta gap-2")}
+							className={buttonClasses({ tone: "strong" })}
 						>
 							{dict.cvCta}
 							<Download aria-hidden size={16} strokeWidth={1.75} />
 						</a>
 						<ArrowLink
 							href={`/${locale}/about`}
-							tone="outline"
-							className="u-meta"
+							tone="soft"
 						>
 							{storyCta}
 						</ArrowLink>
@@ -82,13 +80,13 @@ export function About({
 								key={stat.label}
 								className="border-rule grid min-w-0 grid-cols-[6rem_1fr] items-baseline border-b py-5 sm:block sm:border-b-0 sm:py-0"
 							>
-								<dt className="u-label col-start-2 row-start-1 sm:mt-3 sm:block">
+								<dt className="u-label first-letter:uppercase col-start-2 row-start-1 sm:mt-3 sm:block">
 									{stat.label}
 								</dt>
 								<dd className="col-start-1 row-start-1">
 									<Counter
 										value={stat.value}
-										className="text-h2 u-wide text-accent block"
+										className="text-h2 u-wide text-text block"
 									/>
 								</dd>
 							</div>

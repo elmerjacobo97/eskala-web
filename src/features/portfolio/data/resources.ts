@@ -67,7 +67,7 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["Security", "Code review", "AI Agents", "Checklist"],
 		file: "/resources/ai-code-review-checklist.pdf",
-		sizeKb: 260,
+		sizeKb: 263,
 		pages: 2,
 	},
 	{
@@ -84,7 +84,7 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["Production", "Backups", "Security", "Checklist"],
 		file: "/resources/production-launch-checklist.pdf",
-		sizeKb: 222,
+		sizeKb: 225,
 		pages: 2,
 	},
 	{
@@ -101,7 +101,7 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["CLI", "Slash commands", "Skills", "MCP"],
 		file: "/resources/claude-code-cheatsheet.pdf",
-		sizeKb: 283,
+		sizeKb: 284,
 		pages: 2,
 	},
 	{
@@ -169,7 +169,7 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["App Router", "Cache Components", "Server Actions", "Turbopack"],
 		file: "/resources/nextjs-16-cheatsheet.pdf",
-		sizeKb: 303,
+		sizeKb: 304,
 		pages: 2,
 	},
 	{
@@ -186,7 +186,7 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["Utilities", "Responsive", "Theme", "v4"],
 		file: "/resources/tailwind-4-cheatsheet.pdf",
-		sizeKb: 319,
+		sizeKb: 320,
 		pages: 2,
 	},
 	{
@@ -203,7 +203,7 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["Types", "Generics", "tsconfig", "Utility types"],
 		file: "/resources/typescript-7-cheatsheet.pdf",
-		sizeKb: 302,
+		sizeKb: 303,
 		pages: 2,
 	},
 	{
@@ -220,7 +220,7 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["macOS", "CLI", "Disk cleanup", "Open source"],
 		file: "/resources/cmac-cheatsheet.pdf",
-		sizeKb: 348,
+		sizeKb: 352,
 		pages: 2,
 	},
 	{
@@ -254,7 +254,7 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["Docker", "Compose", "Dockerfile", "CLI"],
 		file: "/resources/docker-cheatsheet.pdf",
-		sizeKb: 309,
+		sizeKb: 314,
 		pages: 2,
 	},
 	{
@@ -271,7 +271,7 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["Dart", "CLI", "Widget Previews", "Wasm"],
 		file: "/resources/flutter-3-cheatsheet.pdf",
-		sizeKb: 329,
+		sizeKb: 333,
 		pages: 2,
 	},
 ];

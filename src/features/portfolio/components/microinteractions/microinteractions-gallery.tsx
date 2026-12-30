@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Check, Code2, Sparkles } from "lucide-react";
+import { Check, Code2, Copy } from "lucide-react";
 
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import type { Locale } from "@/shared/i18n/config";
 import { t } from "@/shared/i18n/t";
-import { cn } from "@/shared/lib/cn";
 import { Reveal } from "@/shared/components/motion/reveal";
 import {
 	buildMicrointeractionPrompt,
@@ -38,6 +37,7 @@ import { ScrambleTextDemo } from "./demos/scramble-text";
 import { CopyCommandDemo } from "./demos/copy-command";
 import { BookmarkSaveDemo } from "./demos/bookmark-save";
 import { MicrointeractionCodeDialog } from "./microinteraction-code-dialog";
+import { Button } from "@/shared/components/ui/button";
 
 function renderDemo(
 	id: MicrointeractionId,
@@ -151,36 +151,36 @@ function MicrointeractionCard({
 
 			<div className="flex flex-1 flex-col justify-between gap-5 p-6">
 				<div className="min-w-0">
-					<h2 className="text-h3 u-wide text-text">{title}</h2>
+					<h2 className="text-h3 text-text">{title}</h2>
 					<p className="text-body text-text-dim mt-1.5">{hint}</p>
 				</div>
 
 				<div className="flex flex-wrap items-center gap-2.5">
-					<button
-						type="button"
+					<Button
 						onClick={handleCopyPrompt}
 						data-analytics-event="microinteraction_copy"
 						data-analytics-source={`${item.id}-prompt`}
-						className="u-meta bg-accent-fill text-on-accent hover:bg-accent-fill/90 inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg px-3.5 py-2 transition-[scale,background-color] duration-200 active:scale-[0.98]"
+						tone="soft"
+						size="sm"
 					>
-						{copiedPrompt ? (
-							<Check aria-hidden size={14} strokeWidth={2} />
-						) : (
-							<Sparkles aria-hidden size={14} strokeWidth={1.75} />
-						)}
 						<span>
 							{copiedPrompt ? dict.copiedPrompt : dict.copyPrompt}
 						</span>
-					</button>
+						{copiedPrompt ? (
+							<Check aria-hidden size={14} strokeWidth={2} />
+						) : (
+							<Copy aria-hidden size={14} strokeWidth={1.75} />
+						)}
+					</Button>
 
-					<button
-						type="button"
+					<Button
 						onClick={() => onOpenCode(item)}
-						className="u-meta border-rule-strong text-text hover:border-accent hover:text-accent inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border px-3.5 py-2 transition-[scale,border-color,color] duration-200 active:scale-[0.98]"
+						tone="soft"
+						size="sm"
 					>
-						<Code2 aria-hidden size={14} strokeWidth={1.75} />
 						<span>{dict.viewCode}</span>
-					</button>
+						<Code2 aria-hidden size={14} strokeWidth={1.75} />
+					</Button>
 				</div>
 			</div>
 		</article>
@@ -231,37 +231,29 @@ export function MicrointeractionsGallery({
 					aria-label={dict.title}
 					className="mb-8 flex flex-wrap items-center gap-2"
 				>
-					<button
-						type="button"
+					<Button
 						onClick={() => setActiveCategory("all")}
-						className={cn(
-							"u-meta inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border px-3.5 py-2 transition-colors duration-200",
-							activeCategory === "all"
-								? "border-accent bg-accent-fill text-on-accent"
-								: "border-rule bg-surface-inset text-text-secondary hover:border-rule-strong hover:text-text",
-						)}
+						aria-pressed={activeCategory === "all"}
+						tone={activeCategory === "all" ? "action" : "soft"}
+						size="sm"
 					>
 						<span>{dict.allCategories}</span>
 						<span className="tabular-nums opacity-70">
 							{microinteractions.length}
 						</span>
-					</button>
+					</Button>
 
 					{availableCategories.map(([category, count]) => (
-						<button
+						<Button
 							key={category}
-							type="button"
 							onClick={() => setActiveCategory(category)}
-							className={cn(
-								"u-meta inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border px-3.5 py-2 transition-colors duration-200",
-								activeCategory === category
-									? "border-accent bg-accent-fill text-on-accent"
-									: "border-rule bg-surface-inset text-text-secondary hover:border-rule-strong hover:text-text",
-							)}
+							aria-pressed={activeCategory === category}
+							tone={activeCategory === category ? "action" : "soft"}
+							size="sm"
 						>
 							<span>{dict.categories[category]}</span>
 							<span className="tabular-nums opacity-70">{count}</span>
-						</button>
+						</Button>
 					))}
 				</nav>
 			) : null}

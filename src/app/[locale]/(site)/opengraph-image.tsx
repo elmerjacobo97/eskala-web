@@ -4,6 +4,7 @@ import { site } from '@/shared/lib/site'
 import { defaultLocale, hasLocale, locales } from '@/shared/i18n/config'
 import { getDictionary } from '@/shared/i18n/get-dictionary'
 import { OgLogo } from './_components/og-logo'
+import { OG_COLORS } from './_components/og-colors'
 
 export const alt = `${site.brand} — ${site.shortName}, Full-Stack & Mobile Engineer`
 export const size = { width: 1200, height: 630 }
@@ -35,18 +36,16 @@ export default async function OpengraphImage({
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#080B14',
-          backgroundImage:
-            'radial-gradient(circle at 50% -15%, rgba(107, 138, 255, 0.14), rgba(8, 11, 20, 0) 65%)',
-          color: '#EAF0FF',
+          backgroundColor: OG_COLORS.canvas,
+          color: OG_COLORS.text,
           padding: 72,
           fontFamily: 'sans-serif',
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <OgLogo />
-          <span style={{ fontSize: 24, letterSpacing: 4, color: '#6B8AFF' }}>
-            {dict.hero.available.toUpperCase()}
+          <span style={{ fontSize: 24, color: OG_COLORS.accent }}>
+            {dict.hero.available}
           </span>
         </div>
 
@@ -55,19 +54,19 @@ export default async function OpengraphImage({
           <div style={{ fontSize: 208, fontWeight: 800, lineHeight: 0.9, letterSpacing: -2, marginLeft: -17 }}>
             {site.brand.toUpperCase()}
           </div>
-          <div style={{ fontSize: 44, fontWeight: 800, letterSpacing: -0.5, marginTop: 20, color: '#B4BFDB' }}>
+          <div style={{ fontSize: 44, fontWeight: 800, letterSpacing: -0.5, marginTop: 20, color: OG_COLORS.textSecondary }}>
             {dict.hero.byline}
           </div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-          <div style={{ display: 'flex', height: 2, background: '#6B8AFF' }} />
-          <div style={{ display: 'flex', fontSize: 26, color: '#B4BFDB' }}>
+          <div style={{ display: 'flex', height: 2, background: OG_COLORS.accent }} />
+          <div style={{ display: 'flex', fontSize: 26, color: OG_COLORS.textSecondary }}>
             {dict.hero.statement}
           </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 20, letterSpacing: 3, color: '#7F8BAA' }}>
-            <span>{domain.toUpperCase()}</span>
-            <span>{site.city.toUpperCase()}, {site.country}</span>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 20, color: OG_COLORS.textMuted }}>
+            <span>{domain}</span>
+            <span>{site.city}, {site.country}</span>
           </div>
         </div>
       </div>

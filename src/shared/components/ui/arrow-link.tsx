@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { cn } from '@/shared/lib/cn'
 import type { AnalyticsEvent } from '@/shared/lib/analytics'
 import { TransitionLink } from '@/shared/components/motion/transition-link'
-import { buttonClasses } from '@/shared/components/ui/button'
+import { buttonClasses, type ButtonSize, type ButtonTone } from '@/shared/components/ui/button'
 
 /**
  * Internal links go through the curtain wipe, external ones open in a new tab.
@@ -15,7 +15,8 @@ export function ArrowLink({
   children,
   external,
   className,
-  tone = 'default',
+  tone = 'soft',
+  size = 'md',
   direction = 'up-right',
   analyticsEvent,
   analyticsSource,
@@ -24,17 +25,13 @@ export function ArrowLink({
   children: React.ReactNode
   external?: boolean
   className?: string
-  tone?: 'default' | 'action' | 'outline'
+  tone?: ButtonTone
+  size?: Exclude<ButtonSize, 'icon'>
   direction?: 'up-right' | 'down'
   analyticsEvent?: AnalyticsEvent
   analyticsSource?: string
 }) {
-  const classes = cn(
-    'group/arrow-link inline-flex gap-2 transition-[scale,transform,background-color,color,border-color] duration-250 ease-(--ease-motion)',
-    tone !== 'default' && buttonClasses(tone),
-    tone === 'default' && 'items-baseline text-text hover:text-accent',
-    className,
-  )
+  const classes = buttonClasses({ tone, size, className: cn('group/arrow-link', className) })
 
   const Icon = direction === 'down' ? ArrowDown : ArrowUpRight
   const iconMotion =
@@ -53,7 +50,7 @@ export function ArrowLink({
        */}
       <Icon
         aria-hidden
-        size={16}
+        size={size === 'sm' ? 14 : 16}
         strokeWidth={1.75}
         className={cn(
           'arrow inline-block transition-transform duration-250 ease-(--ease-motion)',

@@ -14,6 +14,7 @@ import {
 	useModalDialog,
 } from "@/shared/lib/use-modal-dialog";
 import { MediaPlate } from "./media-plate";
+import { Button } from "@/shared/components/ui/button";
 
 const INLINE_COMMAND_PATTERN =
 	/(^|[\s(])(\/[a-z][a-z0-9-]*|--[a-z][a-z0-9-]*)/g;
@@ -113,19 +114,19 @@ export function CaseStudyDialog({
 				<p className="u-label text-text-dim truncate">
 					{t(project.client, locale)} / {project.year}
 				</p>
-				<button
-					type="button"
+				<Button
 					autoFocus
 					onClick={requestClose}
-					className="u-label border-rule-strong text-text hover:text-accent hover:bg-surface-raised inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 transition-colors duration-200"
+					tone="soft"
+					size="sm"
 				>
 					{labels.close}
 					<X aria-hidden size={16} strokeWidth={1.75} />
-				</button>
+				</Button>
 			</div>
 
 			<div className="min-h-0 flex-1 overflow-y-auto px-6 py-8 sm:px-10 sm:py-10">
-				<p className="u-label text-accent">{t(project.role, locale)}</p>
+				<p className="u-label text-text">{t(project.role, locale)}</p>
 				<h2 id="case-study-dialog-title" className="text-h1 u-wide mt-3">
 					{t(project.title, locale)}
 				</h2>
@@ -143,10 +144,10 @@ export function CaseStudyDialog({
 								key={t(metric.label, locale)}
 								className="flex flex-col gap-1.5 px-5 py-4"
 							>
-								<dt className="u-label text-text-dim">
+								<dt className="u-label first-letter:uppercase text-text-dim">
 									{t(metric.label, locale)}
 								</dt>
-								<dd className="text-h3 u-wide text-accent">
+								<dd className="text-h3 text-text">
 									{formatMetricValue(metric.value, locale)}
 								</dd>
 							</div>
@@ -187,7 +188,7 @@ export function CaseStudyDialog({
 								return (
 									<h3
 										key={key}
-										className="u-label text-accent border-rule border-t pt-6"
+										className="u-label text-text border-rule border-t pt-6"
 									>
 										{t(block.text, locale)}
 									</h3>
@@ -207,20 +208,14 @@ export function CaseStudyDialog({
 
 							return (
 								<ul key={key} className="border-rule border-t">
-									{block.items.map((item, itemIndex) => {
+									{block.items.map((item) => {
 										const text = t(item, locale);
 										return (
 											<li
 												key={text}
-												className="text-body text-text-secondary border-rule flex items-baseline gap-4 border-b py-3"
+												className="text-body text-text-secondary border-rule border-b py-3"
 											>
-												<span
-													aria-hidden
-													className="u-label text-text-dim shrink-0 tabular-nums"
-												>
-													{String(itemIndex + 1).padStart(2, "0")}
-												</span>
-												<span>{renderFormattedText(text)}</span>
+												{renderFormattedText(text)}
 											</li>
 										);
 									})}
@@ -256,7 +251,6 @@ export function CaseStudyDialog({
 							tone="action"
 							analyticsEvent="project_view"
 							analyticsSource={`${project.slug}-live`}
-							className="u-meta"
 						>
 							{labels.openLive}
 						</ArrowLink>
@@ -265,10 +259,9 @@ export function CaseStudyDialog({
 						<ArrowLink
 							href={project.repoUrl}
 							external
-							tone={project.liveUrl ? "outline" : "action"}
+							tone={project.liveUrl ? "soft" : "action"}
 							analyticsEvent="project_view"
 							analyticsSource={`${project.slug}-repo`}
-							className="u-meta"
 						>
 							{labels.openRepo}
 						</ArrowLink>

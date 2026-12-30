@@ -8,8 +8,8 @@ export function isReaction(value: string): value is Reaction {
 	return (REACTIONS as readonly string[]).includes(value)
 }
 
-/** Posts shown on the blog index before "show more"; even so the editorial grid pairs up. */
-export const POSTS_PER_PAGE = 8
+/** Posts shown on the blog index before "show more", the featured one included. */
+export const POSTS_PER_PAGE = 10
 
 interface ShareTarget {
 	id: string

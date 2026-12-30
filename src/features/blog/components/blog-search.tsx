@@ -3,8 +3,8 @@
 import { Rss, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { PLACEMENTS, placement } from "./post-placement";
 import { normalizeText } from "@/shared/lib/text";
+import { Button } from "@/shared/components/ui/button";
 
 function readFiltersFromUrl(validCategories: readonly string[]) {
 	const params = new URLSearchParams(window.location.search);
@@ -100,7 +100,6 @@ export function BlogSearch({
 		const isFiltering = Boolean(normalizedQuery || category);
 		const cap = isFiltering ? Number.POSITIVE_INFINITY : limit;
 		let matched = 0;
-		let visible = 0;
 
 		for (const card of cards) {
 			const matches =
@@ -113,15 +112,6 @@ export function BlogSearch({
 			const shown = matches && matched <= cap;
 			card.hidden = !shown;
 			card.setAttribute("aria-hidden", String(!shown));
-			if (!shown) continue;
-
-			// Re-pack the editorial grid so hidden posts leave no gaps.
-			card.classList.remove(...PLACEMENTS);
-			card.classList.add(...placement(visible).split(" "));
-			for (const number of card.querySelectorAll("[data-post-number]")) {
-				number.textContent = String(visible + 1).padStart(2, "0");
-			}
-			visible += 1;
 		}
 
 		const noResultsMessage = root.querySelector<HTMLElement>(
@@ -142,7 +132,7 @@ export function BlogSearch({
 					className="col-span-12 lg:col-span-10 lg:col-start-2"
 				>
 					<div className="flex items-center justify-between gap-4">
-						<label htmlFor="blog-search" className="u-label text-accent">
+						<label htmlFor="blog-search" className="u-label text-text">
 							{label}
 						</label>
 						<a
@@ -168,14 +158,15 @@ export function BlogSearch({
 							className="text-body text-text placeholder:text-text-dim min-h-12 min-w-0 flex-1 bg-transparent px-3 py-3 outline-none"
 						/>
 						{query ? (
-							<button
-								type="button"
+							<Button
 								onClick={() => updateQuery("")}
 								aria-label={clearLabel}
-								className="text-text-dim hover:text-accent hover:bg-surface-raised mr-2 inline-flex shrink-0 rounded-lg p-2 transition-colors duration-200"
+								tone="ghost"
+								size="icon"
+								className="mr-1.5"
 							>
 								<X aria-hidden size={16} strokeWidth={1.75} />
-							</button>
+							</Button>
 						) : null}
 					</div>
 				</form>
@@ -183,18 +174,14 @@ export function BlogSearch({
 				<ul className="col-span-12 mt-4 flex flex-wrap gap-2 lg:col-span-10 lg:col-start-2">
 					{["", ...categories].map((item) => (
 						<li key={item}>
-							<button
-								type="button"
+							<Button
 								onClick={() => updateCategory(item)}
 								aria-pressed={category === item}
-								className={`u-label border-rule rounded-lg border px-3 py-2 transition-colors duration-200 ${
-									category === item
-										? "bg-accent text-on-accent border-accent"
-										: "bg-surface-inset text-text-dim hover:border-rule-strong hover:text-accent"
-								}`}
+								tone={category === item ? "action" : "soft"}
+								size="sm"
 							>
 								{item || allLabel}
-							</button>
+							</Button>
 						</li>
 					))}
 				</ul>
@@ -207,13 +194,13 @@ export function BlogSearch({
 				hidden={totalCount <= pageSize}
 				className="grid-page mt-12 md:mt-16"
 			>
-				<button
-					type="button"
+				<Button
 					onClick={() => setLimit((current) => current + pageSize)}
-					className="u-meta border-rule-strong text-text hover:border-accent hover:text-accent col-span-12 inline-flex min-h-11 items-center justify-center justify-self-center rounded-lg border px-4 py-3 transition-colors duration-200"
+					tone="soft"
+					className="col-span-12 justify-self-center"
 				>
 					{loadMoreLabel}
-				</button>
+				</Button>
 			</div>
 
 			<p

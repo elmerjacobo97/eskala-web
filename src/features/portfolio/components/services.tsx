@@ -1,29 +1,22 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { m } from "framer-motion";
-import { ArrowDown, ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 
-import { services } from "../data/services";
+import {
+	longestDeliveryWeeks,
+	services,
+	type Service,
+} from "../data/services";
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import type { Locale } from "@/shared/i18n/config";
 import { t } from "@/shared/i18n/t";
 import { cn } from "@/shared/lib/cn";
 import { requestContactScope } from "@/shared/lib/contact-scope";
-import { MOTION_EASE, prefersReducedMotion } from "@/shared/lib/motion";
+import { prefersReducedMotion } from "@/shared/lib/motion";
 import { Reveal } from "@/shared/components/motion/reveal";
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
+import { buttonClasses } from "@/shared/components/ui/button";
 import { SectionHeader } from "@/shared/components/ui/section-header";
-import { SpotlightOverlay } from "@/shared/components/ui/spotlight-overlay";
-import { useReducedMotion } from "@/shared/lib/use-reduced-motion";
-import { ServiceTimeline } from "./service-timeline";
-
-const SERVICE_SPRING = {
-	type: "spring",
-	stiffness: 360,
-	damping: 30,
-	mass: 0.85,
-} as const;
 
 export function Services({
 	dict,
@@ -32,335 +25,83 @@ export function Services({
 	dict: Dictionary["services"];
 	locale: Locale;
 }) {
-	const [active, setActive] = useState(0);
-	const reduced = useReducedMotion();
-	const [indicator, setIndicator] = useState({
-		y: 0,
-		height: 0,
-		hasMeasured: false,
-	});
-
-	const listRef = useRef<HTMLDivElement>(null);
-	const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
-
-	const measure = useCallback(
-		(animate: boolean) => {
-			const list = listRef.current;
-			const btn = buttonRefs.current[active];
-			if (!list || !btn) return;
-			const listRect = list.getBoundingClientRect();
-			const btnRect = btn.getBoundingClientRect();
-			setIndicator({
-				y: btnRect.top - listRect.top,
-				height: btnRect.height,
-				hasMeasured: animate,
-			});
-		},
-		[active],
-	);
-
-	useLayoutEffect(() => {
-		measure(indicator.height > 0);
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [measure]);
-
-	useEffect(() => {
-		const node = listRef.current;
-		if (!node) return;
-		const ro = new ResizeObserver(() => measure(false));
-		ro.observe(node);
-		return () => ro.disconnect();
-	}, [measure]);
-
-	const handleQuote = (
-		event: React.MouseEvent<HTMLAnchorElement>,
-		scopeIndex: number,
-	) => {
-		if (
-			event.metaKey ||
-			event.ctrlKey ||
-			event.shiftKey ||
-			event.altKey ||
-			event.button !== 0
-		) {
-			return;
-		}
-
-		event.preventDefault();
-		requestContactScope(scopeIndex);
-		window.history.replaceState(null, "", "#contact");
-
-		const target = document.getElementById("contact");
-		if (!target) return;
-
-		target.scrollIntoView({
-			behavior: prefersReducedMotion() ? "auto" : "smooth",
-		});
-	};
-
 	return (
 		<section
 			id="services"
 			className="border-rule border-t py-[var(--spacing-section)]"
 		>
 			<div className="grid-page">
-				<SectionHeader index={dict.index} title={dict.title} lead={dict.lead} />
+				<SectionHeader title={dict.title} lead={dict.lead} />
 			</div>
 
-			<Reveal
-				tall
-				className="grid-page mt-12 items-start gap-y-4 md:mt-16 lg:items-stretch"
-			>
-				<div className="border-rule bg-surface-inset col-span-12 flex flex-col justify-between gap-8 rounded-2xl border p-6 sm:p-8 lg:col-span-5 lg:p-10">
-					<div ref={listRef} className="relative flex flex-col gap-1.5">
-					{indicator.height > 0 ? (
-						<m.span
-							aria-hidden
-							initial={false}
-							animate={{ y: indicator.y, height: indicator.height }}
-							transition={
-								reduced || !indicator.hasMeasured
-									? { duration: 0 }
-									: SERVICE_SPRING
-							}
-							className="bg-surface-raised border-rule-strong pointer-events-none absolute inset-x-0 top-0 z-0 hidden rounded-xl border shadow-xs lg:block"
-						/>
-					) : null}
-
-					{services.map((service, index) => {
-						const selected = index === active;
-						const mobilePanelId = `service-panel-${service.code}-mobile`;
-						const desktopPanelId = `service-panel-${service.code}-desktop`;
-
-						return (
-							<div key={service.code} className="relative z-10 flex flex-col">
-								<button
-									ref={(el) => {
-										buttonRefs.current[index] = el;
-									}}
-									id={`service-button-${service.code}`}
-									type="button"
-									aria-expanded={selected}
-									aria-controls={`${mobilePanelId} ${desktopPanelId}`}
-									onClick={() => setActive(index)}
-									className={cn(
-										"group grid w-full cursor-pointer grid-cols-[2.25rem_1fr_auto] items-center gap-3.5 rounded-xl border px-4 py-4 text-left transition-[background-color,border-color,color] duration-250 ease-(--ease-motion) lg:py-4.5",
-										selected
-											? indicator.height > 0
-												? "bg-surface-raised border-rule-strong text-text shadow-xs lg:border-transparent lg:bg-transparent lg:shadow-none"
-												: "bg-surface-raised border-rule-strong text-text shadow-xs"
-											: "border-transparent text-text-secondary hover:bg-surface/75 hover:text-text",
-									)}
-								>
-									<span
-										className={cn(
-											"u-meta tabular-nums transition-colors duration-250",
-											selected ? "text-accent" : "text-text-dim",
-										)}
-									>
-										{service.code}
-									</span>
-									<span className="min-w-0">
-										<span
-											className={cn(
-												"text-h3 u-wide block transition-colors duration-250",
-												selected
-													? "text-text"
-													: "text-text-secondary group-hover:text-text",
-											)}
-										>
-											{t(service.title, locale)}
-										</span>
-									</span>
-									<ArrowRight
-										aria-hidden
-										size={16}
-										strokeWidth={1.75}
-										className={cn(
-											"hidden shrink-0 transition-[transform,opacity,color] duration-250 ease-(--ease-motion) lg:block",
-											selected
-												? "text-accent translate-x-0 opacity-100"
-												: "text-text-dim -translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100",
-										)}
-									/>
-									<ChevronDown
-										aria-hidden
-										size={16}
-										strokeWidth={1.75}
-										className={cn(
-											"shrink-0 transition-transform duration-300 ease-(--ease-motion) lg:hidden",
-											selected ? "text-accent rotate-180" : "text-text-dim",
-										)}
-									/>
-								</button>
-
-								<div
-									id={mobilePanelId}
-									role="region"
-									aria-labelledby={`service-button-${service.code}`}
-									aria-hidden={!selected}
-									inert={!selected}
-									className={cn(
-										"grid overflow-hidden transition-[grid-template-rows] duration-300 ease-(--ease-motion) motion-reduce:transition-none lg:hidden",
-										selected ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
-									)}
-								>
-									<div className="min-h-0 overflow-hidden">
-										<div className="border-rule bg-surface mt-1.5 rounded-xl border px-5 py-6 sm:px-7">
-											<ServiceDetails
-												service={service}
-												dict={dict}
-												locale={locale}
-												onQuote={handleQuote}
-											/>
-										</div>
-									</div>
-								</div>
-							</div>
-						);
-					})}
-					</div>
-
-					<div className="border-rule border-t pt-6">
-						<p className="u-label text-accent">{dict.unsureTitle}</p>
-						<p className="text-body text-text-secondary mt-2.5 text-[0.9375rem] leading-relaxed">
-							{dict.unsureBody}
-						</p>
-						<ArrowLink
-							href="#contact"
-							tone="outline"
-							direction="down"
-							className="u-meta mt-5"
-						>
-							{dict.unsureCta}
-						</ArrowLink>
-					</div>
-				</div>
-
-				<div className="border-rule bg-surface-inset relative col-span-12 hidden overflow-hidden rounded-2xl border lg:col-span-7 lg:grid">
-					<SpotlightOverlay size={400} />
-					{/* Every panel shares one grid cell, so the tallest sets a constant height. */}
-					{services.map((service, index) => {
-						const selected = index === active;
-
-						return (
-							<m.article
+			<div className="grid-page mt-12 md:mt-16">
+				<Reveal tall className="col-span-12">
+					<ul className="border-rule border-t">
+						{services.map((service) => (
+							<ServiceRow
 								key={service.code}
-								id={`service-panel-${service.code}-desktop`}
-								aria-labelledby={`service-button-${service.code}`}
-								inert={!selected}
-								initial={false}
-								animate={selected ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-								transition={{
-									duration: reduced || !selected ? 0 : 0.25,
-									ease: MOTION_EASE,
-								}}
-								className={cn(
-									"col-start-1 row-start-1 flex min-w-0 flex-col p-6 sm:p-8 lg:p-10",
-									!selected && "invisible",
-								)}
-							>
-								{/* Remounting on selection replays the timeline bars. */}
-								<ServiceDetails
-									key={String(selected)}
-									service={service}
-									dict={dict}
-									locale={locale}
-									onQuote={handleQuote}
-								/>
-							</m.article>
-						);
-					})}
-				</div>
-			</Reveal>
-
-			<div className="services-fit grid-page mt-10 md:mt-14">
-				<div className="border-rule bg-surface-inset col-span-12 grid grid-cols-12 gap-x-[var(--spacing-gutter)] gap-y-6 rounded-2xl border p-6 sm:p-8 lg:p-10">
-					<Reveal className="col-span-12 lg:col-span-3 lg:pt-1">
-						<p className="u-label text-accent">{dict.fitTitle}</p>
-					</Reveal>
-					<ul className="border-rule col-span-12 grid gap-6 border-t pt-6 md:grid-cols-3 md:gap-8 lg:col-span-9 lg:border-t-0 lg:pt-0">
-						{dict.fit.map((item, index) => (
-							<Reveal
-								key={item}
-								as="li"
-								stepIndex={index}
-								className="border-rule flex flex-col gap-3 border-b pb-5 last:border-b-0 last:pb-0 md:border-r md:border-b-0 md:pr-6 md:pb-0 md:last:border-r-0 md:last:pr-0"
-							>
-								<span className="u-meta text-accent">
-									{String(index + 1).padStart(2, "0")}
-								</span>
-								<p className="text-body text-text-secondary max-w-[34ch]">
-									{item}
-								</p>
-							</Reveal>
+								service={service}
+								dict={dict}
+								locale={locale}
+							/>
 						))}
 					</ul>
-				</div>
+				</Reveal>
+
+				<Reveal className="col-span-12 mt-10 flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between md:gap-12">
+					<div>
+						<p className="text-h3 text-text">{dict.unsureTitle}</p>
+						<p className="text-body text-text-secondary mt-2 max-w-[58ch]">
+							{dict.unsureBody}
+						</p>
+					</div>
+					<ArrowLink href="#contact" direction="down" className="shrink-0">
+						{dict.unsureCta}
+					</ArrowLink>
+				</Reveal>
 			</div>
 		</section>
 	);
 }
 
-function ServiceDetails({
+function ServiceRow({
 	service,
 	dict,
 	locale,
-	onQuote,
 }: {
-	service: (typeof services)[number];
+	service: Service;
 	dict: Dictionary["services"];
 	locale: Locale;
-	onQuote?: (
-		event: React.MouseEvent<HTMLAnchorElement>,
-		scopeIndex: number,
-	) => void;
 }) {
-	const ctaClasses =
-		"group/arrow-link u-meta bg-accent-fill !text-on-accent hover:bg-accent-fill/90 hover:!text-on-accent focus-visible:!outline-text inline-flex min-h-11 w-full max-w-full items-center justify-center gap-2 rounded-lg px-4 py-3 text-center whitespace-normal transition-[scale,transform,background-color,color] duration-250 ease-(--ease-motion) hover:scale-[1.01] active:scale-[0.99] sm:w-auto sm:whitespace-nowrap";
+	const title = t(service.title, locale);
 
 	return (
-		<>
-			<div className="relative z-10">
-				<p className="u-label text-accent">
-					{dict.modeLabel} / {service.code}
-				</p>
+		<li className="group border-rule grid grid-cols-12 gap-x-[var(--spacing-gutter)] gap-y-4 border-b py-8 lg:py-10">
+			<h3 className="text-h2 u-wide col-span-12 text-balance lg:col-span-4">
+				{title}
+			</h3>
 
-				<h3 className="text-h2 u-wide mt-8 max-w-[24ch]">
-					{t(service.title, locale)}
-				</h3>
-				<p className="text-lead text-text-secondary mt-5 max-w-[44ch]">
+			<div className="col-span-12 md:col-span-7 lg:col-span-5">
+				<p className="text-lead text-text max-w-[44ch]">
 					{t(service.pitch, locale)}
 				</p>
+				<p className="text-body text-text-secondary mt-3 max-w-[54ch]">
+					{t(service.includes, locale)}
+				</p>
 			</div>
 
-			<div className="relative z-10 mt-3">
-				<ul className="border-rule divide-rule divide-y border-y list-disc pl-6">
-					{t(service.deliverables, locale).map((item) => (
-						<li
-							key={item}
-							className="text-body text-text-secondary marker:text-accent py-3"
-						>
-							{item}
-						</li>
-					))}
-				</ul>
-
-				<ServiceTimeline
-					timeline={service.timeline}
-					label={dict.timelineLabel}
-					weekPrefix={dict.weekPrefix}
-					locale={locale}
-				/>
-			</div>
-
-			<div className="relative z-10 mt-6 lg:mt-auto lg:pt-6">
+			<div className="col-span-12 mt-2 flex items-center justify-between gap-6 md:col-span-5 md:mt-0 md:items-start lg:col-span-3 lg:flex-col lg:justify-start lg:gap-5 xl:flex-row xl:justify-between">
+				<DeliveryWeeks weeks={service.weeks} unit={dict.weeksUnit} />
 				<a
 					href="#contact"
-					onClick={(event) => onQuote?.(event, service.scopeIndex)}
+					aria-label={`${dict.cta}: ${title}`}
+					onClick={(event) => handleQuote(event, service.scopeIndex)}
 					data-analytics-event="contact_cta_click"
 					data-analytics-source={`service-${service.code}`}
-					className={ctaClasses}
+					className={buttonClasses({
+						tone: "soft",
+						className: "group/arrow-link shrink-0",
+					})}
 				>
 					<span>{dict.cta}</span>
 					<ArrowDown
@@ -371,6 +112,61 @@ function ServiceDetails({
 					/>
 				</a>
 			</div>
-		</>
+		</li>
 	);
+}
+
+/** One block per week on a scale shared by every service, so the lengths compare. */
+function DeliveryWeeks({
+	weeks,
+	unit,
+}: {
+	weeks: Service["weeks"];
+	unit: string;
+}) {
+	return (
+		<div>
+			<p className="u-meta text-text tabular-nums">
+				{weeks.min}–{weeks.max} {unit}
+			</p>
+			<div aria-hidden className="mt-2.5 flex gap-1">
+				{Array.from({ length: longestDeliveryWeeks }, (_, index) => (
+					<span
+						key={index}
+						className={cn(
+							"h-2 w-3.5 transition-colors duration-250",
+							index < weeks.min
+								? "bg-text-dim group-hover:bg-accent-fill"
+								: index < weeks.max
+									? "bg-rule-strong"
+									: "bg-surface-raised",
+						)}
+					/>
+				))}
+			</div>
+		</div>
+	);
+}
+
+/** Preselects the service in the contact form; modified clicks stay native. */
+function handleQuote(
+	event: React.MouseEvent<HTMLAnchorElement>,
+	scopeIndex: number,
+) {
+	if (
+		event.metaKey ||
+		event.ctrlKey ||
+		event.shiftKey ||
+		event.altKey ||
+		event.button !== 0
+	) {
+		return;
+	}
+
+	event.preventDefault();
+	requestContactScope(scopeIndex);
+	window.history.replaceState(null, "", "#contact");
+	document.getElementById("contact")?.scrollIntoView({
+		behavior: prefersReducedMotion() ? "auto" : "smooth",
+	});
 }

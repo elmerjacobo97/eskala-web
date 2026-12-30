@@ -1,11 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import { Mail } from "lucide-react";
 
 import { Reveal } from "@/shared/components/motion/reveal";
+import { PixelScene } from "@/shared/components/ui/pixel-scene";
 import { site } from "@/shared/lib/site";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionary";
+import { summitScene } from "../data/summit-scene";
 import { CalButton } from "./cal-button";
 import { ChannelRow } from "./channel-row";
 import { ContactForm } from "./contact-form";
@@ -21,31 +24,25 @@ export function Contact({
 	locale: Locale;
 }) {
 	return (
-		<section
-			id="contact"
-			className="contact-ambient border-rule border-t py-[var(--spacing-section)]"
-		>
-			<div className="grid-page">
-			<Reveal className="col-span-12">
-				<p className="u-label text-accent mb-5">{dict.index}</p>
-				<h2 className="text-display u-wide">{dict.title}</h2>
-				<p className="text-lead text-text-secondary mt-8 max-w-[42ch]">
-					{dict.lead}
-				</p>
-			</Reveal>
+		<section id="contact">
+			{/* Phones see only the summit: the ridge is cropped from the left. */}
+			<div className="-mb-px flex justify-end overflow-hidden">
+				<PixelScene rows={summitScene} className="min-w-240 shrink-0" />
+			</div>
+			<div className="bg-surface pt-12 pb-[var(--spacing-section)] md:pt-16">
+				<div className="grid-page gap-y-14">
+					<Reveal className="col-span-12 lg:col-span-4 xl:col-span-5">
+						<h2 className="text-display u-wide">{dict.title}</h2>
+						<p className="text-lead text-text-secondary mt-6 max-w-[36ch]">
+							{dict.lead}
+						</p>
 
-			<Reveal className="order-2 col-span-12 mt-14 lg:order-none lg:col-span-6 lg:mt-20">
-				<div className="surface-sheen border-rule bg-surface-inset relative h-full overflow-hidden rounded-2xl border p-6 sm:p-10 lg:p-12">
-					<ContactForm dict={dict.form} locale={locale} />
-				</div>
-			</Reveal>
-
-			{/* Ordered by friction: WhatsApp lowest, booking next, email last. */}
-			<Reveal className="order-1 col-span-12 mt-14 lg:order-none lg:col-span-6 lg:col-start-7 lg:mt-20">
-				<div className="surface-sheen border-rule bg-surface-inset relative flex h-full flex-col justify-between gap-8 overflow-hidden rounded-2xl border p-6 sm:p-10 lg:p-12">
-					<div>
-						<p className="u-label mb-5">{dict.channelsTitle}</p>
-						<div className="flex flex-col gap-3">
+						{/* Ordered by friction: WhatsApp lowest, booking next, email last. */}
+						<div
+							role="group"
+							aria-label={dict.channelsTitle}
+							className="border-rule-strong divide-rule-strong mt-10 divide-y border-y"
+						>
 							<WhatsAppLink
 								label={dict.whatsapp}
 								prefill={dict.whatsappPrefill}
@@ -62,22 +59,30 @@ export function Contact({
 								icon={Mail}
 							/>
 						</div>
-					</div>
 
-					<div className="border-rule border-t pt-6">
-						<p className="u-label text-accent flex items-center gap-2">
-							<span
-								aria-hidden
-								className="bg-accent inline-block size-1.5 rounded-full"
+						<div className="mt-10 flex items-start gap-5">
+							<Image
+								src="/images/profile/elmer-jacobo-portrait.webp"
+								alt=""
+								width={72}
+								height={72}
+								className="border-rule-strong size-18 shrink-0 rounded-xl border object-cover"
 							/>
-							{dict.directLabel}
-						</p>
-						<p className="text-body text-text-secondary mt-2.5 max-w-[46ch]">
-							{dict.directNote}
-						</p>
-					</div>
+							<div>
+								<p className="text-h3">{site.shortName}</p>
+								<p className="text-meta text-text-secondary mt-1 max-w-[46ch]">
+									{dict.directNote}
+								</p>
+							</div>
+						</div>
+					</Reveal>
+
+					<Reveal className="col-span-12 lg:col-span-7 lg:col-start-6 xl:col-span-6 xl:col-start-7">
+						<div className="border-rule bg-surface-inset rounded-2xl border p-6 sm:p-10">
+							<ContactForm dict={dict.form} locale={locale} />
+						</div>
+					</Reveal>
 				</div>
-			</Reveal>
 			</div>
 		</section>
 	);

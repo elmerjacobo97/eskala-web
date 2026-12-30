@@ -4,11 +4,11 @@ import { useState } from "react";
 import { Flame, Heart, ThumbsUp, type LucideIcon } from "lucide-react";
 import { AnimatePresence, m } from "framer-motion";
 
-import { cn } from "@/shared/lib/cn";
 import { MOTION_EASE } from "@/shared/lib/motion";
 import { usePostStats } from "@/features/blog/components/post-stats-provider";
 import { REACTIONS, type Reaction } from "@/features/blog/data/engagement";
 import { useReducedMotion } from "@/shared/lib/use-reduced-motion";
+import { buttonClasses } from "@/shared/components/ui/button";
 
 const ICONS: Record<Reaction, LucideIcon> = {
 	like: ThumbsUp,
@@ -54,7 +54,7 @@ export function Reactions({
 
 	return (
 		<section aria-labelledby="reactions-heading" className="mt-12">
-			<h2 id="reactions-heading" className="u-label text-accent">
+			<h2 id="reactions-heading" className="u-label text-text">
 				{title}
 			</h2>
 			<ul className="mt-5 flex flex-wrap gap-3">
@@ -72,12 +72,11 @@ export function Reactions({
 								onClick={() => handleToggle(reaction, active)}
 								whileTap={prefersReduced ? undefined : { scale: 0.95 }}
 								transition={{ duration: 0.14, ease: MOTION_EASE }}
-								className={cn(
-									"u-label relative inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border px-4 py-2.5 transition-colors duration-200 select-none focus-visible:outline-2 focus-visible:outline-offset-2",
-									active
-										? "border-accent bg-surface-raised text-accent"
-										: "border-rule bg-surface-inset text-text-dim hover:border-accent hover:text-accent",
-								)}
+								className={buttonClasses({
+									tone: active ? "action" : "soft",
+									size: "sm",
+									className: "relative select-none",
+								})}
 							>
 								<span className="relative inline-flex items-center justify-center">
 									{!prefersReduced && active && burstKey > 0 ? (
@@ -136,7 +135,7 @@ export function Reactions({
 											strokeWidth={1.75}
 											className={
 												active && reaction === "love"
-													? "fill-accent text-accent"
+													? "fill-current"
 													: undefined
 											}
 										/>
@@ -145,7 +144,7 @@ export function Reactions({
 
 								<span>{labels[reaction]}</span>
 
-								<span className="text-text-secondary relative inline-flex h-4 min-w-[1.5ch] items-center justify-center overflow-hidden tabular-nums">
+								<span className="relative inline-flex h-4 min-w-[1.5ch] items-center justify-center overflow-hidden tabular-nums">
 									<AnimatePresence mode="popLayout" initial={false}>
 										<m.span
 											key={count}

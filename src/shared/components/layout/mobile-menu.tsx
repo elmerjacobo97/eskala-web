@@ -9,6 +9,7 @@ import {
 	useModalDialog,
 } from "@/shared/lib/use-modal-dialog";
 import type { NavLink } from "./nav-types";
+import { Button } from "@/shared/components/ui/button";
 
 export function MobileMenu({
 	open,
@@ -46,15 +47,16 @@ export function MobileMenu({
 		>
 			<div className="grid-page items-center py-4">
 				<div className="col-span-12 flex justify-end">
-					<button
-						type="button"
+					<Button
 						autoFocus
 						onClick={requestClose}
-						className="u-label border-on-accent/30 hover:border-on-accent hover:bg-on-accent/10 focus-visible:outline-on-accent inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 !text-current transition-colors duration-200"
+						tone="strong"
+						size="sm"
+						className="focus-visible:!outline-on-accent"
 					>
 						{closeLabel}
 						<X aria-hidden size={16} strokeWidth={1.75} />
-					</button>
+					</Button>
 				</div>
 			</div>
 
@@ -62,16 +64,13 @@ export function MobileMenu({
 				aria-label="Primary"
 				className="page-pad flex flex-1 flex-col justify-center gap-4"
 			>
-				{links.map((link, i) => (
+				{links.map((link) => (
 					<TransitionLink
 						key={link.href}
 						href={link.href}
 						onClick={onNavigateAction}
-						className="text-h1 u-wide flex min-h-11 items-baseline gap-4 py-2"
+						className="text-h1 u-wide flex min-h-11 items-center py-1"
 					>
-						<span className="u-label !text-on-accent/60 shrink-0">
-							{String(i + 1).padStart(2, "0")}
-						</span>
 						{link.label}
 					</TransitionLink>
 				))}

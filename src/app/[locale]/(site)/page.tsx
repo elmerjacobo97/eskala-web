@@ -26,7 +26,10 @@ export default async function Home({
 
   return (
     <main id="main">
-      <Hero dict={dict.hero} whatsappPrefill={dict.contact.whatsappPrefill} />
+      <Hero
+        dict={dict.hero}
+        whatsappPrefill={dict.contact.whatsappPrefill}
+      />
       <Services dict={dict.services} locale={locale} />
       <Process dict={dict.process} locale={locale} />
       <Experience dict={dict.experience} locale={locale} />

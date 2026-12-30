@@ -84,14 +84,12 @@ export default async function AboutPage({
 							<ArrowLink
 								href={`/${locale}/resources`}
 								tone="action"
-								className="u-meta"
 							>
 								{dict.story.resourcesCta}
 							</ArrowLink>
 							<ArrowLink
 								href={`/${locale}/blog`}
-								tone="outline"
-								className="u-meta"
+								tone="soft"
 							>
 								{dict.story.blogCta}
 							</ArrowLink>

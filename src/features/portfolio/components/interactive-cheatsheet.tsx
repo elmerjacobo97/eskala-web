@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { normalizeText } from "@/shared/lib/text";
+import { Button } from "@/shared/components/ui/button";
 
 export function InteractiveCheatsheet({
 	html,
@@ -151,7 +152,7 @@ export function InteractiveCheatsheet({
 		<div>
 			<div className="mb-10">
 				<div className="flex flex-wrap items-center justify-between gap-3">
-					<label htmlFor="cheatsheet-filter" className="u-label text-accent">
+					<label htmlFor="cheatsheet-filter" className="u-label text-text">
 						{labels.filterLabel}
 					</label>
 					<p className="u-label text-text-dim">{labels.copyHint}</p>
@@ -172,14 +173,15 @@ export function InteractiveCheatsheet({
 						className="text-body text-text placeholder:text-text-dim min-h-12 min-w-0 flex-1 bg-transparent px-3 py-3 outline-none"
 					/>
 					{query ? (
-						<button
-							type="button"
+						<Button
 							onClick={() => setQuery("")}
 							aria-label={labels.clearLabel}
-							className="text-text-dim hover:text-accent hover:bg-surface-raised mr-2 inline-flex shrink-0 rounded-lg p-2 transition-colors duration-200"
+							tone="ghost"
+							size="icon"
+							className="mr-1.5"
 						>
 							<X aria-hidden size={16} strokeWidth={1.75} />
-						</button>
+						</Button>
 					) : null}
 				</div>
 			</div>

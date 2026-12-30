@@ -173,7 +173,7 @@ export function HoldToConfirmButton({
               ? "none"
               : "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
         }}
-        className="pointer-events-none absolute inset-0 origin-left bg-[#6B8AFF]"
+        className="pointer-events-none absolute inset-0 origin-left bg-[#F4B740]"
       />
       <span
         className={\`relative z-10 inline-flex items-center gap-2 transition-colors duration-150 \${
@@ -293,7 +293,7 @@ export function SlidingTabs({ items = TABS }: { items?: TabItem[] }) {
             transition={
               prefersReduced || !indicator.hasMeasured ? { duration: 0 } : TAB_SPRING
             }
-            className="pointer-events-none absolute top-1 bottom-1 left-1 rounded-lg bg-[#6B8AFF]"
+            className="pointer-events-none absolute top-1 bottom-1 left-1 rounded-lg bg-[#F4B740]"
           />
         ) : null}
 
@@ -399,7 +399,7 @@ export function SpringSwitch({
         onPointerCancel={() => setPressed(false)}
         className={\`relative inline-flex h-7 w-[52px] shrink-0 cursor-pointer items-center rounded-full border p-[3px] transition-colors duration-250 focus-visible:outline-2 focus-visible:outline-offset-2 \${
           checked
-            ? "border-[#6B8AFF] bg-[#6B8AFF]"
+            ? "border-[#F4B740] bg-[#F4B740]"
             : "border-neutral-700 bg-neutral-900"
         }\`}
       >
@@ -504,7 +504,7 @@ export function SpotlightCard({
       ) : null}
 
       <div className="relative z-10">
-        <p className="font-mono text-[11px] uppercase tracking-wider text-[#6B8AFF]">
+        <p className="font-mono text-[11px] uppercase tracking-wider text-[#F4B740]">
           {kicker}
         </p>
         <p className="mt-2 text-sm font-semibold text-neutral-100">{title}</p>
@@ -599,7 +599,7 @@ export function FloatingValueSlider({
             y: dragging && !prefersReduced ? -2 : 0,
           }}
           transition={{ type: "spring", stiffness: 400, damping: 24 }}
-          className="pointer-events-none absolute -top-9 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#6B8AFF] px-2.5 py-1 font-mono text-xs font-semibold tabular-nums text-neutral-950"
+          className="pointer-events-none absolute -top-9 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#F4B740] px-2.5 py-1 font-mono text-xs font-semibold tabular-nums text-neutral-950"
         >
           {prefix} {value.toLocaleString("en-US")}
         </motion.div>
@@ -607,7 +607,7 @@ export function FloatingValueSlider({
         <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-neutral-800">
           <div
             style={{ width: \`\${pct * 100}%\` }}
-            className="h-full rounded-full bg-[#6B8AFF]"
+            className="h-full rounded-full bg-[#F4B740]"
           />
         </div>
 
@@ -616,7 +616,7 @@ export function FloatingValueSlider({
           style={{ left: thumbCenter }}
           animate={{ scale: dragging && !prefersReduced ? 1.15 : 1 }}
           transition={{ type: "spring", stiffness: 420, damping: 26 }}
-          className="pointer-events-none absolute top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-neutral-950 bg-[#6B8AFF] shadow-sm"
+          className="pointer-events-none absolute top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-neutral-950 bg-[#F4B740] shadow-sm"
         />
 
         <input
@@ -726,8 +726,8 @@ export function SubmitStateButton({
       transition={{ duration: 0.16, ease: EASE }}
       className={\`relative inline-flex min-h-11 min-w-[184px] items-center justify-center overflow-hidden rounded-lg border px-5 py-3 text-sm font-medium transition-colors duration-250 \${
         status === "success"
-          ? "border-[#6B8AFF] bg-[#6B8AFF] text-neutral-950"
-          : "border-neutral-700 bg-neutral-900 text-neutral-100 hover:border-[#6B8AFF] disabled:cursor-default"
+          ? "border-[#F4B740] bg-[#F4B740] text-neutral-950"
+          : "border-neutral-700 bg-neutral-900 text-neutral-100 hover:border-[#F4B740] disabled:cursor-default"
       }\`}
     >
       <AnimatePresence mode="wait" initial={false}>
@@ -874,7 +874,7 @@ function DockIcon({
         onBlur={() => setHovered(false)}
         className={\`flex cursor-pointer items-center justify-center rounded-lg border transition-colors duration-200 \${
           active
-            ? "border-[#6B8AFF] bg-[#6B8AFF] text-neutral-950"
+            ? "border-[#F4B740] bg-[#F4B740] text-neutral-950"
             : "border-neutral-800 bg-neutral-900 text-neutral-300 hover:border-neutral-600 hover:text-neutral-100"
         }\`}
       >
@@ -884,7 +884,7 @@ function DockIcon({
       <span
         aria-hidden
         className={\`mt-1.5 size-1 rounded-full transition-opacity duration-200 \${
-          active ? "bg-[#6B8AFF] opacity-100" : "opacity-0"
+          active ? "bg-[#F4B740] opacity-100" : "opacity-0"
         }\`}
       />
     </div>
@@ -1019,7 +1019,7 @@ export function TiltCard({
           style={prefersReduced ? undefined : { transform: "translateZ(20px)" }}
           className="relative z-10"
         >
-          <span className="inline-block rounded-md border border-neutral-800 bg-neutral-900 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#6B8AFF]">
+          <span className="inline-block rounded-md border border-neutral-800 bg-neutral-900 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#F4B740]">
             {badge}
           </span>
           <p className="mt-3 text-sm font-semibold text-neutral-100">{title}</p>
@@ -1095,7 +1095,7 @@ export function LikeBurstButton({
       transition={{ duration: 0.14, ease: EASE }}
       className={\`relative inline-flex min-h-11 cursor-pointer select-none items-center gap-2.5 rounded-lg border px-4 py-2.5 text-sm font-medium transition-colors duration-200 \${
         liked
-          ? "border-[#6B8AFF] bg-[#6B8AFF]/12 text-[#6B8AFF]"
+          ? "border-[#F4B740] bg-[#F4B740]/12 text-[#F4B740]"
           : "border-neutral-700 bg-neutral-900 text-neutral-200 hover:border-neutral-500"
       }\`}
     >
@@ -1110,7 +1110,7 @@ export function LikeBurstButton({
               initial={{ scale: 0.5, opacity: 0.7 }}
               animate={{ scale: 1.9, opacity: 0 }}
               transition={{ duration: 0.42, ease: EASE }}
-              className="absolute size-5 rounded-full border border-[#6B8AFF]"
+              className="absolute size-5 rounded-full border border-[#F4B740]"
             />
             {PARTICLES.map((p) => (
               <motion.span
@@ -1119,7 +1119,7 @@ export function LikeBurstButton({
                 animate={{ x: p.x, y: p.y, scale: [0, 1, 0], opacity: [1, 1, 0] }}
                 transition={{ duration: 0.5, ease: EASE }}
                 style={{ width: p.size, height: p.size }}
-                className="absolute rounded-full bg-[#6B8AFF]"
+                className="absolute rounded-full bg-[#F4B740]"
               />
             ))}
           </span>
@@ -1135,7 +1135,7 @@ export function LikeBurstButton({
           <Heart
             size={16}
             strokeWidth={1.75}
-            className={liked ? "fill-[#6B8AFF] text-[#6B8AFF]" : "text-current"}
+            className={liked ? "fill-[#F4B740] text-[#F4B740]" : "text-current"}
           />
         </motion.span>
       </span>
@@ -1283,9 +1283,9 @@ export function OtpCodeInput({
               onChange={(e) => updateAt(index, e.target.value)}
               onKeyDown={(e) => handleKeyDown(e, index)}
               onPaste={handlePaste}
-              className={\`h-11 w-9 rounded-lg border text-center font-mono text-base font-semibold tabular-nums outline-none transition-colors duration-200 focus:border-[#6B8AFF] \${
+              className={\`h-11 w-9 rounded-lg border text-center font-mono text-base font-semibold tabular-nums outline-none transition-colors duration-200 focus:border-[#F4B740] \${
                 complete
-                  ? "border-[#6B8AFF] bg-[#6B8AFF]/12 text-[#6B8AFF]"
+                  ? "border-[#F4B740] bg-[#F4B740]/12 text-[#F4B740]"
                   : digit
                     ? "border-neutral-600 bg-neutral-900 text-neutral-100"
                     : "border-neutral-800 bg-neutral-950 text-neutral-100"
@@ -1298,7 +1298,7 @@ export function OtpCodeInput({
       <div aria-live="polite" className="flex min-h-6 items-center gap-3 text-xs">
         {complete ? (
           <>
-            <span className="inline-flex items-center gap-1.5 font-mono text-[#6B8AFF]">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[#F4B740]">
               <Check size={13} strokeWidth={2.25} />
               Código verificado
             </span>
@@ -1419,7 +1419,7 @@ export function SpringMenu() {
         onClick={() => setOpen((prev) => !prev)}
         whileTap={prefersReduced ? undefined : { scale: 0.97 }}
         transition={{ duration: 0.14 }}
-        className="inline-flex min-h-11 min-w-[176px] cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-neutral-700 bg-neutral-900 px-4 py-2.5 text-sm font-medium text-neutral-100 transition-colors hover:border-[#6B8AFF]"
+        className="inline-flex min-h-11 min-w-[176px] cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-neutral-700 bg-neutral-900 px-4 py-2.5 text-sm font-medium text-neutral-100 transition-colors hover:border-[#F4B740]"
       >
         <AnimatePresence mode="wait" initial={false}>
           {feedback ? (
@@ -1429,7 +1429,7 @@ export function SpringMenu() {
               animate={{ opacity: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
               transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-2 whitespace-nowrap text-[#6B8AFF]"
+              className="inline-flex items-center gap-2 whitespace-nowrap text-[#F4B740]"
             >
               <Check size={15} />
               <span>{feedback}</span>
@@ -1483,7 +1483,7 @@ export function SpringMenu() {
                   transition={{ delay: prefersReduced ? 0 : index * 0.03, duration: 0.16 }}
                   onClick={() => handleSelect(item.feedback)}
                   onKeyDown={(e) => handleItemKeyDown(e, index)}
-                  className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-left text-xs font-medium text-neutral-200 transition-colors hover:bg-neutral-900 hover:text-[#6B8AFF]"
+                  className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-left text-xs font-medium text-neutral-200 transition-colors hover:bg-neutral-900 hover:text-[#F4B740]"
                 >
                   <Icon size={14} />
                   <span>{item.label}</span>
@@ -1568,7 +1568,7 @@ export function StackedCards() {
               <span
                 aria-hidden
                 className={\`size-2 shrink-0 rounded-full \${
-                  index === 0 ? "bg-[#6B8AFF]" : "bg-neutral-600"
+                  index === 0 ? "bg-[#F4B740]" : "bg-neutral-600"
                 }\`}
               />
               <div className="min-w-0">
@@ -1708,7 +1708,7 @@ export function SlideToConfirm({
       aria-live="polite"
       className={\`relative flex h-12 w-full max-w-[260px] select-none items-center overflow-hidden rounded-xl border p-1 transition-colors duration-250 \${
         confirmed
-          ? "border-[#6B8AFF] bg-[#6B8AFF]"
+          ? "border-[#F4B740] bg-[#F4B740]"
           : "border-neutral-800 bg-neutral-950"
       }\`}
     >
@@ -1716,7 +1716,7 @@ export function SlideToConfirm({
         <motion.div
           aria-hidden
           style={{ width: fillWidth }}
-          className="pointer-events-none absolute inset-y-0 left-0 bg-[#6B8AFF]/14"
+          className="pointer-events-none absolute inset-y-0 left-0 bg-[#F4B740]/14"
         />
       ) : null}
 
@@ -1753,7 +1753,7 @@ export function SlideToConfirm({
                 triggerConfirm();
               }
             }}
-            className="relative z-10 flex size-10 shrink-0 cursor-grab touch-none items-center justify-center rounded-lg bg-[#6B8AFF] text-neutral-950 active:cursor-grabbing"
+            className="relative z-10 flex size-10 shrink-0 cursor-grab touch-none items-center justify-center rounded-lg bg-[#F4B740] text-neutral-950 active:cursor-grabbing"
           >
             <ArrowRight size={16} strokeWidth={2} />
           </motion.button>
@@ -1808,7 +1808,7 @@ export function PasswordStrengthInput() {
 
   const barTone =
     score === 4
-      ? "bg-[#6B8AFF]"
+      ? "bg-[#F4B740]"
       : score === 3
         ? "bg-neutral-200"
         : score === 2
@@ -1817,7 +1817,7 @@ export function PasswordStrengthInput() {
 
   return (
     <div className="w-full max-w-[312px] space-y-3">
-      <div className="flex items-center rounded-xl border border-neutral-800 bg-neutral-950 transition-colors focus-within:border-[#6B8AFF]">
+      <div className="flex items-center rounded-xl border border-neutral-800 bg-neutral-950 transition-colors focus-within:border-[#F4B740]">
         <input
           type={visible ? "text" : "password"}
           autoComplete="new-password"
@@ -1882,7 +1882,7 @@ export function PasswordStrengthInput() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
                 transition={{ duration: 0.16, ease: EASE }}
-                className={\`block \${score === 4 ? "text-[#6B8AFF]" : "text-neutral-400"}\`}
+                className={\`block \${score === 4 ? "text-[#F4B740]" : "text-neutral-400"}\`}
               >
                 {levelLabel}
               </motion.span>
@@ -1899,7 +1899,7 @@ export function PasswordStrengthInput() {
                 key={rule.id}
                 className={\`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-md border px-1.5 py-1 font-mono text-[10px] transition-colors duration-200 \${
                   passed
-                    ? "border-[#6B8AFF]/60 bg-[#6B8AFF]/10 text-[#6B8AFF]"
+                    ? "border-[#F4B740]/60 bg-[#F4B740]/10 text-[#F4B740]"
                     : "border-neutral-800 text-neutral-500"
                 }\`}
               >
@@ -1980,16 +1980,16 @@ export function ExpandableStatusIsland() {
           <span className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap">
             <span className="relative flex size-2 shrink-0">
               {!prefersReduced ? (
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#6B8AFF] opacity-60" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#F4B740] opacity-60" />
               ) : null}
-              <span className="relative inline-flex size-2 rounded-full bg-[#6B8AFF]" />
+              <span className="relative inline-flex size-2 rounded-full bg-[#F4B740]" />
             </span>
             <span className="text-xs font-medium text-neutral-100">
               Pedido en camino
             </span>
           </span>
 
-          <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-mono text-[11px] tabular-nums text-[#6B8AFF]">
+          <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-mono text-[11px] tabular-nums text-[#F4B740]">
             <Package size={12} />
             12 min
           </span>
@@ -2028,7 +2028,7 @@ export function ExpandableStatusIsland() {
                       delay: prefersReduced ? 0 : 0.06,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="block h-full w-full origin-left rounded-full bg-[#6B8AFF]"
+                    className="block h-full w-full origin-left rounded-full bg-[#F4B740]"
                   />
                 </div>
 
@@ -2036,7 +2036,7 @@ export function ExpandableStatusIsland() {
                   {STEPS.map((step, index) => (
                     <span
                       key={step}
-                      className={index <= 1 ? "text-[#6B8AFF]" : undefined}
+                      className={index <= 1 ? "text-[#F4B740]" : undefined}
                     >
                       {step}
                     </span>
@@ -2138,7 +2138,7 @@ export function HoverPreviewList() {
               >
                 <span
                   className={\`text-xs font-medium transition-all duration-200 \${
-                    isActive ? "translate-x-1 text-[#6B8AFF]" : "text-neutral-100"
+                    isActive ? "translate-x-1 text-[#F4B740]" : "text-neutral-100"
                   }\`}
                 >
                   {item.title}
@@ -2164,7 +2164,7 @@ export function HoverPreviewList() {
             className="pointer-events-none absolute top-0 left-0 z-20 flex h-[84px] w-[124px] flex-col justify-between overflow-hidden rounded-xl border border-neutral-700 bg-neutral-900 p-2.5 shadow-xl"
           >
             <div className="flex items-center justify-between">
-              <span className="size-1.5 rounded-full bg-[#6B8AFF]" />
+              <span className="size-1.5 rounded-full bg-[#F4B740]" />
               <span className="font-mono text-[9px] text-neutral-400">
                 {activeItem.year}
               </span>
@@ -2173,7 +2173,7 @@ export function HoverPreviewList() {
               <div className="h-1.5 w-3/4 rounded-full bg-neutral-700" />
               <div className="h-1.5 w-1/2 rounded-full bg-neutral-800" />
             </div>
-            <span className="truncate font-mono text-[10px] text-[#6B8AFF]">
+            <span className="truncate font-mono text-[10px] text-[#F4B740]">
               {activeItem.tag}
             </span>
           </motion.div>
@@ -2230,8 +2230,8 @@ export function QuantityStepperButton({
       <div
         className={\`relative h-11 w-[156px] overflow-hidden rounded-xl border transition-colors duration-200 \${
           qty > 0
-            ? "border-[#6B8AFF] bg-neutral-950"
-            : "border-[#6B8AFF] bg-[#6B8AFF]"
+            ? "border-[#F4B740] bg-neutral-950"
+            : "border-[#F4B740] bg-[#F4B740]"
         }\`}
       >
         <AnimatePresence mode="wait" initial={false}>
@@ -2264,14 +2264,14 @@ export function QuantityStepperButton({
                 aria-label={qty === 1 ? "Quitar producto" : "Restar uno"}
                 onClick={() => update(qty - 1)}
                 whileTap={prefersReduced ? undefined : { scale: 0.88 }}
-                className="flex size-9 cursor-pointer items-center justify-center rounded-lg text-neutral-300 transition-colors hover:bg-neutral-900 hover:text-[#6B8AFF]"
+                className="flex size-9 cursor-pointer items-center justify-center rounded-lg text-neutral-300 transition-colors hover:bg-neutral-900 hover:text-[#F4B740]"
               >
                 {qty === 1 ? <Trash2 size={14} /> : <Minus size={14} />}
               </motion.button>
 
               <span
                 aria-live="polite"
-                className="relative flex h-6 items-center justify-center overflow-hidden font-mono text-sm font-semibold tabular-nums text-[#6B8AFF]"
+                className="relative flex h-6 items-center justify-center overflow-hidden font-mono text-sm font-semibold tabular-nums text-[#F4B740]"
               >
                 <AnimatePresence mode="popLayout" initial={false} custom={direction}>
                   <motion.span
@@ -2296,7 +2296,7 @@ export function QuantityStepperButton({
                 disabled={qty >= MAX_QTY}
                 onClick={() => update(qty + 1)}
                 whileTap={qty < MAX_QTY && !prefersReduced ? { scale: 0.88 } : undefined}
-                className="flex size-9 cursor-pointer items-center justify-center rounded-lg text-neutral-300 transition-colors hover:bg-neutral-900 hover:text-[#6B8AFF] disabled:cursor-not-allowed disabled:opacity-35"
+                className="flex size-9 cursor-pointer items-center justify-center rounded-lg text-neutral-300 transition-colors hover:bg-neutral-900 hover:text-[#F4B740] disabled:cursor-not-allowed disabled:opacity-35"
               >
                 <Plus size={14} />
               </motion.button>
@@ -2382,7 +2382,7 @@ export function ToastStack() {
         onClick={pushToast}
         whileTap={prefersReduced ? undefined : { scale: 0.97 }}
         transition={{ duration: 0.14 }}
-        className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-neutral-700 bg-neutral-900 px-4 py-2 text-xs font-medium text-neutral-100 transition-colors hover:border-[#6B8AFF]"
+        className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-neutral-700 bg-neutral-900 px-4 py-2 text-xs font-medium text-neutral-100 transition-colors hover:border-[#F4B740]"
       >
         <Bell size={14} />
         <span>Mostrar aviso</span>
@@ -2413,7 +2413,7 @@ export function ToastStack() {
               className="absolute inset-x-0 bottom-0 flex h-11 items-center justify-between gap-2.5 rounded-xl border border-neutral-700 bg-neutral-950 px-3.5 shadow-lg"
             >
               <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-neutral-100">
-                <Check size={14} className="shrink-0 text-[#6B8AFF]" />
+                <Check size={14} className="shrink-0 text-[#F4B740]" />
                 <span className="truncate">{toast.text}</span>
               </span>
 
@@ -2481,7 +2481,7 @@ export function RollingPrice() {
               ? { duration: 0 }
               : { type: "spring", stiffness: 380, damping: 30 }
           }
-          className="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-lg bg-[#6B8AFF]"
+          className="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-lg bg-[#F4B740]"
         />
 
         <button
@@ -2645,7 +2645,7 @@ export function ScrambleTextButton({
       }}
       whileTap={prefersReduced ? undefined : { scale: 0.97 }}
       transition={{ duration: 0.14 }}
-      className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border border-neutral-700 bg-neutral-900 px-5 py-2.5 font-mono text-xs font-medium tracking-[0.14em] text-neutral-100 transition-colors duration-200 hover:border-[#6B8AFF] hover:text-[#6B8AFF]"
+      className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border border-neutral-700 bg-neutral-900 px-5 py-2.5 font-mono text-xs font-medium tracking-[0.14em] text-neutral-100 transition-colors duration-200 hover:border-[#F4B740] hover:text-[#F4B740]"
     >
       <Terminal size={14} aria-hidden />
       <span aria-hidden>{display}</span>
@@ -2722,12 +2722,12 @@ export function CopyCommandChip({
       transition={{ duration: 0.14, ease: EASE }}
       className={\`inline-flex min-h-11 cursor-pointer select-none items-center gap-3 rounded-xl border py-1.5 pr-1.5 pl-3.5 font-mono text-xs transition-colors duration-200 \${
         copied
-          ? "border-[#6B8AFF] bg-neutral-950"
+          ? "border-[#F4B740] bg-neutral-950"
           : "border-neutral-800 bg-neutral-950 hover:border-neutral-600"
       }\`}
     >
       <span className="inline-flex items-center gap-2 text-neutral-200">
-        <span aria-hidden className="text-[#6B8AFF]">
+        <span aria-hidden className="text-[#F4B740]">
           $
         </span>
         <span>{command}</span>
@@ -2736,7 +2736,7 @@ export function CopyCommandChip({
       <span
         className={\`relative inline-flex h-8 min-w-[88px] items-center justify-center overflow-hidden rounded-lg border px-2.5 text-[11px] font-medium transition-colors duration-200 \${
           copied
-            ? "border-[#6B8AFF] bg-[#6B8AFF] text-neutral-950"
+            ? "border-[#F4B740] bg-[#F4B740] text-neutral-950"
             : "border-neutral-800 bg-neutral-900 text-neutral-300"
         }\`}
       >
@@ -2844,7 +2844,7 @@ export function BookmarkSaveButton({
       transition={{ duration: 0.14, ease: EASE }}
       className={\`relative inline-flex h-11 cursor-pointer select-none items-center justify-center gap-2.5 rounded-lg border px-4 text-xs font-medium transition-colors duration-200 \${
         saved
-          ? "border-[#6B8AFF] bg-[#6B8AFF]/12 text-[#6B8AFF]"
+          ? "border-[#F4B740] bg-[#F4B740]/12 text-[#F4B740]"
           : "border-neutral-700 bg-neutral-900 text-neutral-200 hover:border-neutral-500"
       }\`}
     >
@@ -2866,7 +2866,7 @@ export function BookmarkSaveButton({
                   opacity: [1, 1, 0],
                 }}
                 transition={{ duration: 0.42, ease: EASE }}
-                className="absolute size-1 rounded-full bg-[#6B8AFF]"
+                className="absolute size-1 rounded-full bg-[#F4B740]"
               />
             ))}
           </span>

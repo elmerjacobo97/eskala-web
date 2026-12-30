@@ -207,7 +207,7 @@ export function ContactForm({
 								type="submit"
 								disabled={pending}
 								aria-live="polite"
-								className="relative min-w-[216px] shrink-0 overflow-hidden sm:px-7"
+								className="relative min-w-[216px] overflow-hidden"
 							>
 								<AnimatePresence mode="wait" initial={false}>
 									<m.span
@@ -224,25 +224,26 @@ export function ContactForm({
 									>
 										{status === "idle" ? (
 											<>
-												<Send aria-hidden size={14} strokeWidth={1.75} />
 												<span>{dict.submit}</span>
+												<Send aria-hidden size={16} strokeWidth={1.75} />
 											</>
 										) : null}
 
 										{status === "sending" ? (
 											<>
+												<span>{dict.sending}</span>
 												<Loader2
 													aria-hidden
-													size={14}
+													size={16}
 													strokeWidth={1.75}
 													className="animate-spin"
 												/>
-												<span>{dict.sending}</span>
 											</>
 										) : null}
 
 										{status === "success" ? (
 											<>
+												<span>{dict.successTitle}</span>
 												<m.span
 													initial={reduced ? false : { scale: 0.6 }}
 													animate={{ scale: 1 }}
@@ -253,9 +254,8 @@ export function ContactForm({
 													}}
 													className="inline-flex"
 												>
-													<Check aria-hidden size={15} strokeWidth={2.25} />
+													<Check aria-hidden size={16} strokeWidth={2.25} />
 												</m.span>
-												<span>{dict.successTitle}</span>
 											</>
 										) : null}
 									</m.span>
@@ -263,7 +263,7 @@ export function ContactForm({
 							</Button>
 						);
 					})()}
-					<p className="text-meta text-text-dim max-w-[34ch]">
+					<p className="text-meta text-text-dim min-w-48 flex-1">
 						{dict.privacyNote}
 					</p>
 				</div>

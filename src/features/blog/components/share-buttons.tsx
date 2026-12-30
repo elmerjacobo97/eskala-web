@@ -5,10 +5,10 @@ import { useSyncExternalStore } from "react";
 import { toast } from "sonner";
 
 import { SHARE_TARGETS } from "@/features/blog/data/engagement";
+import { buttonClasses } from "@/shared/components/ui/button";
 import { socialIcons } from "@/shared/components/ui/social-links";
 
-const buttonClasses =
-	"u-label border-rule bg-surface-inset text-text-dim hover:border-accent hover:text-accent inline-flex min-h-11 items-center gap-2 rounded-lg border px-4 py-2.5 transition-colors duration-200";
+const shareButtonClasses = buttonClasses({ tone: "soft", size: "sm" });
 
 const subscribeNever = () => () => {};
 const canNativeShare = () => typeof navigator.share === "function";
@@ -59,7 +59,7 @@ export function ShareButtons({
 
 	return (
 		<section aria-labelledby="share-heading" className="mt-12">
-			<h2 id="share-heading" className="u-label text-accent">
+			<h2 id="share-heading" className="u-label text-text">
 				{labels.heading}
 			</h2>
 			<ul className="mt-5 flex flex-wrap gap-3">
@@ -70,7 +70,7 @@ export function ShareButtons({
 							onClick={shareNatively}
 							data-analytics-event="post_share"
 							data-analytics-source={`${slug}/native`}
-							className={buttonClasses}
+							className={shareButtonClasses}
 						>
 							<Share2 aria-hidden size={14} strokeWidth={1.75} />
 							{labels.native}
@@ -86,7 +86,7 @@ export function ShareButtons({
 							aria-label={`${labels.shareOn} ${target.label}`}
 							data-analytics-event="post_share"
 							data-analytics-source={`${slug}/${target.id}`}
-							className={buttonClasses}
+							className={shareButtonClasses}
 						>
 							<svg
 								aria-hidden
@@ -106,7 +106,7 @@ export function ShareButtons({
 						onClick={copyLink}
 						data-analytics-event="post_share"
 						data-analytics-source={`${slug}/copy`}
-						className={buttonClasses}
+						className={shareButtonClasses}
 					>
 						<Link aria-hidden size={14} strokeWidth={1.75} />
 						{labels.copyLink}

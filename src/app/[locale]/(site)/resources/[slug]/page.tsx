@@ -12,6 +12,7 @@ import { getCheatsheetHtml } from "@/features/portfolio/services/cheatsheets";
 import { InteractiveCheatsheet } from "@/features/portfolio/components/interactive-cheatsheet";
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
 import { PageHeader } from "@/shared/components/ui/page-header";
+import { buttonClasses } from "@/shared/components/ui/button";
 
 type Params = Promise<{ locale: string; slug: string }>;
 
@@ -120,19 +121,18 @@ export default async function ResourceDetail({ params }: { params: Params }) {
 								download
 								data-analytics-event="resource_download"
 								data-analytics-source={`${resource.slug}-detail`}
-								className="u-meta bg-accent-fill !text-on-accent hover:bg-accent-fill/90 inline-flex min-h-11 items-center gap-2 rounded-lg px-4 py-3 transition-[scale,transform,background-color] duration-250 ease-(--ease-motion) hover:scale-[1.01] active:scale-[0.99]"
+								className={buttonClasses()}
 							>
-								<Download aria-hidden size={16} strokeWidth={1.75} />
 								{dict.resources.downloadLabel}{" "}
 								{dict.resources.formatLabel}
+								<Download aria-hidden size={16} strokeWidth={1.75} />
 							</a>
 							<ArrowLink
 								href={resource.file}
 								external
-								tone="outline"
+								tone="soft"
 								analyticsEvent="resource_view"
 								analyticsSource={`${resource.slug}-detail`}
-								className="u-meta"
 							>
 								{dict.resources.openLabel} {dict.resources.formatLabel}
 							</ArrowLink>

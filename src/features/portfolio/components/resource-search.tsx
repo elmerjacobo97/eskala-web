@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import type { ResourceKind } from "../data/resources";
 import { normalizeText } from "@/shared/lib/text";
+import { Button } from "@/shared/components/ui/button";
 
 const VALID_KINDS: readonly ResourceKind[] = [
 	"interactive",
@@ -106,9 +107,6 @@ export function ResourceSearch({
 			card.setAttribute("aria-hidden", String(!matches));
 			if (!matches) continue;
 
-			for (const number of card.querySelectorAll("[data-resource-number]")) {
-				number.textContent = String(visible + 1).padStart(2, "0");
-			}
 			visible += 1;
 		}
 
@@ -127,9 +125,12 @@ export function ResourceSearch({
 
 	return (
 		<div ref={rootRef}>
-			<div className="mb-10">
-				<form role="search" onSubmit={(event) => event.preventDefault()}>
-					<label htmlFor="resource-search" className="u-label text-accent">
+			<div className="mb-12 flex flex-col gap-4 lg:mb-16 lg:flex-row lg:items-end lg:gap-6">
+				<form
+					role="search"
+					className="lg:flex-1"
+					onSubmit={(event) => event.preventDefault()}>
+					<label htmlFor="resource-search" className="u-label text-text">
 						{label}
 					</label>
 					<div className="border-rule bg-surface-inset focus-within:border-accent relative mt-3 flex items-center rounded-xl border transition-colors duration-200">
@@ -147,33 +148,30 @@ export function ResourceSearch({
 							className="text-body text-text placeholder:text-text-dim min-h-12 min-w-0 flex-1 bg-transparent px-3 py-3 outline-none"
 						/>
 						{query ? (
-							<button
-								type="button"
+							<Button
 								onClick={() => updateQuery("")}
 								aria-label={clearLabel}
-								className="text-text-dim hover:text-accent hover:bg-surface-raised mr-2 inline-flex shrink-0 rounded-lg p-2 transition-colors duration-200"
+								tone="ghost"
+								size="icon"
+								className="mr-1.5"
 							>
 								<X aria-hidden size={16} strokeWidth={1.75} />
-							</button>
+							</Button>
 						) : null}
 					</div>
 				</form>
 
-				<ul className="mt-4 flex flex-wrap gap-2">
+				<ul className="flex flex-wrap gap-2 lg:min-h-12 lg:items-center">
 					{filterOptions.map((option) => (
 						<li key={option.value || "all"}>
-							<button
-								type="button"
+							<Button
 								onClick={() => updateKind(option.value)}
 								aria-pressed={kind === option.value}
-								className={`u-label border-rule cursor-pointer rounded-lg border px-3 py-2 transition-colors duration-200 ${
-									kind === option.value
-										? "bg-accent text-on-accent border-accent"
-										: "bg-surface-inset text-text-dim hover:border-rule-strong hover:text-accent"
-								}`}
+								tone={kind === option.value ? "action" : "soft"}
+								size="sm"
 							>
 								{option.label}
-							</button>
+							</Button>
 						</li>
 					))}
 				</ul>

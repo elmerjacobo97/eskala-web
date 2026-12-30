@@ -3,6 +3,7 @@
 import { Check, Copy } from "lucide-react";
 import { type HTMLAttributes, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import { Button } from "@/shared/components/ui/button";
 
 export function CodeBlock({
 	children,
@@ -61,22 +62,19 @@ export function CodeBlock({
 
 	return (
 		<div className="group relative my-6">
-			<button
-				type="button"
+			<Button
 				onClick={handleCopy}
-				className={`u-label absolute top-2.5 right-2.5 z-10 inline-flex min-h-7 min-w-7 items-center gap-1.5 rounded-md border px-2.5 py-1.5 transition-colors duration-200 ${
-					copied
-						? "bg-accent-fill border-accent-fill text-on-accent"
-						: "bg-surface-raised border-rule-strong text-text hover:border-accent hover:text-accent"
-				}`}
+				tone={copied ? "action" : "soft"}
+				size="sm"
+				className="absolute top-2 right-2 z-10"
 			>
-				{copied ? (
-					<Check aria-hidden size={13} strokeWidth={1.75} />
-				) : (
-					<Copy aria-hidden size={13} strokeWidth={1.75} />
-				)}
 				<span>{copied ? copiedLabel : copyLabel}</span>
-			</button>
+				{copied ? (
+					<Check aria-hidden size={14} strokeWidth={1.75} />
+				) : (
+					<Copy aria-hidden size={14} strokeWidth={1.75} />
+				)}
+			</Button>
 			<pre
 				ref={preRef}
 				className={`!pt-12 ${className ?? ""}`.trim()}

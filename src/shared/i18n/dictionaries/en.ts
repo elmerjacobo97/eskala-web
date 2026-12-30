@@ -47,16 +47,6 @@ const en = {
       { value: "3", label: "countries with an app" },
     ],
     scroll: "Explore",
-    artifactLabel: "From problem to product",
-    artifactKind: "Method",
-    artifactStatus: "Each step leaves a visible decision",
-    artifactSteps: ["Problem", "Decision", "Build", "Launch"],
-    artifactDeliverables: [
-      "Written scope and priorities before quoting.",
-      "Architecture, fixed estimate, and delivery date.",
-      "Weekly working demos on a live staging link.",
-      "Documented code, production deploy, and repo in your account.",
-    ],
   },
 
   ticker: {
@@ -64,7 +54,6 @@ const en = {
   },
 
   projects: {
-    index: "04",
     title: "Projects",
     lead: "Eskala is where I publish the tools I build for real problems in my daily work. Several are open source.",
     openProject: "Open project",
@@ -76,12 +65,12 @@ const en = {
   },
 
   experience: {
-    index: "03",
     title: "Experience",
     lead: "Products from companies and clients I worked on. I explain what I did in each one.",
     contribution: "Professional contribution",
     role: "Role",
     openProject: "Open project",
+    productsUnit: "products",
     viewDetails: "View details",
     close: "Close",
     openLive: "Visit site",
@@ -90,7 +79,6 @@ const en = {
   },
 
   about: {
-    index: "05",
     title: "About",
     bio: [
       "I am Elmer Jacobo, a full-stack developer. Eskala is my brand: here I build websites, apps, and software for businesses, and share the tools and articles that come out of that work.",
@@ -114,7 +102,6 @@ const en = {
         calendar: "Calendar",
       },
       stats: {
-        total: "Contributions",
         activeDays: "Active days",
         bestStreak: "Best streak",
         peakMonth: "Peak month",
@@ -127,7 +114,7 @@ const en = {
         contributionPlural: "contributions",
         noContributions: "No contributions",
         activeDaysShort: "active days",
-        dayPeakShort: "daily peak",
+        pixelLegend: "Each square is {count} contributions",
         ofYearShort: "of year",
         ofTotalShort: "of",
         hoverHint: "Hover or select a period to inspect details",
@@ -137,7 +124,7 @@ const en = {
       languages: {
         label: "Languages in public repos",
         reposUnit: "repos",
-        repoSingular: "repo",
+        pixelLegend: "each square is 1%",
         other: "Other",
       },
     },
@@ -219,36 +206,24 @@ const en = {
   },
 
   services: {
-    index: "01",
     title: "Services",
     lead: "I choose the delivery based on what your business needs: from a landing page to a custom system. We can also start with a short session to define what will be done.",
-    modeLabel: "Service",
-    timelineLabel: "Estimated delivery timeline",
-    weekPrefix: "W",
-    cta: "Quote this service",
+    weeksUnit: "weeks",
+    cta: "Get a quote",
     unsureTitle: "Not sure which one fits?",
     unsureBody:
       "We can talk for 30 minutes to define what to build first, what it costs, and where to start.",
     unsureCta: "Go to contact",
-    fitTitle: "We will work well together if...",
-    fit: [
-      "You have a concrete idea or business problem and need to turn it into a real website, app, or system.",
-      "You prefer seeing real progress every week instead of waiting months in the dark.",
-      "You want clear scope, pricing, and timelines before any code gets written.",
-    ],
   },
 
   process: {
-    index: "02",
     title: "Process",
     lead: "I show you the work as it happens. We discuss changes before they become code, and every week you have something you can open.",
   },
 
   resources: {
-    index: "06",
     title: "Resources",
     lead: "PDF guides and cheatsheets I use day to day. Open them here or download them for free.",
-    readGuideLabel: "Interactive guide",
     exploreInteractiveLabel: "Explore microinteractions",
     interactiveFormatLabel: "Interactive",
     demosUnit: "demos",
@@ -257,7 +232,6 @@ const en = {
     formatLabel: "PDF",
     pagesUnit: "pp.",
     viewAllLabel: "View all resources",
-    microinteractionsCta: "Microinteractions",
     backToResources: "Back to resources",
     filterLabel: "Filter this guide",
     filterPlaceholder: "Command, shortcut, or topic...",
@@ -445,20 +419,17 @@ const en = {
   },
 
   testimonials: {
-    index: "07",
     title: "What they say",
     lead: "References from people I have worked with: what they saw in my work, how we collaborated, and what changed in the projects we built together.",
     source: "View original",
   },
 
   faq: {
-    index: "07",
     title: "Questions",
     lead: "What people usually ask before we start: how I work, how long it takes, what I need from you, and how we agree on what gets delivered and when.",
   },
 
   contact: {
-    index: "08",
     title: "Contact",
     lead: "Tell me what you want to build, improve, or fix. I reply within 24 hours.",
     channelsTitle: "Direct channels",
@@ -467,7 +438,6 @@ const en = {
     email: "hola@eskala.dev",
     whatsappPrefill:
       "Hi Elmer, I saw your website Eskala and I would like to talk about a project.",
-    directLabel: "Direct with me",
     directNote:
       "You talk straight to me, with no middlemen or account managers. I will tell you clearly if I can help and the best next step.",
     form: {
@@ -511,16 +481,6 @@ const en = {
   },
 
   footer: {
-    marquee: [
-      "Contact",
-      "Landing",
-      "Web",
-      "App",
-      "System",
-      "Consulting",
-      "24h",
-      "Trujillo",
-    ],
     localTime: "Local time",
     social: "Social",
     rights: "All rights reserved",

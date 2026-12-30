@@ -27,6 +27,7 @@ import {
 	closeModalDialog,
 	useModalDialog,
 } from "@/shared/lib/use-modal-dialog";
+import { Button } from "@/shared/components/ui/button";
 
 const OPEN_EVENT = "portfolio:command-palette";
 
@@ -362,14 +363,14 @@ export function CommandPalette({
 					placeholder={dict.placeholder}
 					className="text-base text-text placeholder:text-text-dim min-h-10 min-w-0 flex-1 bg-transparent outline-none sm:text-body"
 				/>
-				<button
-					type="button"
+				<Button
 					onClick={closeDialog}
 					aria-label={dict.close}
-					className="text-text-dim hover:text-accent hover:bg-surface-raised inline-flex min-h-9 min-w-9 shrink-0 items-center justify-center rounded-lg transition-colors duration-200"
+					tone="ghost"
+					size="icon"
 				>
 					<X {...ICON_PROPS} size={16} />
-				</button>
+				</Button>
 			</div>
 
 			<div

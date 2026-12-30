@@ -155,7 +155,7 @@ export function GithubContributionChart({
 						<span
 							key={index}
 							className={cn(
-								"bg-accent-fill inline-block size-2.5 rounded-[2px]",
+								"bg-accent inline-block size-2.5",
 								opacityClass,
 							)}
 						/>
@@ -186,7 +186,7 @@ export function GithubContributionChart({
 									: "-translate-x-1/2",
 						)}
 					>
-						<p className="u-label text-accent">
+						<p className="u-label text-text">
 							{formatDayLabel(hoveredCell.day)}
 						</p>
 						<p className="u-meta text-text mt-0.5 tabular-nums">
@@ -211,7 +211,7 @@ export function GithubContributionChart({
 								<span
 									key={`${marker.weekIndex}-${marker.label}`}
 									style={{ gridColumnStart: marker.weekIndex + 1 }}
-									className="font-mono text-[10px] uppercase text-text-dim whitespace-nowrap"
+									className="u-label whitespace-nowrap"
 								>
 									{marker.label}
 								</span>
@@ -245,10 +245,10 @@ export function GithubContributionChart({
 											index === 0 ? { gridRowStart: firstWeekday + 1 } : undefined
 										}
 										className={cn(
-											"bg-accent-fill block aspect-square w-full cursor-pointer rounded-[2px] transition-transform duration-150 focus-visible:outline-1 focus-visible:outline-offset-1",
+											"bg-accent block aspect-square w-full cursor-pointer transition-transform duration-150 focus-visible:outline-1 focus-visible:outline-offset-1",
 											LEVEL_OPACITY[day.level],
 											isSelected &&
-												"ring-1 ring-text ring-offset-1 ring-offset-surface",
+												"ring-1 ring-text ring-offset-1 ring-offset-surface-inset",
 										)}
 									/>
 								);

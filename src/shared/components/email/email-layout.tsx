@@ -18,20 +18,19 @@ import type { Locale } from '@/shared/i18n/config'
 import { site } from '@/shared/lib/site'
 
 // Mirrors the site's light theme tokens (html.light in globals.css). Email
-// clients cannot load Geist Pixel, so headings fall back to a bold uppercase
-// system stack with the same wide tracking.
+// clients cannot load Geist Pixel, so headings fall back to a bold
+// system stack in the same sentence case.
 export const EMAIL_COLORS = {
-  canvas: '#f4f7ff',
-  card: '#e6ecfa',
-  rule: '#cbd5ec',
-  text: '#080b14',
-  textSecondary: '#2a3350',
-  textDim: '#4d5875',
-  accent: '#2f4be0',
-  onAccent: '#f4f7ff',
+  canvas: '#f6f5f2',
+  card: '#ffffff',
+  rule: '#d5d1c7',
+  text: '#131312',
+  textSecondary: '#45423b',
+  textDim: '#5f5b53',
+  accent: '#f4b740',
+  onAccent: '#131312',
 } as const
 
-export const EMAIL_FONT_STACK = `ui-monospace,'SF Mono',Menlo,Consolas,monospace`
 export const EMAIL_BODY_FONT_STACK = 'Arial,Helvetica,sans-serif'
 
 // Gmail blocks SVG, so the brand mark is the PNG app icon.
@@ -39,15 +38,13 @@ const LOGO_SIZE = 36
 
 const labelStyle: CSSProperties = {
   color: EMAIL_COLORS.textDim,
-  fontFamily: EMAIL_FONT_STACK,
-  fontSize: 11,
-  letterSpacing: '1.5px',
+  fontFamily: EMAIL_BODY_FONT_STACK,
+  fontSize: 13,
   lineHeight: 1.4,
   margin: 0,
-  textTransform: 'uppercase',
 }
 
-/** Small uppercase mono label, the email twin of the site's `u-label`. */
+/** Small quiet label, the email twin of the site's `u-label`. */
 export function EmailLabel({
   children,
   marginBottom = 0,
@@ -65,11 +62,9 @@ export function EmailHeading({ children }: { children: ReactNode }) {
         color: EMAIL_COLORS.text,
         fontFamily: EMAIL_BODY_FONT_STACK,
         fontSize: 26,
-        fontWeight: 800,
-        letterSpacing: '0.5px',
+        fontWeight: 700,
         lineHeight: 1.15,
         margin: 0,
-        textTransform: 'uppercase',
       }}
     >
       {children}
@@ -114,12 +109,11 @@ export function EmailButton({ href, children }: { href: string; children: ReactN
           boxSizing: 'border-box',
           color: EMAIL_COLORS.onAccent,
           display: 'inline-block',
-          fontFamily: EMAIL_FONT_STACK,
-          fontSize: 13,
-          letterSpacing: '1.5px',
+          fontFamily: EMAIL_BODY_FONT_STACK,
+          fontSize: 15,
+          fontWeight: 700,
           padding: '15px 28px',
           textDecoration: 'none',
-          textTransform: 'uppercase',
         }}
       >
         {children}

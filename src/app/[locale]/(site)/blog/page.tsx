@@ -100,7 +100,7 @@ export default async function BlogIndex({
 								key={post.slug}
 								post={post}
 								locale={locale}
-								index={i}
+								featured={i === 0}
 								readLabel={dict.blog.readPost}
 								readingUnit={dict.blog.readingUnit}
 								hidden={i >= POSTS_PER_PAGE}

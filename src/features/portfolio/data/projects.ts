@@ -6,11 +6,38 @@ export type CaseBlock =
   | { kind: "para"; text: Localized }
   | { kind: "list"; items: readonly Localized[] };
 
+export type ProjectTone =
+  | "sea"
+  | "red-ochre"
+  | "blueprint"
+  | "moss"
+  | "rose"
+  | "paper";
+
+/** Pixel drawing behind the cover, see `DitherField`. */
+export type DitherPattern =
+  | "steps"
+  | "disk"
+  | "board"
+  | "lines"
+  | "blocks"
+  | "arches";
+
+export type PersonalProject = Project & {
+  tone: ProjectTone;
+  pattern: DitherPattern;
+};
+
 export type Project = {
   /** The locale switcher stays a segment swap, but visible context is translated. */
   slug: string;
   category: "project" | "experience";
   order: number;
+  /** Employer or client brand that groups the experience section. */
+  company?: string;
+  /** Color and drawing of the texture behind the cover. Only personal projects have them. */
+  tone?: ProjectTone;
+  pattern?: DitherPattern;
   year: number;
   client: Localized;
   liveUrl?: string;
@@ -20,6 +47,7 @@ export type Project = {
   title: Localized;
   tagline: Localized;
   summary: Localized;
+  /** The first metric is the one shown on the experience cards. */
   metrics: readonly { value: string | Localized; label: Localized }[];
   cover?: {
     src: string;
@@ -42,6 +70,8 @@ export const projects: readonly Project[] = [
     slug: "cmac",
     category: "project",
     order: 2,
+    tone: "rose",
+    pattern: "disk",
     year: 2026,
     client: { es: "Open source · Individual", en: "Open source · Individual" },
     repoUrl: "https://github.com/elmerjacobo97/cmac",
@@ -103,6 +133,8 @@ export const projects: readonly Project[] = [
     slug: "forge",
     category: "project",
     order: 3,
+    tone: "paper",
+    pattern: "board",
     year: 2026,
     client: { es: "Open source · Individual", en: "Open source · Individual" },
     repoUrl: "https://github.com/elmerjacobo97/forge",
@@ -205,6 +237,8 @@ export const projects: readonly Project[] = [
     slug: "eskala-book",
     category: "project",
     order: 4,
+    tone: "red-ochre",
+    pattern: "lines",
     year: 2026,
     client: { es: "Producto personal", en: "Personal product" },
     liveUrl: "https://book.eskala.dev/",
@@ -282,6 +316,8 @@ export const projects: readonly Project[] = [
     slug: "spec-flow-skills",
     category: "project",
     order: 5,
+    tone: "moss",
+    pattern: "blocks",
     year: 2026,
     client: { es: "Open source · Individual", en: "Open source · Individual" },
     repoUrl: "https://github.com/elmerjacobo97/spec-flow-skills",
@@ -362,6 +398,8 @@ export const projects: readonly Project[] = [
     slug: "tech-architecture-skills",
     category: "project",
     order: 6,
+    tone: "blueprint",
+    pattern: "arches",
     year: 2026,
     client: { es: "Open source · Individual", en: "Open source · Individual" },
     repoUrl: "https://github.com/elmerjacobo97/tech-architecture-skills",
@@ -441,7 +479,8 @@ export const projects: readonly Project[] = [
   {
     slug: "ibc-admin-platform",
     category: "experience",
-    order: 2,
+    company: "ABEHA",
+    order: 3,
     year: 2026,
     client: { es: "ABEHA · IBC", en: "ABEHA · IBC" },
     stack: [
@@ -464,11 +503,11 @@ export const projects: readonly Project[] = [
       en: "A platform in development to manage suppliers, payment requests, approvals, treasury, income, and the profit and loss statement of each event.",
     },
     metrics: [
-      { value: "Laravel + React", label: { es: "arquitectura", en: "architecture" } },
       {
-        value: "2026",
-        label: { es: "en desarrollo desde", en: "in development since" },
+        value: { es: "En desarrollo", en: "In development" },
+        label: { es: "estado", en: "status" },
       },
+      { value: "Laravel + React", label: { es: "arquitectura", en: "architecture" } },
     ],
     gallery: [],
     body: [
@@ -509,7 +548,8 @@ export const projects: readonly Project[] = [
   {
     slug: "tarjetly",
     category: "experience",
-    order: 3,
+    company: "Tarjetly",
+    order: 2,
     year: 2025,
     client: { es: "Tarjetly · plataforma B2B con suscripción", en: "Tarjetly · B2B SaaS" },
     liveUrl: "https://tarjetly.com",
@@ -599,6 +639,8 @@ export const projects: readonly Project[] = [
     slug: "eskala-cash",
     category: "project",
     order: 1,
+    tone: "sea",
+    pattern: "steps",
     year: 2025,
     client: { es: "Producto personal", en: "Personal product" },
     repoUrl: "https://github.com/elmerjacobo97/eskala-cash",
@@ -685,6 +727,7 @@ export const projects: readonly Project[] = [
   {
     slug: "sismol",
     category: "experience",
+    company: "ABEHA",
     order: 5,
     year: 2024,
     client: { es: "ABEHA · Operaciones", en: "ABEHA · Operations" },
@@ -702,16 +745,16 @@ export const projects: readonly Project[] = [
     },
     metrics: [
       {
+        value: { es: "Producción", en: "Production" },
+        label: { es: "estado", en: "status" },
+      },
+      {
         value: { es: "Interno", en: "Internal" },
         label: { es: "tipo de producto", en: "product type" },
       },
       {
         value: "Laravel + React",
         label: { es: "stack", en: "stack" },
-      },
-      {
-        value: { es: "Producción", en: "Production" },
-        label: { es: "estado", en: "status" },
       },
     ],
     gallery: [],
@@ -757,6 +800,7 @@ export const projects: readonly Project[] = [
   {
     slug: "tlalocapp",
     category: "experience",
+    company: "ABEHA",
     order: 4,
     year: 2024,
     client: { es: "ABEHA · Institución académica", en: "ABEHA · Academic institution" },
@@ -816,6 +860,7 @@ export const projects: readonly Project[] = [
   {
     slug: "pluviora",
     category: "experience",
+    company: "ABEHA",
     order: 6,
     year: 2026,
     client: { es: "ABEHA · Captación pluvial", en: "ABEHA · Rainwater harvesting" },
@@ -881,10 +926,22 @@ export const formatMetricValue = (
 
 export const personalProjects = () =>
   projects
-    .filter((project) => project.category === "project")
+    .filter((project): project is PersonalProject => project.tone !== undefined && project.pattern !== undefined)
     .sort((a, b) => a.order - b.order);
 
-export const professionalProjects = () =>
+export const toneColor = (tone: ProjectTone) => `var(--color-tone-${tone})`;
+
+const professionalProjects = () =>
   projects
     .filter((project) => project.category === "experience")
     .sort((a, b) => a.order - b.order);
+
+/** Companies keep the order of their first project. */
+export const experienceByCompany = () => {
+  const companies = new Map<string, Project[]>();
+  for (const project of professionalProjects()) {
+    const company = project.company ?? t(project.client, "en");
+    companies.set(company, [...(companies.get(company) ?? []), project]);
+  }
+  return [...companies].map(([name, projects]) => ({ name, projects }));
+};

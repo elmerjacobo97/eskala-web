@@ -166,7 +166,7 @@ export function MobileTableOfContents({
 						</span>
 					</span>
 
-					<span className="u-label text-text inline-flex shrink-0 items-center gap-1.5 tracking-[0.14em]">
+					<span className="u-label text-text inline-flex shrink-0 items-center gap-1.5">
 						<span>{title}</span>
 						<ChevronDown
 							aria-hidden

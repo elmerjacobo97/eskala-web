@@ -1,29 +1,41 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { m } from "framer-motion";
 
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import { cn } from "@/shared/lib/cn";
-import { MOTION_EASE } from "@/shared/lib/motion";
 import { useReducedMotion } from "@/shared/lib/use-reduced-motion";
 import type { MonthlyContribution } from "../services/github";
 
-const SVG_WIDTH = 720;
-const SVG_HEIGHT = 220;
-const PAD_LEFT = 42;
-const PAD_RIGHT = 16;
-const PAD_TOP = 18;
-const PAD_BOTTOM = 32;
-const PLOT_WIDTH = SVG_WIDTH - PAD_LEFT - PAD_RIGHT;
-const PLOT_HEIGHT = SVG_HEIGHT - PAD_TOP - PAD_BOTTOM;
+/** Pixels in one row of a month's pile. */
+const PILE_COLUMNS = 4;
+/** Tallest pile the chart allows, in pixels. */
+const MAX_PIXELS = 60;
+const PIXEL_VALUES = [1, 2, 5, 10, 20, 50, 100] as const;
+/** Side of a pixel inside its 1×1 cell; the rest is the gap. */
+const PIXEL_SIDE = 0.86;
 
-function roundAxisMax(value: number): number {
-	if (value <= 10) return 10;
-	const magnitude = Math.pow(10, Math.floor(Math.log10(value)));
-	const step = magnitude / 2;
-	return Math.ceil(value / step) * step;
+/** Contributions per pixel: the smallest round value that fits the busiest month. */
+function pixelValueFor(maxCount: number): number {
+	return (
+		PIXEL_VALUES.find((value) => maxCount / value <= MAX_PIXELS) ??
+		PIXEL_VALUES[PIXEL_VALUES.length - 1]
+	);
+}
+
+function pileSize(count: number, pixelValue: number): number {
+	return count === 0 ? 0 : Math.max(1, Math.round(count / pixelValue));
+}
+
+/** Pixels fill each row from the left, from the floor up. */
+function pilePath(pixels: number, rows: number): string {
+	return Array.from({ length: pixels }, (_, index) => {
+		const x = index % PILE_COLUMNS;
+		const y = rows - 1 - Math.floor(index / PILE_COLUMNS);
+		return `M${x} ${y}h${PIXEL_SIDE}v${PIXEL_SIDE}h-${PIXEL_SIDE}z`;
+	}).join("");
 }
 
 export function GithubMonthlyChart({
@@ -39,334 +51,128 @@ export function GithubMonthlyChart({
 	locale: Locale;
 	labels: Dictionary["about"]["activity"]["chart"];
 }) {
-	const gradientId = useId();
 	const reduced = useReducedMotion();
-	const [activeKey, setActiveKey] = useState<string>(
-		peakKey || monthly[monthly.length - 1]?.key || "",
-	);
-	const [hoveredKey, setHoveredKey] = useState<string | null>(null);
+	const [activeKey, setActiveKey] = useState(peakKey);
 
-	const shortMonthFormatter = useMemo(
-		() =>
-			new Intl.DateTimeFormat(locale, {
-				month: "short",
-				timeZone: "UTC",
-			}),
-		[locale],
-	);
-
-	const fullMonthFormatter = useMemo(
-		() =>
-			new Intl.DateTimeFormat(locale, {
+	const formatMonth = useMemo(() => {
+		const formatters = {
+			short: new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" }),
+			full: new Intl.DateTimeFormat(locale, {
 				month: "long",
 				year: "numeric",
 				timeZone: "UTC",
 			}),
-		[locale],
-	);
+		};
+		return (item: MonthlyContribution, style: keyof typeof formatters) => {
+			const label = formatters[style]
+				.format(new Date(Date.UTC(item.year, item.month - 1, 1)))
+				.replace(/\.$/, "");
+			return label.charAt(0).toUpperCase() + label.slice(1);
+		};
+	}, [locale]);
 
 	const maxCount = Math.max(1, ...monthly.map((item) => item.count));
-	const axisMax = roundAxisMax(maxCount);
-	const slotWidth = PLOT_WIDTH / Math.max(1, monthly.length);
-	const barWidth = Math.min(28, slotWidth * 0.44);
+	const pixelValue = pixelValueFor(maxCount);
+	const rows = Math.ceil(pileSize(maxCount, pixelValue) / PILE_COLUMNS);
+	const active =
+		monthly.find((item) => item.key === activeKey) ?? monthly[monthly.length - 1];
 
-	const points = monthly.map((item, index) => {
-		const cx = PAD_LEFT + slotWidth * index + slotWidth / 2;
-		const barHeight = (item.count / axisMax) * PLOT_HEIGHT;
-		const y = PAD_TOP + PLOT_HEIGHT - barHeight;
-		return { item, index, cx, y, barHeight };
-	});
-
-	const linePath = points
-		.map((point, index) => `${index === 0 ? "M" : "L"} ${point.cx} ${point.y}`)
-		.join(" ");
-
-	const areaPath =
-		points.length > 0
-			? `${linePath} L ${points[points.length - 1].cx} ${PAD_TOP + PLOT_HEIGHT} L ${points[0].cx} ${PAD_TOP + PLOT_HEIGHT} Z`
-			: "";
-
-	const activePoint =
-		points.find((p) => p.item.key === activeKey) ?? points[points.length - 1];
-	const hoveredPoint = hoveredKey
-		? (points.find((p) => p.item.key === hoveredKey) ?? null)
-		: null;
-
-	const gridTicks = [0, 0.5, 1].map((ratio) => ({
-		value: Math.round(axisMax * ratio),
-		y: PAD_TOP + PLOT_HEIGHT - PLOT_HEIGHT * ratio,
-	}));
-
-	const formatMonthLabel = (year: number, month: number, full = false) => {
-		const date = new Date(Date.UTC(year, month - 1, 1));
-		const raw = full
-			? fullMonthFormatter.format(date)
-			: shortMonthFormatter.format(date).replace(/\.$/, "");
-		return raw.charAt(0).toUpperCase() + raw.slice(1);
-	};
-
-	const activeCount = activePoint?.item.count ?? 0;
-	const unitLabel =
-		activeCount === 1
-			? labels.contributionSingular
-			: labels.contributionPlural;
-
-	const sharePercent = (count: number) =>
-		totalContributions > 0 ? Math.round((count / totalContributions) * 100) : 0;
+	const unit = (count: number) =>
+		count === 1 ? labels.contributionSingular : labels.contributionPlural;
+	const share =
+		active && totalContributions > 0
+			? Math.round((active.count / totalContributions) * 100)
+			: 0;
 
 	return (
 		<div>
-			<div className="mb-4 flex min-h-6 flex-wrap items-baseline justify-between gap-2">
-				{activePoint ? (
+			<div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+				{active ? (
 					<p className="u-meta text-text-secondary tabular-nums">
-						<span className="text-accent">
-							{formatMonthLabel(
-								activePoint.item.year,
-								activePoint.item.month,
-								true,
-							)}
-						</span>
-						<span aria-hidden className="text-outline mx-2">
-							·
-						</span>
-						<span className="text-text">{activeCount}</span> {unitLabel}
-						<span className="text-text-dim hidden sm:inline">
+						<span className="text-accent">{formatMonth(active, "full")}</span> ·{" "}
+						<span className="text-text">{active.count}</span> {unit(active.count)}
+						<span className="max-sm:hidden">
 							{" "}
-							· {activePoint.item.activeDays} {labels.activeDaysShort}
+							· {active.activeDays} {labels.activeDaysShort} · {share}%{" "}
+							{labels.ofYearShort}
 						</span>
 					</p>
-				) : (
-					<p className="u-label text-text-dim">{labels.hoverHint}</p>
-				)}
+				) : null}
+				<p className="u-label flex items-center gap-2">
+					<span aria-hidden className="bg-text-dim size-2.5" />
+					{labels.pixelLegend.replace("{count}", String(pixelValue))}
+				</p>
 			</div>
 
 			<div
-				className="relative"
-				onMouseLeave={() => setHoveredKey(null)}
+				role="group"
+				aria-label={labels.monthlyAria}
+				className="mt-8 flex"
 			>
-				{hoveredPoint && (
-					<div
-						role="status"
-						aria-live="polite"
-						style={{
-							left: `${(hoveredPoint.cx / SVG_WIDTH) * 100}%`,
-							top: `${Math.max(8, (hoveredPoint.y / SVG_HEIGHT) * 100)}%`,
-						}}
-						className={cn(
-							"border-rule-strong bg-surface-raised pointer-events-none absolute z-20 hidden w-max max-w-56 -translate-y-[calc(100%+12px)] rounded-lg border px-3 py-2 shadow-lg sm:block",
-							hoveredPoint.index <= 1
-								? "-translate-x-2"
-								: hoveredPoint.index >= points.length - 2
-									? "-translate-x-[calc(100%-8px)]"
-									: "-translate-x-1/2",
-						)}
-					>
-						<div className="flex items-baseline justify-between gap-3">
-							<span className="u-label text-accent">
-								{formatMonthLabel(
-									hoveredPoint.item.year,
-									hoveredPoint.item.month,
-									true,
-								)}
-							</span>
-							<span className="u-label text-text-dim tabular-nums">
-								{sharePercent(hoveredPoint.item.count)}% {labels.ofYearShort}
-							</span>
-						</div>
-						<p className="text-body text-text mt-1 font-medium tabular-nums">
-							{hoveredPoint.item.count}{" "}
-							<span className="text-text-secondary font-normal">
-								{hoveredPoint.item.count === 1
-									? labels.contributionSingular
-									: labels.contributionPlural}
-							</span>
-						</p>
-						<p className="u-label text-text-dim mt-1 tabular-nums">
-							{hoveredPoint.item.activeDays} {labels.activeDaysShort} ·{" "}
-							{labels.dayPeakShort}: {hoveredPoint.item.maxDay}
-						</p>
-					</div>
-				)}
+				{monthly.map((item, index) => {
+					const isActive = item.key === active?.key;
+					const pixels = pileSize(item.count, pixelValue);
+					const emptyRows = rows - Math.ceil(pixels / PILE_COLUMNS);
 
-				<svg
-					viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
-					role="img"
-					aria-label={labels.monthlyAria}
-					className="h-auto w-full select-none overflow-visible"
-				>
-					<defs>
-						<linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-							<stop
-								offset="0%"
-								stopColor="var(--color-accent-fill)"
-								stopOpacity="0.2"
-							/>
-							<stop
-								offset="100%"
-								stopColor="var(--color-accent-fill)"
-								stopOpacity="0"
-							/>
-						</linearGradient>
-					</defs>
-
-					{gridTicks.map((tick) => (
-						<g key={tick.value}>
-							<line
-								x1={PAD_LEFT}
-								y1={tick.y}
-								x2={SVG_WIDTH - PAD_RIGHT}
-								y2={tick.y}
-								stroke="var(--color-rule)"
-								strokeWidth="1"
-								strokeDasharray={tick.value === 0 ? undefined : "2 4"}
-							/>
-							<text
-								x={PAD_LEFT - 10}
-								y={tick.y + 3.5}
-								textAnchor="end"
-								fill="var(--color-text-dim)"
-								className="font-mono text-[10px] tabular-nums"
-							>
-								{tick.value}
-							</text>
-						</g>
-					))}
-
-					{areaPath && <path d={areaPath} fill={`url(#${gradientId})`} />}
-
-					{linePath && (
-						<path
-							d={linePath}
-							fill="none"
-							stroke="var(--color-accent)"
-							strokeWidth="1.5"
-							strokeOpacity="0.55"
-							strokeLinejoin="round"
-							strokeLinecap="round"
-						/>
-					)}
-
-					{points.map(({ item, cx, y, barHeight }, index) => {
-						const isActive = activePoint?.item.key === item.key;
-						const monthShort = formatMonthLabel(item.year, item.month);
-						const monthFull = formatMonthLabel(item.year, item.month, true);
-						const countText =
-							item.count === 1
-								? labels.contributionSingular
-								: labels.contributionPlural;
-						const visibleBarHeight = Math.max(
-							item.count > 0 ? 3 : 0,
-							barHeight,
-						);
-						const visibleBarY = PAD_TOP + PLOT_HEIGHT - visibleBarHeight;
-
-						return (
-							<g
-								key={item.key}
-								tabIndex={0}
-								role="button"
-								aria-pressed={isActive}
-								aria-label={`${monthFull}: ${item.count} ${countText}`}
-								onMouseEnter={() => {
-									setActiveKey(item.key);
-									setHoveredKey(item.key);
-								}}
-								onFocus={() => {
-									setActiveKey(item.key);
-									setHoveredKey(item.key);
-								}}
-								onBlur={() => setHoveredKey(null)}
-								onClick={() => setActiveKey(item.key)}
-								onKeyDown={(event) => {
-									if (event.key === "Enter" || event.key === " ") {
-										event.preventDefault();
-										setActiveKey(item.key);
-									}
-								}}
-								className="cursor-pointer outline-none"
-							>
-								{/* Generous transparent hit target for touch and pointer accuracy. */}
-								<rect
-									x={PAD_LEFT + slotWidth * index}
-									y={PAD_TOP}
-									width={slotWidth}
-									height={PLOT_HEIGHT + PAD_BOTTOM}
-									fill="transparent"
-								/>
-
-								{isActive && (
-									<line
-										x1={cx}
-										y1={PAD_TOP}
-										x2={cx}
-										y2={PAD_TOP + PLOT_HEIGHT}
-										stroke="var(--color-rule-strong)"
-										strokeWidth="1"
-										strokeDasharray="2 3"
-									/>
-								)}
-
-								{visibleBarHeight > 0 &&
-									(reduced ? (
-										<rect
-											x={cx - barWidth / 2}
-											y={visibleBarY}
-											width={barWidth}
-											height={visibleBarHeight}
-											rx={4}
-											fill="var(--color-accent-fill)"
-											fillOpacity={isActive ? 0.92 : 0.34}
-										/>
-									) : (
-										<m.rect
-											x={cx - barWidth / 2}
-											width={barWidth}
-											rx={4}
-											fill="var(--color-accent-fill)"
-											initial={{
-												y: PAD_TOP + PLOT_HEIGHT,
-												height: 0,
-												fillOpacity: 0.25,
-											}}
-											animate={{
-												y: visibleBarY,
-												height: visibleBarHeight,
-												fillOpacity: isActive ? 0.92 : 0.34,
-											}}
-											transition={{
-												duration: 0.45,
-												delay: index * 0.02,
-												ease: MOTION_EASE,
-											}}
-										/>
-									))}
-
-								<circle
-									cx={cx}
-									cy={y}
-									r={isActive ? 4 : 2.5}
-									fill={
-										isActive ? "var(--color-accent)" : "var(--color-surface)"
-									}
-									stroke="var(--color-accent)"
-									strokeWidth="1.5"
-								/>
-
-								<text
-									x={cx}
-									y={SVG_HEIGHT - 8}
-									textAnchor="middle"
-									fill={
-										isActive ? "var(--color-accent)" : "var(--color-text-dim)"
-									}
-									className="font-mono text-[10px] uppercase"
+					return (
+						<button
+							key={item.key}
+							type="button"
+							aria-pressed={isActive}
+							aria-label={`${formatMonth(item, "full")}: ${item.count} ${unit(item.count)}`}
+							onMouseEnter={() => setActiveKey(item.key)}
+							onFocus={() => setActiveKey(item.key)}
+							onClick={() => setActiveKey(item.key)}
+							className="min-w-0 flex-1 cursor-pointer rounded-lg"
+						>
+							<span className="relative mx-auto block w-[92%] pt-7 md:w-4/5">
+								<m.svg
+									aria-hidden
+									viewBox={`0 0 ${PILE_COLUMNS} ${rows}`}
+									className={cn(
+										"block h-auto w-full transition-colors duration-200",
+										isActive ? "text-accent-fill" : "text-outline",
+									)}
+									initial={reduced ? false : { clipPath: "inset(100% 0% 0% 0%)" }}
+									// Not `whileInView`: a fully clipped element never counts as in view.
+									animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
+									transition={{
+										duration: 0.45,
+										delay: index * 0.02,
+										// One whole row at a time, so no pixel is ever cut.
+										ease: (progress) => Math.floor(progress * rows) / rows,
+									}}
 								>
-									{monthShort}
-								</text>
-							</g>
-						);
-					})}
-				</svg>
+									<path d={pilePath(pixels, rows)} fill="currentColor" />
+								</m.svg>
+								{/* Rides on top of the pile: its offset is the empty share of the drawing. */}
+								<span className="pointer-events-none absolute inset-x-0 top-0 bottom-0 flex flex-col">
+									<span style={{ flexGrow: emptyRows }} />
+									<span
+										className={cn(
+											"u-label h-7 shrink-0 tabular-nums",
+											isActive ? "text-text" : "max-md:invisible",
+										)}
+									>
+										<span className="absolute left-1/2 -translate-x-1/2">
+											{item.count}
+										</span>
+									</span>
+									<span style={{ flexGrow: rows - emptyRows }} />
+								</span>
+							</span>
+							<span
+								className={cn(
+									"border-rule-strong u-label mt-1 block border-t pt-2",
+									isActive && "text-text",
+								)}
+							>
+								<span className="md:hidden">{formatMonth(item, "short").charAt(0)}</span>
+								<span className="max-md:hidden">{formatMonth(item, "short")}</span>
+							</span>
+						</button>
+					);
+				})}
 			</div>
 		</div>
 	);

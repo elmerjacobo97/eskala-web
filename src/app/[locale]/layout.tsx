@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GeistMono } from "geist/font/mono";
 import { GeistPixel } from "geist/font/pixel/variable";
+import { GeistSans } from "geist/font/sans";
 import "../globals.css";
 
 import { getDictionary } from "@/shared/i18n/get-dictionary";
@@ -92,7 +93,7 @@ export default async function RootLayout({
 		// guaranteed-invalid value and the whole type system falls back.
 		<html
 			lang={localeTag[locale]}
-			className={`${GeistPixel.variable} ${GeistMono.variable}`}
+			className={`${GeistSans.variable} ${GeistPixel.variable} ${GeistMono.variable}`}
 			// Extensions (LanguageTool, Grammarly…) stamp attributes on <html> before
 			// React hydrates. Suppressing here covers only this element.
 			suppressHydrationWarning

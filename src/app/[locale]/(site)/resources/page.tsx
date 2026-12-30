@@ -77,7 +77,7 @@ export default async function ResourcesIndex({
 							resources={resources}
 							locale={locale}
 							dict={dict.resources}
-							layout="grid"
+							layout="index"
 						/>
 					</ResourceSearch>
 				</div>

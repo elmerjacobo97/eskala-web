@@ -19,8 +19,8 @@ export function BrandMark() {
             height={rect.height}
             className={`transition-colors duration-300 ${
               rect.isTopStep
-                ? "fill-accent group-hover:fill-text group-focus-visible:fill-text"
-                : "fill-text group-hover:fill-accent group-focus-visible:fill-accent"
+                ? "fill-accent-fill group-hover:fill-text group-focus-visible:fill-text"
+                : "fill-text group-hover:fill-accent-fill group-focus-visible:fill-accent-fill"
             }`}
           />
         ))}

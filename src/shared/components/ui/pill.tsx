@@ -16,7 +16,6 @@ export function Pill({
 			)}
 		>
 			<span className="relative flex size-1.5">
-				<span className="bg-accent-fill absolute inset-0 rounded-full motion-safe:animate-[ping_1.6s_ease-out_3]" />
 				<span className="bg-accent-fill relative size-1.5 rounded-full" />
 			</span>
 			{children}

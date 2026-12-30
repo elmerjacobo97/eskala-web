@@ -13,6 +13,7 @@ import { openCommandPalette } from "./command-palette";
 import { LocaleSwitcher } from "./locale-switcher";
 import { MobileMenu } from "./mobile-menu";
 import { ThemeToggle } from "./theme-toggle";
+import { Button } from "@/shared/components/ui/button";
 
 const subscribeNoop = () => () => {};
 
@@ -125,9 +126,9 @@ export function Nav({
 								href={link.href}
 								aria-current={isActive(link.href) ? "location" : undefined}
 								className={cn(
-									"u-label hover:text-accent hover:bg-surface-inset focus-visible:text-accent inline-flex items-center rounded-lg px-3.5 py-2 tracking-[0.12em] text-[0.75rem] whitespace-nowrap transition-colors duration-200",
+									"u-label hover:text-accent hover:bg-surface-inset focus-visible:text-accent inline-flex items-center rounded-lg px-3.5 py-2 whitespace-nowrap transition-colors duration-200",
 									isActive(link.href)
-										? "bg-surface-raised text-accent"
+										? "bg-surface-raised text-text"
 										: link.highlight
 											? "text-text"
 											: "text-text-dim",
@@ -138,7 +139,6 @@ export function Nav({
 										aria-hidden
 										className="relative mr-2 inline-flex size-1.5 shrink-0"
 									>
-										<span className="bg-accent-fill absolute inset-0 rounded-full motion-safe:animate-[ping_1.6s_ease-out_3]" />
 										<span className="bg-accent-fill relative size-1.5 rounded-full" />
 									</span>
 								)}
@@ -148,34 +148,33 @@ export function Nav({
 					</nav>
 
 					<div className="col-span-6 flex items-center justify-end gap-2.5 xl:col-span-2">
-						<button
-							type="button"
+						<Button
 							onClick={openCommandPalette}
 							aria-label={searchLabel}
-							className="u-label text-text-dim hover:text-accent hover:bg-surface-inset inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 transition-colors duration-200"
+							tone="ghost"
+							size="sm"
 						>
 							<Search aria-hidden size={14} strokeWidth={1.75} />
 							<kbd className="hidden font-mono text-[0.6875rem] sm:pointer-fine:inline">
 								{shortcutLabel}
 							</kbd>
-						</button>
+						</Button>
 						<LocaleSwitcher locale={locale} label={switchLabel} />
 						<ThemeToggle
 							label={themeLabel}
 							lightLabel={lightThemeLabel}
 							darkLabel={darkThemeLabel}
 						/>
-						<button
-							type="button"
+						<Button
 							onClick={() => setOpen(true)}
 							aria-expanded={open}
-							className={cn(
-								"u-label text-text hover:text-accent hover:bg-surface-inset inline-flex items-center gap-2 rounded-lg px-3 py-2 transition-colors duration-200 xl:hidden",
-							)}
+							tone="soft"
+							size="sm"
+							className="xl:hidden"
 						>
 							{menuLabel}
 							<Menu aria-hidden size={14} strokeWidth={1.75} />
-						</button>
+						</Button>
 					</div>
 				</div>
 			</header>

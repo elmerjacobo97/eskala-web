@@ -12,7 +12,6 @@ export type MonthlyContribution = {
 	month: number;
 	count: number;
 	activeDays: number;
-	maxDay: number;
 };
 
 export type GithubStats = {
@@ -86,7 +85,6 @@ function computeStats(
 		if (existing) {
 			existing.count += day.count;
 			if (day.count > 0) existing.activeDays += 1;
-			if (day.count > existing.maxDay) existing.maxDay = day.count;
 		} else {
 			monthTotals.set(key, {
 				key,
@@ -94,7 +92,6 @@ function computeStats(
 				month,
 				count: day.count,
 				activeDays: day.count > 0 ? 1 : 0,
-				maxDay: day.count,
 			});
 		}
 	}
@@ -122,7 +119,6 @@ function computeStats(
 		month: new Date().getUTCMonth() + 1,
 		count: 0,
 		activeDays: 0,
-		maxDay: 0,
 	};
 	for (const entry of monthly) {
 		if (entry.count >= peakMonth.count) {

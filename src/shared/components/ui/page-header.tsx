@@ -14,6 +14,7 @@ export function PageHeader({
 	meta,
 	title,
 	titleTransitionName,
+	hasLongTitle = false,
 	lead,
 	className,
 	children,
@@ -24,12 +25,22 @@ export function PageHeader({
 	title: string;
 	/** Morphs the title from the card that shares this view-transition name. */
 	titleTransitionName?: string;
+	/** One size down, for full-sentence titles such as the ones of articles. */
+	hasLongTitle?: boolean;
 	lead: string;
 	className?: string;
 	children?: React.ReactNode;
 }) {
 	const heading = (
-		<h1 className={cn("text-h1 u-wide w-fit", meta ? "mt-6" : undefined)}>{title}</h1>
+		<h1
+			className={cn(
+				"u-wide w-fit",
+				hasLongTitle ? "text-group" : "text-h1",
+				meta ? "mt-6" : undefined,
+			)}
+		>
+			{title}
+		</h1>
 	);
 
 	return (

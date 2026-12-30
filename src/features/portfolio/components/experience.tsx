@@ -1,20 +1,29 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
-import { Reveal } from "@/shared/components/motion/reveal";
-import { ArrowLink } from "@/shared/components/ui/arrow-link";
+import {
+	experienceByCompany,
+	formatMetricValue,
+	type Project,
+} from "../data/projects";
+import { pixelScenes } from "../data/pixel-scenes";
+import { CaseStudyDialog } from "./case-study-dialog";
+import { MediaPlate } from "./media-plate";
+import { PixelScene } from "@/shared/components/ui/pixel-scene";
+import { ProjectActions } from "./project-actions";
+import { MediaReveal, Reveal } from "@/shared/components/motion/reveal";
 import { SectionHeader } from "@/shared/components/ui/section-header";
-import { SpotlightOverlay } from "@/shared/components/ui/spotlight-overlay";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import { t } from "@/shared/i18n/t";
-import {
-	formatMetricValue,
-	professionalProjects,
-	type Project,
-} from "../data/projects";
-import { CaseStudyDialog } from "./case-study-dialog";
+
+type ItemProps = {
+	project: Project;
+	dict: Dictionary["experience"];
+	locale: Locale;
+	onOpenDetails: (project: Project) => void;
+};
 
 export function Experience({
 	dict,
@@ -31,6 +40,8 @@ export function Experience({
 		setDialogOpen(true);
 	}
 
+	const itemProps = { dict, locale, onOpenDetails: handleOpenDetails };
+
 	return (
 		<section
 			id="experience"
@@ -38,138 +49,33 @@ export function Experience({
 			className="border-rule border-t py-[var(--spacing-section)]"
 		>
 			<div className="grid-page">
-				<SectionHeader index={dict.index} title={dict.title} lead={dict.lead} />
+				<SectionHeader title={dict.title} lead={dict.lead} />
 			</div>
 
-			<div className="grid-page mt-12 md:mt-16">
-				<div className="col-span-12 space-y-5 lg:col-span-10 lg:col-start-2">
-					{professionalProjects().map((project, index) => (
-						<Reveal
-							key={project.slug}
-							as="article"
-							className="experience-row border-rule bg-surface-inset hover:border-rule-strong relative grid grid-cols-12 gap-x-[var(--spacing-gutter)] gap-y-6 overflow-hidden rounded-2xl border p-6 transition-colors duration-250 sm:p-8 lg:p-10"
-						>
-							<SpotlightOverlay size={380} />
-							<div className="relative z-10 col-span-12 md:col-span-3">
-								<p className="u-meta text-accent">
-									{String(index + 1).padStart(2, "0")}
-									<span aria-hidden className="text-outline mx-2">
-										/
-									</span>
-									<span className="text-text-dim">{project.year}</span>
+			<div className="grid-page mt-12 gap-y-20 md:mt-16 lg:gap-y-28">
+				{experienceByCompany().map(({ name, projects }) =>
+					projects.length === 1 ? (
+						<FeaturedProduct key={name} project={projects[0]} {...itemProps} />
+					) : (
+						<div key={name} className="col-span-12">
+							<Reveal className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+								<h3 className="text-group u-wide">{name}</h3>
+								<p className="u-meta text-text-dim tabular-nums">
+									{projects.length} {dict.productsUnit}, {yearRange(projects)}
 								</p>
-								<p className="text-body text-text mt-3 font-medium">
-									{t(project.client, locale)}
-								</p>
-								<p className="u-label text-text-dim mt-1.5">
-									{t(project.role, locale)}
-								</p>
-							</div>
-
-							<div className="relative z-10 col-span-12 md:col-span-9">
-								<h3 className="text-h2 u-wide">
-									{project.body.length > 0 ? (
-										<button
-											type="button"
-											onClick={() => handleOpenDetails(project)}
-											data-analytics-event="project_view"
-											data-analytics-source={`${project.slug}-title`}
-											className="decoration-accent hover:text-accent cursor-pointer text-left underline-offset-4 transition-colors duration-250 hover:underline focus-visible:underline"
-										>
-											{t(project.title, locale)}
-										</button>
-									) : project.liveUrl ? (
-										<a
-											href={project.liveUrl}
-											target="_blank"
-											rel="noopener noreferrer"
-											className="decoration-accent hover:text-accent underline-offset-4 transition-colors duration-250 hover:underline focus-visible:underline"
-										>
-											{t(project.title, locale)}
-										</a>
-									) : (
-										t(project.title, locale)
-									)}
-								</h3>
-								<p className="text-body text-text-secondary mt-4 max-w-[58ch]">
-									{t(project.summary, locale)}
-								</p>
-
-								{project.metrics.length > 0 ? (
-									<dl className="bg-surface border-rule divide-rule mt-6 grid max-w-2xl grid-cols-1 divide-y overflow-hidden rounded-xl border sm:grid-flow-col sm:auto-cols-fr sm:divide-x sm:divide-y-0">
-										{project.metrics.map((metric) => (
-											<div
-												key={t(metric.label, locale)}
-												className="flex flex-col gap-1 px-4 py-3.5"
-											>
-												<dt className="u-label text-text-dim">
-													{t(metric.label, locale)}
-												</dt>
-												<dd className="text-h3 u-wide text-accent">
-													{formatMetricValue(metric.value, locale)}
-												</dd>
-											</div>
-										))}
-									</dl>
-								) : null}
-
-								{project.stack.length > 0 ? (
-									<ul
-										aria-label={dict.stackLabel}
-										className="mt-5 flex flex-wrap gap-2"
-									>
-										{project.stack.map((tech) => (
-											<li
-												key={tech}
-												className="border-rule bg-surface u-label text-text-secondary rounded-md border px-2.5 py-1.5"
-											>
-												{tech}
-											</li>
-										))}
-									</ul>
-								) : null}
-
-								<div className="mt-7 flex flex-wrap items-center gap-3">
-									{project.body.length > 0 ? (
-										<button
-											type="button"
-											onClick={() => handleOpenDetails(project)}
-											data-analytics-event="project_view"
-											data-analytics-source={`${project.slug}-details`}
-											className="u-meta border-rule-strong text-text hover:border-accent hover:text-accent inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border px-4 py-3 whitespace-nowrap transition-[scale,transform,background-color,color,border-color] duration-250 ease-(--ease-motion) hover:scale-[1.01] active:scale-[0.99]"
-										>
-											{dict.viewDetails}
-										</button>
-									) : null}
-									{project.liveUrl ? (
-										<ArrowLink
-											href={project.liveUrl}
-											external
-											tone="action"
-											analyticsEvent="project_view"
-											analyticsSource={`${project.slug}-live`}
-											className="u-meta"
-										>
-											{dict.openLive}
-										</ArrowLink>
-									) : null}
-									{project.repoUrl ? (
-										<ArrowLink
-											href={project.repoUrl}
-											external
-											tone={project.liveUrl ? "outline" : "action"}
-											analyticsEvent="project_view"
-											analyticsSource={`${project.slug}-repo`}
-											className="u-meta"
-										>
-											{dict.openRepo}
-										</ArrowLink>
-									) : null}
-								</div>
-							</div>
-						</Reveal>
-					))}
-				</div>
+							</Reveal>
+							<ul className="mt-8 grid gap-4 md:grid-cols-2 xl:gap-5 lg:grid-cols-4">
+								{projects.map((project) => (
+									<ProductCard
+										key={project.slug}
+										project={project}
+										{...itemProps}
+									/>
+								))}
+							</ul>
+						</div>
+					),
+				)}
 			</div>
 
 			<CaseStudyDialog
@@ -185,5 +91,97 @@ export function Experience({
 				onClose={() => setDialogOpen(false)}
 			/>
 		</section>
+	);
+}
+
+function yearRange(projects: readonly Project[]) {
+	const years = projects.map((project) => project.year);
+	return `${Math.min(...years)}–${Math.max(...years)}`;
+}
+
+function FeaturedProduct(props: ItemProps) {
+	const { project, locale } = props;
+	const [fact] = project.metrics;
+
+	return (
+		<article className="group col-span-12 grid grid-cols-12 items-center gap-x-[var(--spacing-gutter)] gap-y-8">
+			<MediaReveal className="col-span-12 lg:order-last lg:col-span-7 lg:col-start-6">
+				<MediaPlate project={project} locale={locale} />
+			</MediaReveal>
+			<Reveal className="col-span-12 lg:col-span-5 lg:pr-8">
+				<h3 className="text-group u-wide">{t(project.title, locale)}</h3>
+				<ProductMeta project={project} locale={locale} />
+				<p className="text-lead text-text mt-6 max-w-[34ch]">
+					{t(project.tagline, locale)}
+				</p>
+				{fact ? (
+					<p className="mt-8 flex items-baseline gap-3">
+						<span className="text-group u-wide text-accent">
+							{formatMetricValue(fact.value, locale)}
+						</span>
+						<span className="text-body text-text-secondary">
+							{t(fact.label, locale)}
+						</span>
+					</p>
+				) : null}
+				<ProjectActions {...props} labels={props.dict} className="mt-8" />
+			</Reveal>
+		</article>
+	);
+}
+
+function ProductCard(props: ItemProps) {
+	const { project, locale } = props;
+	const [fact] = project.metrics;
+	const scene = pixelScenes[project.slug];
+
+	return (
+		<Reveal
+			as="li"
+			className="group border-rule bg-surface-inset hover:border-rule-strong flex flex-col overflow-hidden rounded-2xl border transition-colors duration-250"
+		>
+			{scene ? (
+				<PixelScene rows={scene} className="border-rule bg-surface border-b px-[6%] pt-[5%]" />
+			) : null}
+			<div className="flex flex-1 flex-col p-6 lg:p-4 xl:p-6">
+				<h4 className="text-h3 font-medium">{t(project.title, locale)}</h4>
+				<p className="text-meta text-text-secondary mt-2 mb-6">
+					{t(project.tagline, locale)}
+				</p>
+				<dl className="border-rule mt-auto space-y-2 border-t pt-4">
+					<CardFact label={t(project.role, locale)} value={project.year} />
+					{fact ? (
+						<CardFact
+							label={t(fact.label, locale)}
+							value={formatMetricValue(fact.value, locale)}
+						/>
+					) : null}
+				</dl>
+				<ProjectActions {...props} labels={props.dict} size="sm" className="mt-5" />
+			</div>
+		</Reveal>
+	);
+}
+
+function CardFact({ label, value }: { label: string; value: ReactNode }) {
+	return (
+		<div className="flex flex-wrap items-baseline justify-between gap-x-2">
+			<dt className="u-label first-letter:uppercase">{label}</dt>
+			<dd className="text-meta text-text font-medium tabular-nums">{value}</dd>
+		</div>
+	);
+}
+
+function ProductMeta({
+	project,
+	locale,
+}: {
+	project: Project;
+	locale: Locale;
+}) {
+	return (
+		<p className="u-meta text-text-dim mt-3">
+			{t(project.role, locale)}, {project.year}
+		</p>
 	);
 }

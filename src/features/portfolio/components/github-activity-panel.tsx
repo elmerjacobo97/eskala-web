@@ -46,10 +46,6 @@ export function GithubActivityPanel({
 
 	const kpis = [
 		{
-			label: dict.stats.total,
-			value: String(data.stats.total),
-		},
-		{
 			label: dict.stats.activeDays,
 			value: String(data.stats.activeDays),
 		},
@@ -64,12 +60,12 @@ export function GithubActivityPanel({
 	];
 
 	return (
-		<div className="surface-sheen border-rule bg-surface-inset relative overflow-hidden rounded-2xl border p-6 sm:p-8 lg:p-10">
-			<div className="flex flex-wrap items-center justify-between gap-4">
+		<div className="border-rule bg-surface-inset relative overflow-hidden rounded-2xl border p-6 sm:p-8 lg:p-10">
+			<div className="flex flex-wrap items-end justify-between gap-6">
 				<div>
-					<p className="u-label text-accent">{dict.label}</p>
-					<p className="text-body text-text-secondary mt-1.5 tabular-nums">
-						<span className="text-text font-medium">{data.stats.total}</span>{" "}
+					<h3 className="text-h3">{dict.label}</h3>
+					<p className="text-text-secondary mt-3 flex flex-wrap items-baseline gap-x-3">
+						<span className="text-h2 u-wide text-text">{data.stats.total}</span>
 						{dict.summary}
 					</p>
 				</div>
@@ -85,24 +81,13 @@ export function GithubActivityPanel({
 				/>
 			</div>
 
-			<dl className="border-rule bg-surface divide-rule mt-6 grid grid-cols-2 divide-y overflow-hidden rounded-xl border sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-				{kpis.map((kpi) => (
-					<div key={kpi.label} className="flex flex-col gap-1 px-4 py-3.5">
-						<dt className="u-label text-text-dim">{kpi.label}</dt>
-						<dd className="text-h3 u-wide text-accent tabular-nums">
-							{kpi.value}
-						</dd>
-					</div>
-				))}
-			</dl>
-
-			<div className="border-rule bg-surface mt-6 rounded-xl border p-4 sm:p-6">
+			<div className="mt-10">
 				<AnimatePresence mode="wait" initial={false}>
 					<m.div
 						key={view}
 						initial={reduced ? false : { opacity: 0, y: 6 }}
 						animate={{ opacity: 1, y: 0 }}
-						exit={reduced ? undefined : { opacity: 0 }}
+						exit={reduced ? undefined : { opacity: 0, transition: { duration: 0.1 } }}
 						transition={{ duration: 0.22, ease: MOTION_EASE }}
 					>
 						{view === "trend" ? (
@@ -126,6 +111,19 @@ export function GithubActivityPanel({
 				</AnimatePresence>
 			</div>
 
+			<dl className="border-rule divide-rule mt-10 grid divide-y border-y sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+				{kpis.map((kpi) => (
+					<div
+						key={kpi.label}
+						className="flex items-baseline justify-between gap-4 py-4 sm:flex-col sm:justify-start sm:gap-1 sm:px-6 sm:first:pl-0"
+					>
+						<dt className="u-label">{kpi.label}</dt>
+						<dd className="text-h3 text-text tabular-nums">{kpi.value}</dd>
+					</div>
+				))}
+			</dl>
+
+			<div className="mt-10 flex flex-col gap-8">
 			{data.languages && (
 				<GithubLanguagesBar
 					totalRepos={data.languages.totalRepos}
@@ -136,12 +134,11 @@ export function GithubActivityPanel({
 			)}
 
 			{profileUrl && (
-				<div className="mt-6 flex flex-wrap items-center gap-4">
-					<ArrowLink href={profileUrl} external tone="outline" className="u-meta">
-						{dict.cta}
-					</ArrowLink>
-				</div>
+				<ArrowLink href={profileUrl} external tone="soft" className="self-start">
+					{dict.cta}
+				</ArrowLink>
 			)}
+			</div>
 		</div>
 	);
 }

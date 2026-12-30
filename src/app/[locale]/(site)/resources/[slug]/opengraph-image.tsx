@@ -9,6 +9,7 @@ import {
 	resourceCategory,
 } from "@/features/portfolio/data/resources";
 import { OgLogo } from "../../_components/og-logo";
+import { OG_COLORS } from "../../_components/og-colors";
 
 export const alt = `${site.brand} — Resource`;
 export const size = { width: 1200, height: 630 };
@@ -42,9 +43,9 @@ export default async function OpengraphImage({
 
 	const metaParts = resource
 		? [
-				resourceCategory(resource, locale).toUpperCase(),
-				`${resource.pages} ${dict.resources.pagesUnit.toUpperCase()}`,
-				dict.resources.formatLabel.toUpperCase(),
+				resourceCategory(resource, locale),
+				`${resource.pages} ${dict.resources.pagesUnit}`,
+				dict.resources.formatLabel,
 			]
 		: [];
 
@@ -57,10 +58,8 @@ export default async function OpengraphImage({
 					display: "flex",
 					flexDirection: "column",
 					justifyContent: "space-between",
-					backgroundColor: "#080B14",
-					backgroundImage:
-						"radial-gradient(circle at 50% -15%, rgba(107, 138, 255, 0.14), rgba(8, 11, 20, 0) 65%)",
-					color: "#EAF0FF",
+					backgroundColor: OG_COLORS.canvas,
+					color: OG_COLORS.text,
 					padding: 72,
 					fontFamily: "sans-serif",
 				}}
@@ -75,15 +74,15 @@ export default async function OpengraphImage({
 					<div style={{ display: "flex", alignItems: "center", gap: 20 }}>
 						<OgLogo />
 						<span
-							style={{ fontSize: 22, letterSpacing: 4, color: "#7F8BAA" }}
+							style={{ fontSize: 22, color: OG_COLORS.textMuted }}
 						>
-							{site.brand.toUpperCase()} /{" "}
-							{dict.resources.title.toUpperCase()}
+							{site.brand} /{" "}
+							{dict.resources.title}
 						</span>
 					</div>
 					{metaParts.length > 0 ? (
 						<span
-							style={{ fontSize: 20, letterSpacing: 3, color: "#6B8AFF" }}
+							style={{ fontSize: 20, color: OG_COLORS.accent }}
 						>
 							{metaParts.join("  ·  ")}
 						</span>
@@ -97,7 +96,7 @@ export default async function OpengraphImage({
 							fontWeight: 800,
 							lineHeight: 1.04,
 							letterSpacing: -2,
-							color: "#EAF0FF",
+							color: OG_COLORS.text,
 						}}
 					>
 						{title}
@@ -105,8 +104,8 @@ export default async function OpengraphImage({
 				</div>
 
 				<div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-					<div style={{ display: "flex", height: 2, background: "#6B8AFF" }} />
-					<div style={{ display: "flex", fontSize: 26, color: "#B4BFDB" }}>
+					<div style={{ display: "flex", height: 2, background: OG_COLORS.accent }} />
+					<div style={{ display: "flex", fontSize: 26, color: OG_COLORS.textSecondary }}>
 						{description}
 					</div>
 				</div>

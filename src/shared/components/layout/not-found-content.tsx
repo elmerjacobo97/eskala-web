@@ -22,14 +22,14 @@ export function NotFoundContent({ copy, href }: NotFoundContentProps) {
 			id="main"
 			className="grid-page min-h-svh content-center py-[var(--spacing-section)] text-center"
 		>
-			<p className="text-numeral u-wide u-outline col-span-12">404</p>
+			<p className="text-numeral u-wide col-span-12">404</p>
 
 			<div className="col-span-12 mt-10 lg:col-span-6 lg:col-start-4">
 				<h1 className="text-h1 u-wide">{copy.title}</h1>
 				<p className="text-lead text-text-secondary mt-6">{copy.body}</p>
 				<Link
 					href={href}
-					className={buttonClasses("action", "u-meta mt-10")}
+					className={buttonClasses({ className: "mt-10" })}
 				>
 					{copy.cta}
 				</Link>
