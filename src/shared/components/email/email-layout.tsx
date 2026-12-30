@@ -21,12 +21,14 @@ import { site } from '@/shared/lib/site'
 // clients cannot load Geist Pixel, so headings fall back to a bold uppercase
 // system stack with the same wide tracking.
 export const EMAIL_COLORS = {
-  canvas: '#f3f0e8',
-  card: '#e8e4da',
-  rule: '#d5d1c5',
-  text: '#0a0a09',
-  textSecondary: '#26251f',
-  textDim: '#57554e',
+  canvas: '#f4f7ff',
+  card: '#e6ecfa',
+  rule: '#cbd5ec',
+  text: '#080b14',
+  textSecondary: '#2a3350',
+  textDim: '#4d5875',
+  accent: '#2f4be0',
+  onAccent: '#f4f7ff',
 } as const
 
 export const EMAIL_FONT_STACK = `ui-monospace,'SF Mono',Menlo,Consolas,monospace`
@@ -100,17 +102,17 @@ export function EmailParagraph({
   )
 }
 
-/** Filled button, same shape as the site's `Button` (8px radius, dark fill). */
+/** Filled button, same shape as the site's `Button` (8px radius, accent fill). */
 export function EmailButton({ href, children }: { href: string; children: ReactNode }) {
   return (
     <Section style={{ margin: '28px 0 0' }}>
       <Link
         href={href}
         style={{
-          background: EMAIL_COLORS.text,
+          background: EMAIL_COLORS.accent,
           borderRadius: 8,
           boxSizing: 'border-box',
-          color: EMAIL_COLORS.canvas,
+          color: EMAIL_COLORS.onAccent,
           display: 'inline-block',
           fontFamily: EMAIL_FONT_STACK,
           fontSize: 13,
@@ -225,7 +227,7 @@ export function EmailLayout({
               <Column style={{ width: LOGO_SIZE + 12, verticalAlign: 'middle' }}>
                 <Img
                   src={new URL('/icon-192.png', site.url).toString()}
-                  alt={site.shortName}
+                  alt={site.brand}
                   width={LOGO_SIZE}
                   height={LOGO_SIZE}
                   style={{ borderRadius: 8, display: 'block' }}

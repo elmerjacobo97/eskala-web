@@ -10,6 +10,7 @@ import {
   EmailParagraph,
   renderEmail,
 } from '@/shared/components/email/email-layout'
+import { site } from '@/shared/lib/site'
 
 /**
  * Tells the site owner that someone confirmed. Never throws: a failed notice
@@ -38,7 +39,7 @@ export async function notifyOwnerOfSubscriber({
     const { html, text } = await renderEmail(
       <EmailLayout
         locale={locale}
-        eyebrow="Elmer Jacobo / Newsletter"
+        eyebrow={`${site.brand} / Newsletter`}
         footer="Enviado desde eskala.dev"
       >
         <EmailLabel marginBottom={12}>Nuevo suscriptor</EmailLabel>

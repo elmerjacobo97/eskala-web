@@ -10,6 +10,7 @@ import {
   EmailLayout,
   renderEmail,
 } from '@/shared/components/email/email-layout'
+import { site } from '@/shared/lib/site'
 
 export type ContactEmailInput = {
   locale: Locale
@@ -83,7 +84,7 @@ export async function buildContactEmail({
   const { html } = await renderEmail(
     <EmailLayout
       locale={locale}
-      eyebrow="Elmer Jacobo / Contacto"
+      eyebrow={`${site.brand} / Contacto`}
       preheader={`Nuevo contacto de ${name} desde el portfolio.`}
       footer="Enviado desde el formulario de eskala.dev"
     >

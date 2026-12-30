@@ -83,7 +83,7 @@ async function sendToLocale({
 
   const copy = (await getDictionary(locale)).newsletter.email
   const url = new URL(`/${locale}/blog/${post.slug}`, site.url).toString()
-  const coverUrl = new URL(`/${locale}/blog/${post.slug}/opengraph-image`, site.url).toString()
+  const coverUrl = new URL(`/${locale}/blog/${post.slug}/cover`, site.url).toString()
   let sent = 0
   let failedBatches = 0
 
@@ -95,7 +95,6 @@ async function sendToLocale({
       ).toString()
       const { html, text } = await buildPostEmail({
         locale,
-        brandName: site.shortName,
         copy,
         post: { title: post.title, description: post.description, url, coverUrl },
         unsubscribeUrl,

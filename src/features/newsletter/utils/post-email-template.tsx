@@ -13,18 +13,17 @@ import {
   getEmailFooterLinks,
   renderEmail,
 } from '@/shared/components/email/email-layout'
+import { site } from '@/shared/lib/site'
 
 export type PostEmailCopy = Dictionary['newsletter']['email']
 
 export async function buildPostEmail({
   locale,
-  brandName,
   copy,
   post,
   unsubscribeUrl,
 }: {
   locale: Locale
-  brandName: string
   copy: PostEmailCopy
   post: { title: string; description: string; url: string; coverUrl: string }
   unsubscribeUrl: string
@@ -32,11 +31,11 @@ export async function buildPostEmail({
   return renderEmail(
     <EmailLayout
       locale={locale}
-      eyebrow={`${brandName} / Blog`}
+      eyebrow={`${site.brand} / Blog`}
       preheader={post.description}
       footer={
         <EmailFooter
-          signature={`${brandName} — ${copy.footerRole}`}
+          signature={`${site.shortName} — ${copy.footerRole}`}
           links={getEmailFooterLinks({
             locale,
             siteLabel: copy.footerSiteLink,

@@ -33,7 +33,6 @@ export async function sendConfirmationEmail({
 
   const { html, text } = await buildConfirmationEmail({
     locale,
-    brandName: site.shortName,
     copy,
     confirmUrl,
   })

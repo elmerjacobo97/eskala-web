@@ -7,6 +7,8 @@ export function getYearsOfExperience() {
 export const site = {
 	name: "Elmer Augusto Jacobo Otiniano",
 	shortName: "Elmer Jacobo",
+	/** Umbrella brand for every project; `shortName` stays the person behind it. */
+	brand: "Eskala",
 	email: "hola@eskala.dev",
 	phone: "+51 927 347 691",
 	city: "Trujillo",
