@@ -19,6 +19,22 @@ const nextConfig: NextConfig = {
         destination: '/es/blog/:path*',
         permanent: true,
       },
+      // The Eskala Sweep guide was published when the tool was called cmac.
+      {
+        source: '/:locale(es|en)/resources/cmac-cheatsheet/:path*',
+        destination: '/:locale/resources/sweep-cheatsheet/:path*',
+        permanent: true,
+      },
+      {
+        source: '/resources/cmac-cheatsheet',
+        destination: '/resources/sweep-cheatsheet',
+        permanent: true,
+      },
+      {
+        source: '/resources/cmac-cheatsheet.pdf',
+        destination: '/resources/sweep-cheatsheet.pdf',
+        permanent: true,
+      },
     ]
   },
   async headers() {

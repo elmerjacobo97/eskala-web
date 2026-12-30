@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Eskala Sweep: libera espacio en tu Mac · Eskala</title><link rel="stylesheet" href="cheatsheet.css"></head>
+<body class="dense">
+<div class="page"><header class="hero"><div class="top"><span>[ Referencia rápida · 0.10 · Español ]</span><span>Eskala</span></div><h1>Eskala Sweep</h1><p>Encuentra qué ocupa espacio en tu Mac y libera disco desde la terminal, con tu confirmación.</p><div class="facts"><span>macOS</span><span>Open source · MIT</span><span>github.com/elmerjacobo97/eskala-sweep</span></div></header>
+<div class="cols"><div class="col">
+<section><h2><i>01</i>Instalar y comprobar</h2>
+<div class="row wide"><span class="key">brew install elmerjacobo97/tap/sweep</span><span>Con Homebrew; también configura el autocompletado</span></div>
+<div class="row"><span class="key">sweep doctor</span><span>Comprueba Acceso total al disco, config y herramientas</span></div>
+<p class="fine">Sin Homebrew, usa el script <code>install.sh</code> del repo. Da <b>Acceso total al disco</b> a tu terminal (Ajustes › Privacidad y seguridad) para leer todo <code>~/Library</code>.</p>
+</section>
+<section><h2><i>02</i>Panel y diagnóstico <span class="alias">· solo lee</span></h2>
+<div class="row"><span class="key">sweep</span><span>Panel TUI con 6 pestañas (<code>sweep ui</code>): Status, Clean, Scan, Apps, Tools y Undo</span></div>
+<div class="row"><span class="key">sweep status</span><span>Disco, espacio purgable, volúmenes externos, RAM y CPU</span></div>
+<div class="row"><span class="key">sweep stats</span><span>Espacio recuperable por categoría y nivel de riesgo</span></div>
+<div class="row wide"><span class="key">sweep stats --projects ~/Code</span><span>Incluye <code>node_modules</code>, <code>target/</code>, <code>.next</code>, <code>build/</code> y virtualenvs</span></div>
+<div class="row wide"><span class="key">sweep scan ~ --depth 1</span><span>Qué ocupa más en una carpeta</span></div>
+<div class="row wide"><span class="key">sweep apps --unused-days 90</span><span>Apps sin uso hace 90 días, con su peso y datos</span></div>
+</section>
+<pre>$ sweep stats	# <i>ejemplo, resumido</i>
+12.4 GB	review	~/.cache		dot-cache
+6.4 GB	<i>safe</i>	Gradle cache	gradle-cache
+3.5 GB	<i>safe</i>	App caches		user-caches
+ <i>Safe to clean 10.4 GB · Needs review 18.5 GB</i></pre>
+<section><h2><i>03</i>Explorar y elegir en pantalla</h2>
+<p class="fine">En <code>sweep</code> (<code>Tab</code>/<code>1</code>–<code>6</code> pestañas, <code>r</code> refresca) o con <code>-i</code> en <code>scan</code>, <code>clean</code>, <code>uninstall</code>, <code>tools</code>, <code>prune</code>, <code>dupes</code>, <code>large</code>.</p>
+<div class="row"><span class="keyset"><span class="key">↑</span><span class="key">↓</span><span class="key">→</span><span class="key">←</span></span><span>Moverte · entrar o volver en <code>scan -i</code></span></div>
+<div class="row"><span class="keyset"><span class="key">Espacio</span><span class="key">a</span></span><span>Marcar uno · marcar todos los <code>safe</code> visibles</span></div>
+<div class="row"><span class="keyset"><span class="key">/</span><span class="key">s</span><span class="key">o</span></span><span>Buscar · ordenar · invertir orden</span></div>
+<div class="row"><span class="keyset"><span class="key">f</span><span class="key">i</span></span><span>Ver en Finder · añadir a <code>~/.config/sweep/ignore</code></span></div>
+<div class="row"><span class="keyset"><span class="key">Enter</span><span class="key">d</span><span class="key">q</span></span><span>Confirmar (<code>d</code> en <code>scan -i</code>) · salir sin cambios</span></div>
+</section>
+<section><h2><i>04</i>Configuración por defecto</h2>
+<pre># <i>~/.config/sweep/config.toml</i>
+projects = ["~/Code"]
+older_than_days = 30</pre>
+<p class="fine">También admite <code>min_size</code>, <code>exclude_categories</code>, <code>history_max_days</code> y <code>history_max_runs</code>. Los flags de la CLI mandan.</p>
+</section>
+</div>
+<div class="col">
+<section><h2><i>05</i>Limpiar</h2>
+<pre>$ sweep clean	# <i>solo muestra el plan</i>
+$ sweep clean <i>--apply</i>	# confirma y a la Papelera</pre>
+<p class="fine">Sin <code>--apply</code> no se borra nada. Vacía la Papelera para recuperar el espacio.</p>
+<div class="row"><span class="key">sweep clean -i</span><span>Marca en pantalla qué limpiar (incluye <code>review</code>)</span></div>
+<div class="row wide"><span class="key">sweep clean --ids c-…,c-… --apply</span><span>Solo los elementos que elegiste del plan</span></div>
+<div class="row wide"><span class="key">sweep clean -c homebrew-cache</span><span>Solo una categoría; los id salen en <code>sweep stats</code></span></div>
+<div class="row wide"><span class="key">sweep clean --projects ~/Code --older-than-days 30</span><span>Solo ítems y builds sin cambios en los últimos 30 días</span></div>
+</section>
+<section><h2><i>06</i>Niveles de riesgo</h2>
+<div class="row"><span class="key">safe</span><span>Se regenera solo: cachés, logs y builds. Es lo que limpia <code>sweep clean</code></span></div>
+<div class="row"><span class="key">review</span><span>Puede tener algo que te importe (Descargas, modelos en <code>~/.cache</code>). Solo si lo nombras con <code>-c</code></span></div>
+<p class="fine">Copias de iOS, archivos de Xcode y datos de Docker no se borran directo: Sweep indica la herramienta correcta.</p>
+</section>
+<section><h2><i>07</i>Categorías útiles</h2>
+<div class="row wide"><span class="keyset"><span class="key">user-caches</span><span class="key">user-logs</span><span class="key">homebrew-cache</span><span class="key">npm-cache</span><span class="key">cargo-cache</span><span class="key">uv-cache</span></span><span><code>safe</code>: apps, logs y gestores de paquetes</span></div>
+<div class="row wide"><span class="keyset"><span class="key">dot-cache</span><span class="key">downloads</span><span class="key">pnpm-store</span><span class="key">local-ai-models</span><span class="key">simulators</span><span class="key">trash</span></span><span><code>review</code>: míralas antes de tocar</span></div>
+</section>
+<section><h2><i>08</i>¿Qué comando uso?</h2>
+<div class="row wide"><span class="key text">“Quiero verlo todo en un panel”</span><span><code>sweep</code> (o <code>sweep ui --projects ~/Code</code>)</span></div>
+<div class="row wide"><span class="key text">“Me quedé sin espacio”</span><span><code>sweep stats</code> y luego <code>sweep clean</code></span></div>
+<div class="row wide"><span class="key text">“Docker, Homebrew o Xcode pesan”</span><span><code>sweep prune</code></span></div>
+</section>
+<div class="tip"><small>Tip</small><b>Empieza por leer</b><p><code>sweep stats</code> y <code>sweep doctor</code> no cambian nada. Míralos antes de limpiar y sabrás dónde está el espacio y si falta algún permiso.</p></div>
+</div></div><footer><span>Eskala Sweep · Cheatsheet</span><span><a href="https://eskala.dev">eskala.dev</a> · por Elmer Jacobo · 1 / 2</span></footer></div>
+<div class="page"><div class="strip"><span>[ Eskala Sweep ]</span><span>Eskala</span></div>
+<div class="cols"><div class="col">
+<section><h2><i>09</i>Desinstalar apps</h2>
+<div class="row wide"><span class="key">sweep uninstall slack</span><span>Plan: la app más sus archivos en <code>~/Library</code></span></div>
+<div class="row wide"><span class="key">sweep uninstall slack --apply</span><span>Lo mueve a la Papelera. La app debe estar cerrada</span></div>
+<div class="row wide"><span class="key">sweep uninstall -i</span><span>Elige apps y archivos en pantalla</span></div>
+<div class="row wide"><span class="key">sweep uninstall --orphans</span><span>Restos de apps ya borradas; elige con <code>--ids</code></span></div>
+</section>
+<section><h2><i>10</i>Archivos grandes y repetidos</h2>
+<div class="row wide"><span class="key">sweep large ~ --min-size 1GB</span><span>Los más pesados (admite <code>--older-than-days</code>)</span></div>
+<div class="row wide"><span class="key">sweep dupes ~/Downloads ~/Documents</span><span>Duplicados (BLAKE3); conserva una copia (<code>--keep</code>, <code>--prefer</code>)</span></div>
+<div class="row wide"><span class="key">sweep dupes ~/Docs --clone --apply</span><span>Reemplaza copias por clones APFS compartiendo bloques; sin <code>undo</code></span></div>
+<div class="row wide"><span class="key">sweep installer</span><span>Instaladores <code>.dmg</code>, <code>.pkg</code>, <code>.mpkg</code>, <code>.iso</code> y <code>.xip</code></span></div>
+<p class="fine">Para borrar en <code>large</code> e <code>installer</code> indica <code>--ids</code> junto con <code>--apply</code>.</p>
+</section>
+<section><h2><i>11</i>Herramientas de terminal</h2>
+<div class="row wide"><span class="key">sweep tools</span><span>Instaladas con Homebrew, <code>npm -g</code>, <code>uv</code>, <code>pipx</code>, <code>cargo</code> o instalador propio</span></div>
+<div class="row wide"><span class="key">sweep tools qwen-code --apply</span><span>Desinstala el programa y conserva su configuración</span></div>
+<p class="fine">Las de gestores se quitan con su gestor: <b>no pasan por la Papelera</b>.</p>
+</section>
+<section><h2><i>12</i>Limpieza de cada gestor</h2>
+<div class="row wide"><span class="key">sweep prune</span><span>Docker, pnpm, Homebrew, Go, Conda, uv, npm, simuladores y Time Machine</span></div>
+<div class="row wide"><span class="key">sweep prune --apply</span><span>Ejecuta las tareas <code>safe</code> tras escribir <code>prune</code>. <b>No hay Papelera</b></span></div>
+<div class="row"><span class="key">sweep prune -i</span><span>Elige en pantalla qué tareas ejecutar</span></div>
+</section>
+<section><h2><i>13</i>Opciones comunes</h2>
+<div class="row"><span class="key">--apply</span><span>Ejecuta el plan; sin ella es una simulación</span></div>
+<div class="row"><span class="key">--ids</span><span>Limita a los elementos del plan que elegiste</span></div>
+<div class="row"><span class="key">-v</span><span>Lista todo, no solo lo principal</span></div>
+<div class="row"><span class="key">-y, --yes</span><span>No pregunta; necesaria fuera de una terminal</span></div>
+<div class="row"><span class="key">--permanent</span><span>Borra sin Papelera ni <code>undo</code>; pide escribir <code>delete</code></span></div>
+</section>
+<div class="tip"><small>Tip</small><b>Simulación por defecto</b><p>Ningún comando borra nada sin <code>--apply</code>, y casi todo pasa por la Papelera para poder revertirlo con <code>sweep undo</code>.</p></div>
+</div>
+<div class="col">
+<section><h2><i>14</i>Deshacer e historial</h2>
+<div class="row wide"><span class="key">sweep undo</span><span>Muestra qué se puede recuperar de la última limpieza</span></div>
+<div class="row wide"><span class="key">sweep undo --apply</span><span>Lo devuelve a su lugar sin sobrescribir nada</span></div>
+<div class="row wide"><span class="key">sweep history --command clean --since 7d</span><span>Filtra por comando o fecha (<code>24h</code>, <code>7d</code>, <code>2w</code>, <code>YYYY-MM-DD</code>)</span></div>
+<div class="row wide"><span class="key">sweep history prune --older-than-days 90</span><span>Recorta entradas viejas (o <code>--keep 50</code>); añade <code>--apply</code></span></div>
+<p class="fine">No recupera lo borrado con <code>--permanent</code>, <code>--clone</code> o <code>prune</code>, ni tras vaciar la Papelera.</p>
+</section>
+<section><h2><i>15</i>Procesos en segundo plano</h2>
+<div class="row"><span class="key">sweep agents</span><span>Qué arranca solo, quién lo instaló y qué está roto</span></div>
+<div class="row wide"><span class="key">sweep agents --apply</span><span>Quita los agentes rotos de tu usuario; nunca los del sistema</span></div>
+</section>
+<section><h2><i>16</i>Proteger rutas</h2>
+<div class="row wide"><span class="key">sweep ignore list | add | remove | check</span><span>Gestiona <code>~/.config/sweep/ignore</code> sin editar a mano</span></div>
+<pre># <i>~/.config/sweep/ignore</i>
+~/Downloads/installers
+~/Library/Developer/Xcode/DerivedData/MiApp</pre>
+<p class="fine">Una ruta por línea, sin comodines. Sweep nunca borra lo que esté ahí.</p>
+</section>
+<section><h2><i>17</i>Con tu agente de IA</h2>
+<div class="row wide"><span class="key">sweep skill install</span><span>Instala la skill en <code>~/.claude/skills/sweep</code> (o <code>npx skills add elmerjacobo97/eskala-sweep</code>). Pide “libera espacio en mi Mac”: pregunta antes de borrar</span></div>
+<div class="row"><span class="key">--json</span><span>Salida estructurada para scripts y agentes</span></div>
+</section>
+<section><h2><i>18</i>Dudas comunes</h2>
+<div class="row wide"><span class="key text">Limpié y no gané espacio</span><span>Está en la Papelera: vacíala</span></div>
+<div class="row wide"><span class="key text">Los tamaños salen muy bajos</span><span>Ejecuta <code>sweep doctor</code> y da Acceso total al disco a tu terminal</span></div>
+<div class="row wide"><span class="key text">Se saltó algunos elementos</span><span>Hay un programa usándolos; ciérralo. <code>-v</code> los lista</span></div>
+</section>
+<section><h2><i>19</i>Flujo recomendado</h2>
+<div class="step"><i>1</i><div><b>Medir y revisar permisos</b><div class="keys"><span class="key">sweep doctor</span><span class="key">sweep stats</span></div></div></div>
+<div class="step"><i>2</i><div><b>Planear y limpiar</b><div class="keys"><span class="key">sweep ui</span><span class="key">sweep clean -i</span></div></div></div>
+<div class="step"><i>3</i><div><b>Comprobar y vaciar la Papelera</b><div class="keys"><span class="key">sweep history</span><span class="key">sweep undo</span></div></div></div>
+</section>
+</div></div><footer><span>Eskala Sweep · Cheatsheet</span><span><a href="https://eskala.dev">eskala.dev</a> · por Elmer Jacobo · 2 / 2</span></footer></div>
+</body></html>

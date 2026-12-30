@@ -28,10 +28,10 @@
 ## Open Source & Personal Products
 
 - **Eskala Cash**: Personal finance web app and npm CLI (`@eskaladev/cash`) built with Next.js 16, Supabase, Server Actions, Zod, and Recharts. In daily use. https://github.com/elmerjacobo97/eskala-cash
-- **cmac**: Rust CLI and tabbed TUI dashboard for analyzing and safely cleaning macOS disk space with undo, Homebrew distribution, and an Agent Skill. https://github.com/elmerjacobo97/cmac
+- **Eskala Sweep**: Rust CLI and tabbed TUI dashboard for analyzing and safely cleaning macOS disk space with undo, Homebrew distribution, and an Agent Skill. https://github.com/elmerjacobo97/eskala-sweep
 - **Forge**: Daily developer workspace (Today, Kanban, Work Log, Docs & Specs with shareable links, Posts, Resources) across Next.js 16, CLI, and remote Cloudflare Workers MCP with Agent Skills over Supabase. https://github.com/elmerjacobo97/forge
 - **Eskala Book**: Personal technical handbook built with Astro, Tailwind CSS, Pagefind, Shiki, and Mermaid, with auto-distilled Agent Skills and `/rules/*.md` endpoints. https://book.eskala.dev/
-- **Spec Flow Skills**: Open-source Agent Skills for spec-driven development (plan, design, TDD implementation, QA, UI review, audit) across Claude Code, Cursor, Codex, Antigravity, and OpenCode. https://github.com/elmerjacobo97/spec-flow-skills
+- **Eskala Spec**: Open-source Agent Skills for spec-driven development (plan, design, TDD implementation, QA, UI review, audit) across Claude Code, Cursor, Codex, Antigravity, and OpenCode. https://github.com/elmerjacobo97/eskala-spec
 - **Architecture Skills**: Open-source architecture rules for Next.js, React, Nuxt, and Flutter. https://github.com/elmerjacobo97/tech-architecture-skills
 
 ## Interactive Cheatsheets & PDF Resources
@@ -45,7 +45,7 @@
 - [Next.js 16.5 Cheatsheet](https://eskala.dev/es/resources/nextjs-16-cheatsheet)
 - [Tailwind CSS 4.3 Cheatsheet](https://eskala.dev/es/resources/tailwind-4-cheatsheet)
 - [TypeScript 7.0 Cheatsheet](https://eskala.dev/es/resources/typescript-7-cheatsheet)
-- [cmac Cheatsheet](https://eskala.dev/es/resources/cmac-cheatsheet)
+- [Eskala Sweep Cheatsheet](https://eskala.dev/es/resources/sweep-cheatsheet)
 - [Git Cheatsheet](https://eskala.dev/es/resources/git-cheatsheet)
 - [Docker Cheatsheet](https://eskala.dev/es/resources/docker-cheatsheet)
 

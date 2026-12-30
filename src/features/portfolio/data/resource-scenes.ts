@@ -239,7 +239,7 @@ export const resourceScenes: Readonly<Record<string, PixelRows>> = {
 		"........................",
 		"........................",
 	],
-	"cmac-cheatsheet": [
+	"sweep-cheatsheet": [
 		"........................",
 		"..................cc....",
 		".................ccc....",

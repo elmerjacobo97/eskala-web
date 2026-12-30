@@ -67,17 +67,17 @@ export type Project = {
 
 export const projects: readonly Project[] = [
   {
-    slug: "cmac",
+    slug: "eskala-sweep",
     category: "project",
     order: 2,
     tone: "rose",
     pattern: "disk",
     year: 2026,
     client: { es: "Open source · Individual", en: "Open source · Individual" },
-    repoUrl: "https://github.com/elmerjacobo97/cmac",
+    repoUrl: "https://github.com/elmerjacobo97/eskala-sweep",
     stack: ["Rust", "CLI", "TUI", "macOS", "Homebrew", "Agent Skills"],
     role: { es: "Autor · Mantenedor", en: "Author · Maintainer" },
-    title: { es: "cmac", en: "cmac" },
+    title: { es: "Eskala Sweep", en: "Eskala Sweep" },
     tagline: {
       es: "Encuentra qué llena tu Mac y libera espacio seguro.",
       en: "Find what fills your Mac and free space safely.",
@@ -92,12 +92,12 @@ export const projects: readonly Project[] = [
       { value: { es: "Diario", en: "Daily" }, label: { es: "uso real", en: "real use" } },
     ],
     cover: {
-      src: "/images/projects/cmac.webp",
-      width: 1586,
-      height: 992,
+      src: "/images/projects/eskala-sweep.webp",
+      width: 2400,
+      height: 1500,
       alt: {
-        es: "Repositorio de cmac en GitHub en modo oscuro junto a su terminal TUI ejecutando cmac stats y limpieza segura",
-        en: "cmac GitHub repository in dark mode alongside its TUI terminal running cmac stats and safe cleanup",
+        es: "Pestaña Clean de Eskala Sweep en la terminal, con archivos marcados para limpiar, su tamaño y su nivel de riesgo",
+        en: "Clean tab of Eskala Sweep in the terminal, with items marked for cleanup, their size, and their risk level",
       },
     },
     gallery: [],
@@ -110,12 +110,12 @@ export const projects: readonly Project[] = [
         kind: "list",
         items: [
           {
-            es: "Analiza carpetas y agrupa el espacio recuperable por categoría y nivel de riesgo, desde la terminal o en un dashboard TUI con pestañas (cmac ui).",
-            en: "Analyzes folders and groups reclaimable space by category and risk level, from the CLI or a tabbed TUI dashboard (cmac ui).",
+            es: "Analiza carpetas y agrupa el espacio recuperable por categoría y nivel de riesgo, desde la terminal o en un dashboard TUI con pestañas (sweep ui).",
+            en: "Analyzes folders and groups reclaimable space by category and risk level, from the CLI or a tabbed TUI dashboard (sweep ui).",
           },
           {
-            es: "Dry run por defecto: no borra nada sin --apply, mueve los archivos a la Papelera y permite revertir la limpieza con cmac undo.",
-            en: "Dry run by default: removes nothing without --apply, moves items to the Trash, and lets you revert cleanups with cmac undo.",
+            es: "Dry run por defecto: no borra nada sin --apply, mueve los archivos a la Papelera y permite revertir la limpieza con sweep undo.",
+            en: "Dry run by default: removes nothing without --apply, moves items to the Trash, and lets you revert cleanups with sweep undo.",
           },
           {
             es: "Desinstala apps con sus residuos en ~/Library, detecta huérfanos, encuentra duplicados con BLAKE3 (y clones APFS) y revisa launch agents.",
@@ -313,17 +313,17 @@ export const projects: readonly Project[] = [
     ],
   },
   {
-    slug: "spec-flow-skills",
+    slug: "eskala-spec",
     category: "project",
     order: 5,
     tone: "moss",
     pattern: "blocks",
     year: 2026,
     client: { es: "Open source · Individual", en: "Open source · Individual" },
-    repoUrl: "https://github.com/elmerjacobo97/spec-flow-skills",
+    repoUrl: "https://github.com/elmerjacobo97/eskala-spec",
     stack: ["Claude Code", "Agent Skills", "Markdown", "Cursor", "Spec-driven"],
     role: { es: "Autor · Mantenedor", en: "Author · Maintainer" },
-    title: { es: "Spec Flow Skills", en: "Spec Flow Skills" },
+    title: { es: "Eskala Spec", en: "Eskala Spec" },
     tagline: {
       es: "Un método para que la IA planifique antes de programar.",
       en: "A method for AI assistants to plan before they code.",
@@ -338,12 +338,12 @@ export const projects: readonly Project[] = [
       { value: { es: "Diario", en: "Daily" }, label: { es: "uso real", en: "real use" } },
     ],
     cover: {
-      src: "/images/projects/spec-flow-skills.webp",
-      width: 1586,
-      height: 992,
+      src: "/images/projects/eskala-spec.webp",
+      width: 2400,
+      height: 1500,
       alt: {
-        es: "Repositorio de Spec Flow Skills en GitHub y su README en modo oscuro con las skills del flujo de specs",
-        en: "Spec Flow Skills GitHub repository and dark-mode README with the spec-driven skills",
+        es: "Ejemplo de una spec aprobada, con su objetivo y el plan de implementación por grupos a medio completar",
+        en: "Example of an approved spec, in Spanish, with its objective and a group-by-group implementation plan half completed",
       },
     },
     gallery: [],
@@ -469,8 +469,8 @@ export const projects: readonly Project[] = [
             en: "flutter-architecture: Riverpod codegen, go_router, dio, freezed, fpdart, and optional Clean Architecture.",
           },
           {
-            es: "Carga bajo demanda o como slash command (/next-architecture, /flutter-architecture) y se combina directo con Spec Flow Skills.",
-            en: "Loads on demand or as a slash command (/next-architecture, /flutter-architecture) and pairs directly with Spec Flow Skills.",
+            es: "Carga bajo demanda o como slash command (/next-architecture, /flutter-architecture) y se combina directo con Eskala Spec.",
+            en: "Loads on demand or as a slash command (/next-architecture, /flutter-architecture) and pairs directly with Eskala Spec.",
           },
         ],
       },
