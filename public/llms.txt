@@ -30,7 +30,7 @@
 - **Gastly**: Personal finance web app and npm CLI (`@codigoconelmer/gastly-cli`) built with Next.js 16, Supabase, Server Actions, Zod, and Recharts. In daily use. https://github.com/elmerjacobo97/Gastly
 - **cmac**: Rust CLI and tabbed TUI dashboard for analyzing and safely cleaning macOS disk space with undo, Homebrew distribution, and an Agent Skill. https://github.com/elmerjacobo97/cmac
 - **Forge**: Daily developer workspace (Today, Kanban, Work Log, Docs & Specs with shareable links, Posts, Resources) across Next.js 16, CLI, and remote Cloudflare Workers MCP with Agent Skills over Supabase. https://github.com/elmerjacobo97/forge
-- **Code Base**: Personal technical handbook built with Astro, Tailwind CSS, Pagefind, Shiki, and Mermaid, with auto-distilled Agent Skills and `/rules/*.md` endpoints. https://codebase.elmerjacobo.dev/
+- **Eskala Book**: Personal technical handbook built with Astro, Tailwind CSS, Pagefind, Shiki, and Mermaid, with auto-distilled Agent Skills and `/rules/*.md` endpoints. https://book.eskala.dev/
 - **Spec Flow Skills**: Open-source Agent Skills for spec-driven development (plan, design, TDD implementation, QA, UI review, audit) across Claude Code, Cursor, Codex, Antigravity, and OpenCode. https://github.com/elmerjacobo97/spec-flow-skills
 - **Architecture Skills**: Open-source architecture rules for Next.js, React, Nuxt, and Flutter. https://github.com/elmerjacobo97/tech-architecture-skills
 

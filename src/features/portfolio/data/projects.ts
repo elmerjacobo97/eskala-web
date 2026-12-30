@@ -202,12 +202,13 @@ export const projects: readonly Project[] = [
     ],
   },
   {
-    slug: "code-base",
+    slug: "eskala-book",
     category: "project",
     order: 4,
     year: 2026,
     client: { es: "Producto personal", en: "Personal product" },
-    liveUrl: "https://codebase.elmerjacobo.dev/",
+    liveUrl: "https://book.eskala.dev/",
+    repoUrl: "https://github.com/elmerjacobo97/eskala-book",
     stack: [
       "Astro",
       "TypeScript",
@@ -218,7 +219,7 @@ export const projects: readonly Project[] = [
       "Agent Skills",
     ],
     role: { es: "Autor · Mantenedor", en: "Author · Maintainer" },
-    title: { es: "Code Base", en: "Code Base" },
+    title: { es: "Eskala Book", en: "Eskala Book" },
     tagline: {
       es: "La IA escribe código. Tú debes entenderlo.",
       en: "AI writes code. You need to understand it.",
@@ -233,12 +234,12 @@ export const projects: readonly Project[] = [
       { value: { es: "Diario", en: "Daily" }, label: { es: "uso real", en: "real use" } },
     ],
     cover: {
-      src: "/images/projects/code-base.webp",
+      src: "/images/projects/eskala-book.webp",
       width: 1586,
       height: 992,
       alt: {
-        es: "Portada de Code Base en modo oscuro junto a una nota de TypeScript con navegación lateral y tabla de contenidos",
-        en: "Code Base dark-mode home page alongside a TypeScript note with sidebar navigation and table of contents",
+        es: "Portada de Eskala Book en modo oscuro junto a una nota de TypeScript con navegación lateral y tabla de contenidos",
+        en: "Eskala Book dark-mode home page alongside a TypeScript note with sidebar navigation and table of contents",
       },
     },
     gallery: [],
