@@ -1,7 +1,7 @@
 ---
 version: 4.1.0
 name: Elmer Jacobo Portfolio Design System
-description: Dark-default editorial/technical visual system with restrained concentric radii, Geist Pixel titles over Geist Sans copy, near-neutral ink + ochre palette, and Framer Motion reveals.
+description: Dark-default editorial/technical visual system with restrained concentric radii, Geist Pixel as the only typeface, near-neutral ink + ochre palette, and Framer Motion reveals.
 colors:
   primary: "#F4B740"
   accent: "{colors.primary}"
@@ -117,10 +117,10 @@ Corners follow a restrained, concentric precision scale — never `rounded-full`
 
 ## Typography Scale
 
-Three companion Geist typefaces loaded on `<html>` (`src/app/[locale]/layout.tsx` and `src/app/global-not-found.tsx`): `Geist Pixel` (`GeistPixel`, `--font-geist-pixel`) for titles and large figures at `h2` size and up, `Geist Sans` (`GeistSans`, `--font-geist-sans`) for everything people read or press, and `Geist Mono` (`GeistMono`, `--font-geist-mono`) for code, commands, keyboard shortcuts, and technical data axes:
-- **Display (`--font-display`):** `Geist Pixel` (`u-wide`). It ships one weight (500) and `font-synthesis: none` blocks a fake bold, so hierarchy comes from size and color. Use it only from `h2` up: page, section, card, and article titles, the hero name, and large figures. Headings are Geist Sans until they opt in with `u-wide`.
-- **Body & UI labels (`--font-sans`):** `Geist Sans` (standard copy, `u-label`, `u-meta`, buttons, and everything at `h3` size: FAQ questions, metric values, contact channels). 400 for copy, 500 for buttons and metadata, 600 for rare emphasis.
-- **Code & Technical Mono (`--font-mono`):** `Geist Mono` (blog code blocks & inline `<code>`, cheatsheet `<pre>` / `<code>` / `.key` command tokens, case-study inline command chips, and `<kbd>` shortcuts).
+One typeface for everything: `Geist Pixel` (`GeistPixel`, `--font-geist-pixel`), loaded on `<html>` in `src/app/[locale]/layout.tsx` and `src/app/global-not-found.tsx`. It is the only typeface of the Eskala family, so do not add another one:
+- **`--font-sans`** is the single source, inherited from `<body>`. `--font-mono` only points at it, so Tailwind and the browser do not bring another typeface into `<pre>`, `<code>`, and `<kbd>`.
+- It ships one weight and `font-synthesis: none` blocks a fake bold, so hierarchy comes from size and color: `text` for titles and emphasis, `text-secondary` for copy, `text-dim` for metadata. Keep copy at `body` size or larger and never go below `micro`.
+- Share images load the static `assets/geist-pixel-square.ttf` through `loadOgFonts()`, because Satori reads neither woff2 nor variable fonts. Emails keep a system font: mail clients do not load web fonts.
 
 | Token | Fluid CSS size | Role |
 | --- | --- | --- |
