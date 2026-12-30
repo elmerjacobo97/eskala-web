@@ -22,6 +22,7 @@
 - `src/app/` owns routes, layouts, metadata, server reads, and route composition. Route-private UI lives in `_components/`, including the site's JSON-LD.
 - `src/features/{portfolio,contact,blog}/` owns each feature's components and supporting data, actions, or services. Features import their own modules and `src/shared/`, never another feature.
 - `src/shared/` owns reusable layout, motion, UI, internationalization, and infrastructure. It never imports features. `PageHeader` (back link, `h1`, lead) opens every internal page; `SectionHeader` is only for home sections.
+- Buttons and button-like links always use `buttonClasses`, `Button`, or `ArrowLink` (`src/shared/components/ui/`): tones `action`, `strong`, `soft` and `ghost` (icon controls only), three sizes, no outlined or text-only buttons, no hand-written button styles.
 - Use direct imports through `@/features/...` and `@/shared/...`; `@/*` resolves to `src/*`. Use `kebab-case` filenames except Next.js reserved names. Create directories only for real code.
 - Keep `public/`, `content/`, environment files, and tool configuration at the project root. Use only `src/app/`: a root `app/` directory takes precedence even when empty.
 

@@ -5,7 +5,7 @@ description: Write a blog article (ES + EN) for this portfolio from a topic, in 
 
 # blog-post
 
-Creates `content/blog/es/<slug>.mdx` and `content/blog/en/<slug>.mdx`. Does not commit.
+Creates `content/blog/es/<slug>.mdx` and `content/blog/en/<slug>.mdx`, and adds the article's drawing to `src/features/blog/data/post-scenes.ts`. Does not commit.
 
 ## Input
 
@@ -18,7 +18,7 @@ If a real fact is missing and the sources don't provide it, ask ONE short questi
 
 1. **Notion** (TikTok content calendar): `notion-fetch`. The page holds the topic, keyword, and slide texts. Use them as the outline, not the final content: the article is the deep version of the carousel. Check every detail against the real project.
 2. **Elmer's own project**: read its repo/README (`gh repo view`, `gh api`) and `src/features/portfolio/data/projects.ts` before writing. Only `category: "project"` entries can be named; see "Company work privacy".
-3. **Libraries or tools**: confirm syntax and versions with `ctx7` (see `~/.claude/rules/context7.md`).
+3. **Libraries or tools**: confirm syntax and versions with Context7 (`find-docs` skill).
 
 ## Frontmatter
 
@@ -39,6 +39,8 @@ tags:                   # 3-6, do not repeat the category
 - `slug` = file name, kebab-case (`^[a-z0-9]+(?:-[a-z0-9]+)*$`), **identical in es and en**. Check it does not exist yet.
 - Do not set `draft` unless the user asks.
 - Do not add `tiktok:` (not in the schema yet).
+- Do not set `cover`: articles open with their text, and the social image is generated from the title. Set `cover` + `coverAlt` only when the user gives a real image.
+- When editing a published article, keep `date` and set `updated: 'YYYY-MM-DD'`.
 
 ## Categories (use only these)
 
@@ -72,17 +74,26 @@ Projects in `projects.ts` with `category: "experience"` belong to an employer or
 - **No pointers into the site**: never write "puedes verlo en la sección de proyectos" / "see it in the projects section" (there is no single section, and it ties the post to the company work).
 - **Allowed by name**: personal and open-source projects (`category: "project"`: cmac, Forge, Spec Flow Skills, Architecture Skills, DriftWatch, Eskala Cash, Eskala Book).
 - Phrases like "en mis proyectos" or "las APIs que construyo" are fine when generic. If unsure whether a fact comes from company work, ask ONE short question.
-- Before step 5, run `grep -rniE "tarjetly|tlalo|pluviora|sismol|ibc|abeha|t-store|t-shop|sección de proyectos|projects section" content/blog` and fix any new hit. Also apply this to LinkedIn/TikTok captions drafted from the post.
+- Before step 6, run `grep -rniE "tarjetly|tlalo|pluviora|sismol|ibc|abeha|t-store|t-shop|sección de proyectos|projects section" content/blog` and fix any new hit. Also apply this to LinkedIn/TikTok captions drafted from the post.
 
-## Interactive flow diagrams (optional)
+## Drawing (required)
 
-Add an interactive SVG flowchart when the post explains a lifecycle, request/security flow, or loop where seeing the path makes the point faster than prose (e.g. React render/effect cycles, RLS checks, webhook retries, Server vs Client boundaries). Skip it when a diagram would just repeat a simple list or opinion.
+Every article has one pixel drawing in `src/features/blog/data/post-scenes.ts`, keyed by `slug`. It shows in the blog index and in "Sigue leyendo", **not inside the article**, so never repeat it or add another image at the top of the MDX. Without an entry the index falls back to a generic page.
 
-- **Reference implementation:** reuse `<FlowDiagram />` from `src/features/blog/components/flow-diagram.tsx` and add the new diagram spec in `src/features/blog/components/blog-flow-diagrams.tsx`.
-- **Stack:** zero new dependencies — `"use client"`, React state, `m` from `framer-motion` (`LazyMotion strict`) with `INTERACTION_TRANSITION`, `lucide-react`, and inline `<svg>`.
-- **Visual rules:** use only the site's semantic tokens (`bg-surface-inset`, `bg-surface`, `bg-surface-raised`, `border-rule`, `border-rule-strong`, `text-text`, `text-text-secondary`, `text-text-dim`, `text-accent`, `bg-accent-fill`, `text-on-accent`) and concentric radii (`rounded-2xl` outer, `rounded-xl` panels, `rounded-lg` buttons). No decorative eyebrow ("Diagrama interactivo"), no checkmarks (`✓`) or emojis inside nodes, and always put `select-none` on `<svg>` so text selection does not paint bone-on-bone over SVG `<text>` fills.
-- **Interaction & pacing:** auto-play at ~`1800ms` per step so each caption is readable, mode play buttons + Reset (no Pause button), and a caption panel below with `Paso X / Y` and `Anterior / Siguiente` controls.
-- **Wiring & copy:** accept `{ locale }: { locale: Locale }` with humanized ES + EN copy, register it in `createMdxComponents` (`src/features/blog/components/mdx-components.tsx`), and embed `<ComponentName />` in both `es` and `en` MDX files.
+- 24 rows of exactly 24 characters, in the format of `PixelScene`: `.` empty, `c` outline, `d` fill, `b` muted detail, `a` faint, `o` accent.
+- One recognizable object from the topic, understood without reading the title: an iceberg for hidden costs, a padlock for permissions. No abstract shapes, no text, no logos.
+- Accent on one element only. Leave about 2 empty pixels around the object.
+- Read 2 or 3 existing drawings first and match their weight; do not repeat an object already used.
+
+## Diagrams (rare)
+
+The default is **no diagram**: the before/after code and the prose carry the article. Add one only when the post is about a path with several steps or actors that the code cannot show (webhook retries, RLS checks). If the code already shows it, as in `cuando-no-usar-useeffect.mdx`, leave it out.
+
+- **Always a fenced ` ```mermaid title="..." ` block**, one per article at most, in both `es` and `en`. It renders as a static SVG through `mermaid-diagram.tsx`. Never build a one-off or interactive graphic component.
+- **Reference:** the before/after `flowchart TD` in `content/blog/es/postgres-indice-no-usado.mdx`.
+- **Colors:** subgraph ids `bad` and `good` get the red and green frames; nodes take `:::info`, `:::warn`, `:::danger` or `:::ok`. No other styling, no emojis or checkmarks.
+- **Order:** the layout places the smaller group first, so keep `bad` smaller than `good` to get it on the left. Do not link both groups to a shared node: the lines cross the group titles.
+- **Text:** short labels (about 30 characters), and subgraph titles shorter than their widest node so they fit the header.
 
 ## Steps
 
@@ -91,6 +102,7 @@ Add an interactive SVG flowchart when the post explains a lifecycle, request/sec
 2. Write the ES version.
 3. Run the prose through the **humanizer** skill (leave frontmatter and code untouched).
 4. Translate to EN: same order, same code blocks, natural (not literal) English. Run humanizer on it too.
-5. Run `pnpm lint && pnpm exec tsc --noEmit && pnpm build` and check that `/es/blog/<slug>` and `/en/blog/<slug>` appear in the build output. Do not start `pnpm dev`. If the frontmatter fails the schema, the post silently disappears.
-6. If the topic came from a Notion calendar row, update that row's captions: TikTok and Instagram get "Guía completa con ejemplos en eskala.dev (sección Blog) 🔗" (Instagram: "en el link de mi bio"), Facebook gets `https://eskala.dev/es/blog/<slug>`. Add a "Antes de publicar: despliega el artículo" note at the top of the row.
-7. Report in 3 lines: files created, category, which fact Elmer should double-check (and confirm the privacy grep came back clean).
+5. Add the article's drawing (see "Drawing"). Check that it has 24 rows of 24 characters: a row of another length draws wrong without any error.
+6. Run `pnpm lint && pnpm exec tsc --noEmit && pnpm build` and check that `/es/blog/<slug>` and `/en/blog/<slug>` appear in the build output. Do not start `pnpm dev`; if the user already has it on `localhost:3000`, look at the drawing in `/es/blog`, in dark and light. If the frontmatter fails the schema, the post silently disappears.
+7. If the topic came from a Notion calendar row, update that row's captions: TikTok and Instagram get "Guía completa con ejemplos en eskala.dev (sección Blog) 🔗" (Instagram: "en el link de mi bio"), Facebook gets `https://eskala.dev/es/blog/<slug>`. Add a "Antes de publicar: despliega el artículo" note at the top of the row.
+8. Report in 3 lines: files created (with what the drawing shows), category, which fact Elmer should double-check (and confirm the privacy grep came back clean).

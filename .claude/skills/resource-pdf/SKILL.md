@@ -12,7 +12,8 @@ Builds A4 PDFs from HTML. Does not commit.
 | Source of truth (edit this, never the PDF) | `content/resources/<slug>.html` |
 | Shared styles and fonts | `content/resources/cheatsheet.css`, `content/resources/fonts/` |
 | Published file | `public/resources/<slug>.pdf` |
-| Card on the home page | `src/features/portfolio/data/resources.ts` |
+| Pixel drawing of its card | `src/features/portfolio/data/resource-scenes.ts` |
+| Data of its card | `src/features/portfolio/data/resources.ts` |
 | Render and layout check | `.claude/skills/resource-pdf/scripts/render.py` |
 
 Needs Google Chrome, `pdfinfo` and `pdftoppm` (poppler).
@@ -82,7 +83,7 @@ Aim for 2 pages, two columns each. Start from this skeleton; `opencode-cheatshee
 | `.hero .facts` | Optional bordered chips under the hero text |
 | `body.roomy` | Larger scale for a shorter guide that would leave the page empty |
 
-The style comes from `DESIGN.md`: Sora and Geist Mono, the Cobalto palette (ink, chalk, cobalt), square corners, hairline rules. The header carries the Eskala mark (drawn by `cheatsheet.css`) and the name; the footer carries `eskala.dev · por Elmer Jacobo`. Add a class to `cheatsheet.css` only when no component fits, and re-render the other resources afterwards because they share it.
+The style comes from `DESIGN.md`: Sora and Geist Mono, the Ocre palette (ink, chalk, ochre), square corners, hairline rules. The header carries the Eskala mark (drawn by `cheatsheet.css`) and the name; the footer carries `eskala.dev · por Elmer Jacobo`. Add a class to `cheatsheet.css` only when no component fits, and re-render the other resources afterwards because they share it.
 
 ## Render and check
 
@@ -101,6 +102,8 @@ When it looks right, run the same command with `--publish`.
 ## Register it
 
 In `resources.ts`, add or update the entry: `slug`, `kind` (`"cheatsheet"` or `"checklist"`), `category`, `title` and `description` in `es` and `en`, 3-4 `tags`, `file: "/resources/<slug>.pdf"`, and the `sizeKb` and `pages` the script printed. The description only promises sections the PDF actually has.
+
+For a new resource, add its drawing to `resource-scenes.ts` under the same `slug`: 24 rows of 24 characters, one object that names the topic (a shield for a review, a broom for cleaning), never the logo of the product. Characters: `.` empty, `d` fill, `b` muted, `c` strong, `o` accent (one element only). The page fails to render without it.
 
 Run `pnpm lint && pnpm exec tsc --noEmit`. The user keeps their own dev server; do not start one.
 
