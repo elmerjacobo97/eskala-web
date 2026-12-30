@@ -483,6 +483,72 @@ const es = {
     social: "Redes",
     rights: "Todos los derechos reservados",
     builtWith: "Next.js · Motion · Tailwind",
+    privacy: "Privacidad",
+  },
+
+  cookies: {
+    title: "Cookies",
+    body: "Uso Google Analytics para saber qué recursos y artículos sirven más. Solo se activa si aceptas.",
+    privacyLink: "Ver privacidad",
+    reject: "Rechazar",
+    accept: "Aceptar",
+    settings: "Cambiar mi elección de cookies",
+  },
+
+  privacy: {
+    title: "Privacidad",
+    lead: "Qué datos recoge este sitio, para qué los uso y cómo pedir que los borre.",
+    back: "Volver al inicio",
+    sections: [
+      {
+        id: "owner",
+        title: "Quién es el responsable",
+        paragraphs: [
+          "Este sitio es de Elmer Jacobo (Eskala), en Trujillo, Perú. Para cualquier tema de privacidad, escríbeme a hola@eskala.dev.",
+          "Última actualización: 30 de diciembre de 2026.",
+        ],
+      },
+      {
+        id: "forms",
+        title: "Lo que tú me envías",
+        paragraphs: [
+          "Formulario de contacto: tu nombre, tu correo, tu mensaje y, si los llenas, la empresa y el tipo de proyecto. Me llegan por correo a través de Resend y los uso solo para responderte.",
+          "Newsletter: tu correo, el idioma y el estado de tu suscripción. Se guardan en Supabase y los correos se envían con Resend. Puedes darte de baja desde cualquier correo. Tu dirección queda marcada como dada de baja; si quieres que la borre del todo, escríbeme.",
+          "Para frenar el spam, los formularios usan Cloudflare Turnstile y un límite de envíos por dirección IP. En la base de datos, la IP y el correo de ese límite se guardan como un hash, no en texto legible.",
+        ],
+      },
+      {
+        id: "cookies",
+        title: "Cookies y Google Analytics",
+        paragraphs: [
+          "Google Analytics solo se carga si aceptas. Usa cookies propias (_ga) y registra las páginas que visitas, de qué sitio llegas, tu país aproximado, tu dispositivo y acciones como descargar un recurso, copiar un código o pulsar un botón de contacto.",
+          "No le envío tu nombre, tu correo ni tus mensajes. Google puede procesar estos datos fuera de tu país.",
+          "Puedes cambiar de opinión cuando quieras. Al retirar tu permiso, el sitio deja de enviar datos a Google y borra esas cookies.",
+        ],
+      },
+      {
+        id: "measurement",
+        title: "Medición sin cookies",
+        paragraphs: [
+          "Vercel, donde está alojado el sitio, cuenta las visitas y mide la velocidad de las páginas sin usar cookies.",
+          "Tu navegador también guarda algunas preferencias: el tema claro u oscuro, tu elección de cookies y los artículos que ya viste o a los que reaccionaste. El sitio solo suma un total anónimo de vistas y reacciones.",
+        ],
+      },
+      {
+        id: "third-parties",
+        title: "Servicios de terceros",
+        paragraphs: [
+          "Los comentarios del blog usan Giscus y GitHub, y se cargan cuando te acercas a esa sección. La agenda usa Cal.com y se carga solo si la abres. Cada servicio aplica su propia política de privacidad.",
+        ],
+      },
+      {
+        id: "rights",
+        title: "Tus derechos",
+        paragraphs: [
+          "Puedes pedirme ver, corregir o borrar tus datos, u oponerte a que los use, escribiendo a hola@eskala.dev. También puedes reclamar ante la autoridad de protección de datos de tu país.",
+        ],
+      },
+    ],
   },
 
   blog: {

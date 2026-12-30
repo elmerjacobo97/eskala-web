@@ -175,6 +175,8 @@ function MicrointeractionCard({
 
 					<Button
 						onClick={() => onOpenCode(item)}
+						data-analytics-event="microinteraction_view"
+						data-analytics-source={item.id}
 						tone="soft"
 						size="sm"
 					>

@@ -16,7 +16,7 @@ export function AnalyticsClickTracker() {
       if (!trigger || !isAnalyticsEvent(name)) return
 
       const source = trigger.dataset.analyticsSource
-      trackEvent(name, source ? { source } : undefined)
+      trackEvent(name, source ? { event_source: source } : undefined)
     }
 
     document.addEventListener('click', handleClick)

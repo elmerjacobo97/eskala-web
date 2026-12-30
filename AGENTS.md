@@ -9,7 +9,7 @@
 
 ## Routing And Content
 
-- `src/app/[locale]/layout.tsx` is the root layout (document, fonts, providers); there is intentionally no `src/app/layout.tsx`. The site chrome (nav, footer, command palette) lives in `src/app/[locale]/(site)/layout.tsx`; every public page sits inside `(site)`, while standalone pages such as `[locale]/newsletter/{confirm,unsubscribe}` live outside it and render without the chrome. Locales are `/es` and `/en`; `src/proxy.ts` negotiates `Accept-Language` for `/`, `/about`, `/blog`, `/blog/:slug*`, `/resources`, and `/resources/:slug*` (`307` with `Vary: Accept-Language`, fallback `es`) while letting static files with extensions (e.g. `/resources/*.pdf`) pass through untouched.
+- `src/app/[locale]/layout.tsx` is the root layout (document, fonts, providers); there is intentionally no `src/app/layout.tsx`. The site chrome (nav, footer, command palette) lives in `src/app/[locale]/(site)/layout.tsx`; every public page sits inside `(site)`, while standalone pages such as `[locale]/newsletter/{confirm,unsubscribe}` live outside it and render without the chrome. Locales are `/es` and `/en`; `src/proxy.ts` negotiates `Accept-Language` for `/`, `/about`, `/privacy`, `/blog`, `/blog/:slug*`, `/resources`, and `/resources/:slug*` (`307` with `Vary: Accept-Language`, fallback `es`) while letting static files with extensions (e.g. `/resources/*.pdf`) pass through untouched.
 - App Router `params` are promises. Preserve existing async route signatures and `await params` usage.
 - Preserve `src/app/[locale]/(site)/[...rest]/page.tsx`, `[locale]/(site)/not-found.tsx`, and `src/app/global-not-found.tsx`: together they keep invalid and deep unknown paths inside the intended styled 404 flow.
 - Home composition is `src/app/[locale]/(site)/page.tsx`; project and professional-experience records live in `src/features/portfolio/data/projects.ts` and render directly on the home page. There is no project-detail route; the locale switcher swaps only the first path segment.
@@ -35,6 +35,12 @@
 - Internal links use `TransitionLink` (`src/shared/components/motion/transition-link.tsx`) for instant route navigation and native smooth scrolling on same-document `#hash` anchors (respecting `prefers-reduced-motion`).
 - Tailwind v4 tokens and custom utilities live in `src/app/globals.css`. Keep `@theme static`, use semantic color aliases, and keep the `GeistPixel.variable` class (from `geist/font/pixel/variable`, `--font-geist-pixel`) on `<html>`.
 - `DESIGN.md` documents the implemented visual tokens and interaction rules; consult it before changing frontend styling.
+
+## Analytics And Consent
+
+- `trackEvent` (`src/shared/lib/analytics.ts`) sends custom events to GA4 only; add new names to `ANALYTICS_EVENTS` or the click tracker drops them. Never name a parameter `source`: GA4 reads it as traffic attribution, use `event_source`.
+- Google Analytics loads from `CookieNotice` in the `(site)` layout, only after consent and only when `NEXT_PUBLIC_GA_ID` is set. Keep it out of the root layout: newsletter URLs carry private tokens.
+- Vercel Analytics (cookieless) counts total visits and Speed Insights measures performance. Update the privacy page (`dict.privacy`) when a service that receives visitor data is added or removed.
 
 ## Contact Form
 

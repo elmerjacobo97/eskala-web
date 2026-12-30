@@ -3,6 +3,7 @@ import { site } from '@/shared/lib/site'
 import type { Locale } from '@/shared/i18n/config'
 import type { Dictionary } from '@/shared/i18n/dictionary'
 import { SocialLinks } from '@/shared/components/ui/social-links'
+import { TransitionLink } from '@/shared/components/motion/transition-link'
 import { LocalTime } from './local-time'
 
 export function Footer({
@@ -32,6 +33,13 @@ export function Footer({
           <p className="col-span-12 lg:col-span-4 lg:text-right">
             &copy; {new Date().getFullYear()} {site.brand} · {site.shortName}{' '}
             <span className="ml-1 whitespace-nowrap">v{packageJson.version}</span>
+            {' · '}
+            <TransitionLink
+              href={`/${locale}/privacy`}
+              className="hover:text-text underline underline-offset-4 transition-colors duration-200"
+            >
+              {dict.privacy}
+            </TransitionLink>
           </p>
         </div>
       </div>

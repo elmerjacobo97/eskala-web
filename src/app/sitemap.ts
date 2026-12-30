@@ -40,6 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     { path: '/resources', changeFrequency: 'monthly' as const, priority: 0.7 },
     { path: '/about', changeFrequency: 'yearly' as const, priority: 0.6 },
+    { path: '/privacy', changeFrequency: 'yearly' as const, priority: 0.2 },
   ]
 
   const staticEntries = locales.flatMap((locale) =>

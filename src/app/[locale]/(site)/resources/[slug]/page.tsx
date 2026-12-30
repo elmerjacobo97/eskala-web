@@ -141,6 +141,7 @@ export default async function ResourceDetail({ params }: { params: Params }) {
 
 					<div className="mt-10">
 						<InteractiveCheatsheet
+							slug={resource.slug}
 							html={html}
 							labels={{
 								filterLabel: dict.resources.filterLabel,

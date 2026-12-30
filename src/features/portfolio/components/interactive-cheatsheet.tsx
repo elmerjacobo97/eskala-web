@@ -4,13 +4,16 @@ import { Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
+import { trackEvent } from "@/shared/lib/analytics";
 import { normalizeText } from "@/shared/lib/text";
 import { Button } from "@/shared/components/ui/button";
 
 export function InteractiveCheatsheet({
+	slug,
 	html,
 	labels,
 }: {
+	slug: string;
 	html: string;
 	labels: {
 		filterLabel: string;
@@ -123,6 +126,7 @@ export function InteractiveCheatsheet({
 
 		try {
 			await navigator.clipboard.writeText(text);
+			trackEvent("resource_copy", { event_source: slug, copied_text: text });
 			const timers = buttonTimersRef.current;
 			const previous = timers.get(target);
 			if (previous !== undefined) window.clearTimeout(previous);

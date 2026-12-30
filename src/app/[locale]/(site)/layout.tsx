@@ -9,6 +9,7 @@ import {
 	CommandPalette,
 	type CommandPaletteItem,
 } from "@/shared/components/layout/command-palette";
+import { CookieNotice } from "@/shared/components/layout/cookie-notice";
 import { Footer } from "@/shared/components/layout/footer";
 import { Nav } from "@/shared/components/layout/nav";
 import { ScrollToTop } from "@/shared/components/layout/scroll-to-top";
@@ -106,6 +107,7 @@ export default async function SiteLayout({
 			/>
 
 			<SkipLink label={dict.nav.skipToContent} />
+			<CookieNotice dict={dict.cookies} privacyHref={`/${locale}/privacy`} />
 			<Nav
 				locale={locale}
 				links={navLinks}

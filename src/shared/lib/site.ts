@@ -33,6 +33,8 @@ export const site = {
 		category: process.env.NEXT_PUBLIC_GISCUS_CATEGORY ?? "Announcements",
 		categoryId: process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID ?? "",
 	},
+	/** GA4 measurement id. Unset (local development) means no Google Analytics and no cookie notice. */
+	gaId: process.env.NEXT_PUBLIC_GA_ID ?? "",
 	/** Public Turnstile site key. Forms skip the widget while it is unset (local development). */
 	turnstileSiteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "",
 	social: [

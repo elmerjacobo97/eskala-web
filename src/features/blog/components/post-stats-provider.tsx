@@ -144,7 +144,7 @@ export function PostStatsProvider({
 			setReacted(next);
 			saveReacted(slug, next);
 			shift(delta);
-			if (!wasActive) trackEvent("post_reaction", { source: slug, reaction });
+			if (!wasActive) trackEvent("post_reaction", { event_source: slug, reaction });
 
 			post<{ count: number }>(slug, { type: "reaction", reaction, delta }).then(
 				(result) => {

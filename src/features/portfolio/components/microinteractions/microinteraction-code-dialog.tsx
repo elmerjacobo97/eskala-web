@@ -156,6 +156,8 @@ export function MicrointeractionCodeDialog({
 							<button
 								type="button"
 								onClick={() => handleCopy("install")}
+								data-analytics-event="microinteraction_copy"
+								data-analytics-source={`${currentItem.id}-dialog-install`}
 								title={currentItem.installCommand}
 								className={cn(
 									"inline-flex cursor-pointer items-center gap-2 rounded-md border px-2.5 py-1.5 text-xs transition-colors duration-200",

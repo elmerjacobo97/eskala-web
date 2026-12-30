@@ -486,6 +486,72 @@ const en = {
     social: "Social",
     rights: "All rights reserved",
     builtWith: "Next.js · Motion · Tailwind",
+    privacy: "Privacy",
+  },
+
+  cookies: {
+    title: "Cookies",
+    body: "I use Google Analytics to learn which resources and articles help the most. It only runs if you accept.",
+    privacyLink: "See privacy",
+    reject: "Reject",
+    accept: "Accept",
+    settings: "Change my cookie choice",
+  },
+
+  privacy: {
+    title: "Privacy",
+    lead: "What data this site collects, what I use it for, and how to ask me to delete it.",
+    back: "Back to home",
+    sections: [
+      {
+        id: "owner",
+        title: "Who is responsible",
+        paragraphs: [
+          "This site belongs to Elmer Jacobo (Eskala), in Trujillo, Peru. For anything about privacy, write to hola@eskala.dev.",
+          "Last updated: December 30, 2026.",
+        ],
+      },
+      {
+        id: "forms",
+        title: "What you send me",
+        paragraphs: [
+          "Contact form: your name, your email, your message and, if you fill them in, your company and the type of project. They reach me by email through Resend, and I use them only to reply.",
+          "Newsletter: your email, your language, and the status of your subscription. They are stored in Supabase, and the emails are sent with Resend. You can unsubscribe from any email. Your address stays marked as unsubscribed; if you want it deleted completely, write to me.",
+          "To stop spam, the forms use Cloudflare Turnstile and a limit on submissions per IP address. In the database, the IP and email used for that limit are stored as a hash, not as readable text.",
+        ],
+      },
+      {
+        id: "cookies",
+        title: "Cookies and Google Analytics",
+        paragraphs: [
+          "Google Analytics only loads if you accept. It uses first-party cookies (_ga) and records the pages you visit, the site you came from, your approximate country, your device, and actions such as downloading a resource, copying code, or clicking a contact button.",
+          "I do not send it your name, your email, or your messages. Google may process this data outside your country.",
+          "You can change your mind at any time. When you withdraw your permission, the site stops sending data to Google and deletes those cookies.",
+        ],
+      },
+      {
+        id: "measurement",
+        title: "Measurement without cookies",
+        paragraphs: [
+          "Vercel, which hosts this site, counts visits and measures page speed without cookies.",
+          "Your browser also keeps a few preferences: the light or dark theme, your cookie choice, and the articles you already viewed or reacted to. The site only adds up an anonymous total of views and reactions.",
+        ],
+      },
+      {
+        id: "third-parties",
+        title: "Third-party services",
+        paragraphs: [
+          "Blog comments use Giscus and GitHub, and they load when you get close to that section. Booking uses Cal.com and loads only if you open it. Each service applies its own privacy policy.",
+        ],
+      },
+      {
+        id: "rights",
+        title: "Your rights",
+        paragraphs: [
+          "You can ask me to show, correct, or delete your data, or object to my use of it, by writing to hola@eskala.dev. You can also file a complaint with the data protection authority in your country.",
+        ],
+      },
+    ],
   },
 
   blog: {

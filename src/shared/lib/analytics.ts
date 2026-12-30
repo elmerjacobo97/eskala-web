@@ -1,4 +1,7 @@
-import { track } from '@vercel/analytics'
+import { sendGAEvent } from '@next/third-parties/google'
+
+import { readAnalyticsConsent } from '@/shared/lib/analytics-consent'
+import { site } from '@/shared/lib/site'
 
 export const ANALYTICS_EVENTS = [
   'linkedin_click',
@@ -13,14 +16,21 @@ export const ANALYTICS_EVENTS = [
   'contact_cta_click',
   'resource_view',
   'resource_download',
+  'resource_copy',
+  'microinteraction_view',
+  'microinteraction_copy',
   'cv_download',
 ] as const
 
 export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[number]
+/** GA4 reserves `source` for traffic attribution, so the origin of a click is `event_source`. */
 export type AnalyticsData = Record<
   string,
   string | number | boolean | null | undefined
->
+> & { source?: never }
+
+/** GA4 drops the rest of a longer parameter value. */
+const MAX_PARAMETER_LENGTH = 100
 
 const analyticsEvents = new Set<AnalyticsEvent>(ANALYTICS_EVENTS)
 
@@ -30,12 +40,25 @@ export function isAnalyticsEvent(
   return value !== undefined && analyticsEvents.has(value as AnalyticsEvent)
 }
 
-/** Analytics must never block navigation or form feedback. */
+function truncateValues(data: AnalyticsData = {}) {
+  return Object.fromEntries(
+    Object.entries(data).map(([key, value]) => [
+      key,
+      typeof value === 'string' ? value.slice(0, MAX_PARAMETER_LENGTH) : value,
+    ]),
+  )
+}
+
+/**
+ * Sends the event to Google Analytics, only with the visitor's consent.
+ * Analytics must never block navigation or form feedback.
+ */
 export function trackEvent(name: AnalyticsEvent, data?: AnalyticsData) {
-  if (typeof window === 'undefined') return
+  if (typeof window === 'undefined' || !site.gaId) return
+  if (readAnalyticsConsent() !== 'granted') return
 
   try {
-    track(name, data)
+    sendGAEvent('event', name, truncateValues(data))
   } catch {
     // Analytics is optional infrastructure, not application state.
   }

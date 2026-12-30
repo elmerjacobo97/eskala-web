@@ -57,7 +57,7 @@ export function ContactForm({
 		lastReportedStateRef.current = state;
 
 		if (state.ok) {
-			trackEvent("contact_submit", { locale, source: "contact_form" });
+			trackEvent("contact_submit", { locale, event_source: "contact_form" });
 			toast.success(dict.successTitle, { description: dict.successBody });
 			return;
 		}

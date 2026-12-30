@@ -10,7 +10,7 @@ Bilingual portfolio for Elmer Jacobo, a freelance full-stack developer based in 
 - React 19 and TypeScript
 - Tailwind CSS 4
 - GSAP with ScrollTrigger and ScrollSmoother
-- Vercel Analytics and Speed Insights
+- Google Analytics 4 (with consent), Vercel Analytics and Speed Insights
 - Resend for contact-form email delivery
 - Vercel for deployment
 
@@ -52,6 +52,7 @@ Copy `.env.example` to `.env.local`. Never commit `.env.local`.
 | `CONTACT_FROM_EMAIL` | Server | Domain-verified sender address |
 | `NEXT_PUBLIC_SITE_URL` | Public | Canonical site origin; production is `https://eskala.dev` |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Public | WhatsApp number in international format |
+| `NEXT_PUBLIC_GA_ID` | Public | GA4 measurement id; unset disables Google Analytics and the cookie notice |
 | `NEXT_PUBLIC_CAL_LINK` | Public | Cal.com path used by the booking button |
 | `NEXT_PUBLIC_CAL_LINK_EN` | Public | English Cal.com event path used by the booking button |
 
