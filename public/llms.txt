@@ -29,7 +29,7 @@
 
 - **Eskala Cash**: Personal finance web app and npm CLI (`@eskaladev/cash`) built with Next.js 16, Supabase, Server Actions, Zod, and Recharts. In daily use. https://github.com/elmerjacobo97/eskala-cash
 - **Eskala Sweep**: Rust CLI and tabbed TUI dashboard for analyzing and safely cleaning macOS disk space with undo, Homebrew distribution, and an Agent Skill. https://github.com/elmerjacobo97/eskala-sweep
-- **Forge**: Daily developer workspace (Today, Kanban, Work Log, Docs & Specs with shareable links, Posts, Resources) across Next.js 16, CLI, and remote Cloudflare Workers MCP with Agent Skills over Supabase. https://github.com/elmerjacobo97/forge
+- **Eskala Desk**: Daily developer workspace (Today, Kanban, Work Log, Docs & Specs with shareable links, Posts, Resources) across Next.js 16, CLI, and remote Cloudflare Workers MCP with Agent Skills over Supabase. https://github.com/elmerjacobo97/eskala-desk
 - **Eskala Book**: Personal technical handbook built with Astro, Tailwind CSS, Pagefind, Shiki, and Mermaid, with auto-distilled Agent Skills and `/rules/*.md` endpoints. https://book.eskala.dev/
 - **Eskala Spec**: Open-source Agent Skills for spec-driven development (plan, design, TDD implementation, QA, UI review, audit) across Claude Code, Cursor, Codex, Antigravity, and OpenCode. https://github.com/elmerjacobo97/eskala-spec
 - **Eskala Arch**: Open-source architecture rules for Next.js, React, Nuxt, and Flutter. https://github.com/elmerjacobo97/eskala-arch
