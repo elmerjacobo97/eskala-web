@@ -269,11 +269,11 @@ export const projects: readonly Project[] = [
     ],
     cover: {
       src: "/images/projects/eskala-book.webp",
-      width: 1586,
-      height: 992,
+      width: 2400,
+      height: 1500,
       alt: {
-        es: "Portada de Eskala Book en modo oscuro junto a una nota de TypeScript con navegación lateral y tabla de contenidos",
-        en: "Eskala Book dark-mode home page alongside a TypeScript note with sidebar navigation and table of contents",
+        es: "Portada de Eskala Book en modo oscuro con el buscador, el botón para explorar los temas y el comando para instalar sus skills",
+        en: "Eskala Book home page in dark mode with the search box, the button to explore topics, and the command to install its skills",
       },
     },
     gallery: [],
@@ -677,11 +677,11 @@ export const projects: readonly Project[] = [
     ],
     cover: {
       src: "/images/projects/eskala-cash.webp",
-      width: 1586,
-      height: 992,
+      width: 2400,
+      height: 1500,
       alt: {
-        es: "Repositorio de Eskala Cash en GitHub en modo oscuro junto al panel web de finanzas personales y su CLI",
-        en: "Eskala Cash GitHub repository in dark mode alongside the personal finance web dashboard and CLI",
+        es: "Panel de Eskala Cash en modo oscuro con el balance, los ingresos, los gastos y los pagos del mes, con datos de ejemplo",
+        en: "Eskala Cash dashboard in dark mode with the balance, income, expenses, and payments of the month, using sample data",
       },
     },
     gallery: [],

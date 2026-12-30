@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
     // A stray lockfile in a parent directory makes Next infer the wrong root.
     root: fileURLToPath(new URL('.', import.meta.url)),
   },
+  images: {
+    // Project covers are screenshots: small text needs less compression.
+    qualities: [75, 90],
+  },
   async redirects() {
     return [
       // The previous site served the blog, Spanish only, under `/articles`.

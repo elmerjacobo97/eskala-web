@@ -32,6 +32,7 @@ export function MediaPlate({
 						width={project.cover.width}
 						height={project.cover.height}
 						alt={project.cover.alt[locale]}
+						quality={90}
 						loading="lazy"
 						sizes="(max-width: 768px) 100vw, 60vw"
 						className="h-auto w-full rounded-t-lg"

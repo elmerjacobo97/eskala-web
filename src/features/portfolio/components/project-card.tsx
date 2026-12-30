@@ -50,6 +50,7 @@ export function ProjectCard({
 							width={project.cover.width}
 							height={project.cover.height}
 							alt={project.cover.alt[locale]}
+							quality={90}
 							loading="lazy"
 							sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 30vw"
 							className="border-rule-strong h-auto w-full rounded-xl border"
