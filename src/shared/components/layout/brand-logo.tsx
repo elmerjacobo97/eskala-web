@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { cn } from "@/shared/lib/cn";
 import { site } from "@/shared/lib/site";
 
 /**
@@ -8,8 +9,11 @@ import { site } from "@/shared/lib/site";
  */
 const LOGO_SIZE = { width: 82, height: 19 };
 
-/** The Peldaños steps are the E of the name. Each theme has its own file. */
-export function BrandLogo() {
+/**
+ * The Peldaños steps are the E of the name. Each theme has its own file.
+ * To enlarge it, pass widths that are whole multiples of 82px.
+ */
+export function BrandLogo({ className }: { className?: string }) {
 	return (
 		<>
 			<Image
@@ -17,14 +21,14 @@ export function BrandLogo() {
 				alt={site.brand}
 				{...LOGO_SIZE}
 				loading="eager"
-				className="only-dark"
+				className={cn("only-dark", className)}
 			/>
 			<Image
 				src="/brand/eskala-logo-light.svg"
 				alt={site.brand}
 				{...LOGO_SIZE}
 				loading="eager"
-				className="only-light"
+				className={cn("only-light", className)}
 			/>
 		</>
 	);

@@ -1,11 +1,11 @@
 import { ArrowDown } from "lucide-react";
 
+import { BrandLogo } from "@/shared/components/layout/brand-logo";
 import { Reveal } from "@/shared/components/motion/reveal";
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
 import { Pill } from "@/shared/components/ui/pill";
 import { PixelScene } from "@/shared/components/ui/pixel-scene";
 import type { Dictionary } from "@/shared/i18n/dictionary";
-import { site } from "@/shared/lib/site";
 import { whatsappUrl } from "@/shared/lib/whatsapp";
 import { CLIMB_COLUMNS, climbScene } from "../data/climb-scene";
 
@@ -26,9 +26,9 @@ export function Hero({
 					variant="hero"
 					className="col-span-12 lg:col-start-1 lg:row-start-1"
 				>
-					<h1 className="hero-name text-mega u-wide text-text">
-						<span className="block uppercase whitespace-nowrap">{site.brand}</span>{" "}
-						<span className="text-h1 text-text-secondary mt-3 block">
+					<h1 className="u-wide">
+						<BrandLogo className="h-auto w-[246px] min-[360px]:w-[328px] sm:w-[492px] lg:w-[574px] xl:w-[656px] 2xl:w-[820px]" />{" "}
+						<span className="text-h1 text-text-secondary mt-6 block lg:mt-8">
 							{dict.byline}
 						</span>
 					</h1>

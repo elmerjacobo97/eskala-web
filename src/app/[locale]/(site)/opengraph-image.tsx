@@ -42,18 +42,15 @@ export default async function OpengraphImage({
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <OgLogo variant="symbol" />
+          <span style={{ fontSize: 24, color: OG_COLORS.textSecondary }}>{domain}</span>
           <span style={{ fontSize: 24, color: OG_COLORS.accent }}>
             {dict.hero.available}
           </span>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          {/* The negative margin cancels the side bearing of the E, so it lines up with the text below. */}
-          <div style={{ fontSize: 208, lineHeight: 0.9, marginLeft: -17 }}>
-            {site.brand.toUpperCase()}
-          </div>
-          <div style={{ fontSize: 44, marginTop: 20, color: OG_COLORS.textSecondary }}>
+          <OgLogo scale={10} />
+          <div style={{ fontSize: 44, marginTop: 36, color: OG_COLORS.textSecondary }}>
             {dict.hero.byline}
           </div>
         </div>
@@ -63,9 +60,8 @@ export default async function OpengraphImage({
           <div style={{ display: 'flex', fontSize: 26, color: OG_COLORS.textSecondary }}>
             {dict.hero.statement}
           </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 20, color: OG_COLORS.textMuted }}>
-            <span>{domain}</span>
-            <span>{site.city}, {site.country}</span>
+          <div style={{ display: 'flex', fontSize: 20, color: OG_COLORS.textMuted }}>
+            {site.city}, {site.country}
           </div>
         </div>
       </div>

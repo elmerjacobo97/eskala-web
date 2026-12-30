@@ -7,13 +7,13 @@ function brandFile(name: string) {
 }
 
 const logo = brandFile('eskala-logo-dark.svg')
-const symbol = brandFile('eskala-symbol-dark.svg')
 
-/** `symbol` is for the home card, which already writes the name in large letters. */
-export function OgLogo({ variant = 'logo' }: { variant?: 'logo' | 'symbol' }) {
-  const [src, width, height] =
-    variant === 'symbol' ? [symbol, 56, 56] : [logo, 246, 57]
+/** Native grid of the logo; it stays sharp only at whole multiples. */
+const LOGO_SIZE = { width: 82, height: 19 }
 
-  // eslint-disable-next-line @next/next/no-img-element -- next/og renders plain images only
-  return <img src={src} width={width} height={height} alt="" />
+export function OgLogo({ scale = 3 }: { scale?: number }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- next/og renders plain images only
+    <img src={logo} width={LOGO_SIZE.width * scale} height={LOGO_SIZE.height * scale} alt="" />
+  )
 }

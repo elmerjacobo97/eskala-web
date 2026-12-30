@@ -124,7 +124,6 @@ One typeface for everything: `Geist Pixel` (`GeistPixel`, `--font-geist-pixel`),
 
 | Token | Fluid CSS size | Role |
 | --- | --- | --- |
-| `mega` | `clamp(4rem, 13vw, 13rem)` | Hero brand name (the `byline` below it uses `h1`) |
 | `display` | `clamp(2.5rem, 6vw, 5.5rem)` | Closing Contact headline |
 | `h1` | `clamp(2rem, 1.5rem + 3vw, 4.5rem)` | Section headings (`SectionHeader`) & internal page `<h1>` (`PageHeader`) |
 | `group` | `clamp(1.75rem, 1.35rem + 1.6vw, 3rem)` | Company names and the standout figure in Experience, article titles |
@@ -135,7 +134,7 @@ One typeface for everything: `Geist Pixel` (`GeistPixel`, `--font-geist-pixel`),
 | `meta` | `0.9375rem` (15px) | Buttons, dates, metadata |
 | `micro` | `0.875rem` (14px) | Labels, chips |
 
-- **Sentence case everywhere**, with no wide tracking. The hero wordmark is the only uppercase text.
+- **Sentence case everywhere**, with no wide tracking.
 - **No section or card numbers.** The four Process steps keep theirs because they are a real sequence.
 
 ## Buttons
@@ -162,5 +161,5 @@ Icons follow the label (16px in `md`, 14px in `sm`). Only the previous chevron, 
 ## Icons & Motion
 
 - **Icons:** Lucide React with rounded default strokes (`strokeWidth={1.75}`), harmonized with the rounded surfaces. The Eskala brand files remain separate.
-- **Logo:** the Peldaños steps are the E of "Eskala". It is a drawn file (`public/brand/eskala-logo-{dark,light}.svg`), never live text or shapes written in a component, and it renders at whole multiples of its 82×19 grid. Small square spots (favicon, app icon, avatar) use the symbol alone. Product names are always written in full ("Eskala Cash").
+- **Logo:** the Peldaños steps are the E of "Eskala". It is a drawn file (`public/brand/eskala-logo-{dark,light}.svg`), never live text or shapes written in a component, and it renders at whole multiples of its 82×19 grid. The hero and the home share image show it large, in place of the typed name: never set the symbol next to "Eskala" in text, because it reads as two Es. Small square spots (favicon, app icon, avatar) use the symbol alone. Product names are always written in full ("Eskala Cash").
 - **Motion:** Framer Motion (`LazyMotion` + `domAnimation` + `MotionConfig reducedMotion="user"`), native scrolling, `cubic-bezier(0.22, 1, 0.36, 1)` curve, non-overlapping `<Reveal>` and `<MediaReveal>` entrances, and `useModalDialog` scroll locking. The steps rising in the hero and in Process are the only authored entrances; everything else uses the quiet reveals. No looping motion, pointer spotlights, or cards that grow on hover.

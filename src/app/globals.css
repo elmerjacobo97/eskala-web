@@ -59,11 +59,6 @@
   --font-sans: var(--font-geist-pixel), ui-monospace, "SF Mono", monospace;
   --font-mono: var(--font-sans);
 
-  --text-mega: clamp(4rem, 13vw, 13rem);
-  --text-mega--line-height: 0.92;
-  --text-mega--letter-spacing: -0.03em;
-  --text-mega--font-weight: 500;
-
   --text-numeral: clamp(3.5rem, 11vw, 10rem);
   --text-numeral--line-height: 0.88;
   --text-numeral--letter-spacing: -0.04em;
