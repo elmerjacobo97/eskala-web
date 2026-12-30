@@ -395,14 +395,14 @@ export const projects: readonly Project[] = [
     ],
   },
   {
-    slug: "tech-architecture-skills",
+    slug: "eskala-arch",
     category: "project",
     order: 6,
     tone: "blueprint",
     pattern: "arches",
     year: 2026,
     client: { es: "Open source · Individual", en: "Open source · Individual" },
-    repoUrl: "https://github.com/elmerjacobo97/tech-architecture-skills",
+    repoUrl: "https://github.com/elmerjacobo97/eskala-arch",
     stack: [
       "Claude Code",
       "Agent Skills",
@@ -413,7 +413,7 @@ export const projects: readonly Project[] = [
       "Markdown",
     ],
     role: { es: "Autor · Mantenedor", en: "Author · Maintainer" },
-    title: { es: "Architecture Skills", en: "Architecture Skills" },
+    title: { es: "Eskala Arch", en: "Eskala Arch" },
     tagline: {
       es: "Reglas de organización del código, una vez por tecnología.",
       en: "Rules for organizing code, set once per technology.",
@@ -428,12 +428,12 @@ export const projects: readonly Project[] = [
       { value: { es: "Activo", en: "Active" }, label: { es: "en proyectos reales", en: "on real projects" } },
     ],
     cover: {
-      src: "/images/projects/tech-architecture-skills.webp",
-      width: 3172,
-      height: 1984,
+      src: "/images/projects/eskala-arch.webp",
+      width: 2400,
+      height: 1500,
       alt: {
-        es: "Repositorio de Architecture Skills en GitHub y su README, con los stacks cubiertos",
-        en: "Architecture Skills GitHub repository and README, with the covered stacks",
+        es: "Estructura de carpetas que fija la skill de Next.js, con app, features y shared y lo que va en cada una",
+        en: "Folder structure set by the Next.js skill, in Spanish, with app, features, and shared and what belongs in each",
       },
     },
     gallery: [],

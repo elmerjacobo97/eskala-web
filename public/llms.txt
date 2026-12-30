@@ -32,7 +32,7 @@
 - **Forge**: Daily developer workspace (Today, Kanban, Work Log, Docs & Specs with shareable links, Posts, Resources) across Next.js 16, CLI, and remote Cloudflare Workers MCP with Agent Skills over Supabase. https://github.com/elmerjacobo97/forge
 - **Eskala Book**: Personal technical handbook built with Astro, Tailwind CSS, Pagefind, Shiki, and Mermaid, with auto-distilled Agent Skills and `/rules/*.md` endpoints. https://book.eskala.dev/
 - **Eskala Spec**: Open-source Agent Skills for spec-driven development (plan, design, TDD implementation, QA, UI review, audit) across Claude Code, Cursor, Codex, Antigravity, and OpenCode. https://github.com/elmerjacobo97/eskala-spec
-- **Architecture Skills**: Open-source architecture rules for Next.js, React, Nuxt, and Flutter. https://github.com/elmerjacobo97/tech-architecture-skills
+- **Eskala Arch**: Open-source architecture rules for Next.js, React, Nuxt, and Flutter. https://github.com/elmerjacobo97/eskala-arch
 
 ## Interactive Cheatsheets & PDF Resources
 
