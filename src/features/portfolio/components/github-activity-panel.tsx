@@ -1,13 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
 import { SegmentedTabs } from "@/shared/components/ui/segmented-tabs";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import { MOTION_EASE } from "@/shared/lib/motion";
+import { useReducedMotion } from "@/shared/lib/use-reduced-motion";
 import type { GithubActivityData } from "../services/github";
 import { GithubContributionChart } from "./github-contribution-chart";
 import { GithubLanguagesBar } from "./github-languages-bar";

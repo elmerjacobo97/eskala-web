@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { animate, useInView, useReducedMotion } from "framer-motion";
+import { animate, useInView } from "framer-motion";
 
 import { MOTION_EASE, SCROLL_DELAY, SCROLL_DURATION } from "@/shared/lib/motion";
+import { useReducedMotion } from "@/shared/lib/use-reduced-motion";
 
 /**
  * Counts up to the leading integer in `value` once, the first time it enters

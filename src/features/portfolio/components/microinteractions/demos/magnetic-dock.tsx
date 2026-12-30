@@ -13,13 +13,13 @@ import {
 	AnimatePresence,
 	m,
 	useMotionValue,
-	useReducedMotion,
 	useSpring,
 	useTransform,
 	type MotionValue,
 } from "framer-motion";
 
 import { cn } from "@/shared/lib/cn";
+import { useReducedMotion } from "@/shared/lib/use-reduced-motion";
 
 const ICONS: readonly LucideIcon[] = [Home, Folder, Sparkles, BookOpen, Mail];
 

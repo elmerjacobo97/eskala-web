@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, Loader2, Send } from "lucide-react";
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 
 import { cn } from "@/shared/lib/cn";
 import { MOTION_EASE } from "@/shared/lib/motion";
+import { useReducedMotion } from "@/shared/lib/use-reduced-motion";
 
 type Status = "idle" | "loading" | "success";
 

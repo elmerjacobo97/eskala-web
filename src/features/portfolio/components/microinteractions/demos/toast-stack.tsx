@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Bell, Check, X } from "lucide-react";
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
+
+import { useReducedMotion } from "@/shared/lib/use-reduced-motion";
 
 type ToastItem = {
 	id: number;

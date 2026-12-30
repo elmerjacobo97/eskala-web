@@ -5,10 +5,11 @@ import {
 	m,
 	useMotionTemplate,
 	useMotionValue,
-	useReducedMotion,
 	useSpring,
 	useTransform,
 } from "framer-motion";
+
+import { useReducedMotion } from "@/shared/lib/use-reduced-motion";
 
 const TILT_SPRING = { stiffness: 240, damping: 22, mass: 0.6 } as const;
 

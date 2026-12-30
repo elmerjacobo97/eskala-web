@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { m, useReducedMotion } from "framer-motion";
+import { m } from "framer-motion";
 
 import {
 	HERO_TRANSITION,
@@ -39,7 +39,9 @@ export function useIsPhone() {
  * - Scroll variant triggers once at 15% visibility (0% when `tall`), 1s + 0.1s delay.
  * - Optional `stepIndex` adds 0.1s progression stagger on tablet/desktop only
  *   (strictly for 2-4 sibling visuals/cards communicating steps or progression).
- * - Under prefers-reduced-motion: content renders immediately with no movement.
+ * - Under prefers-reduced-motion: the `[data-reveal]` rule in `globals.css` shows
+ *   the content immediately. Branching here instead would break hydration, because
+ *   the server cannot know the preference.
  */
 export function Reveal({
 	children,
@@ -56,15 +58,10 @@ export function Reveal({
 	tall?: boolean;
 	as?: "div" | "header" | "article" | "li" | "figure";
 }) {
-	const reduced = useReducedMotion();
 	const isPhone = useIsPhone();
 	const travel = isPhone ? 8 : 12;
 	const staggerOffset = isPhone ? 0 : stepIndex * STAGGER_STEP;
 	const Tag = m[as];
-
-	if (reduced) {
-		return <Tag className={className}>{children}</Tag>;
-	}
 
 	if (variant === "hero") {
 		return (
@@ -107,12 +104,6 @@ export function MediaReveal({
 	className?: string;
 	tall?: boolean;
 }) {
-	const reduced = useReducedMotion();
-
-	if (reduced) {
-		return <div className={className}>{children}</div>;
-	}
-
 	return (
 		<m.div
 			data-reveal=""

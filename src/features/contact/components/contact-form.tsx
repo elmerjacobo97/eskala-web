@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { Check, Loader2, Send } from "lucide-react";
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { toast } from "sonner";
 
 import { submitContact } from "../actions/contact";
@@ -16,6 +16,7 @@ import { site } from "@/shared/lib/site";
 import { Button } from "@/shared/components/ui/button";
 import { Field } from "@/shared/components/ui/field";
 import { TurnstileWidget } from "@/shared/components/ui/turnstile-widget";
+import { useReducedMotion } from "@/shared/lib/use-reduced-motion";
 
 export function ContactForm({
 	dict,

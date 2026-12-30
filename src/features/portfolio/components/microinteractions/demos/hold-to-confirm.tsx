@@ -2,10 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Check, Trash2 } from "lucide-react";
-import { m, useReducedMotion } from "framer-motion";
+import { m } from "framer-motion";
 
 import { cn } from "@/shared/lib/cn";
 import { MOTION_EASE } from "@/shared/lib/motion";
+import { useReducedMotion } from "@/shared/lib/use-reduced-motion";
 
 const HOLD_DURATION_MS = 1000;
 const RESET_DELAY_MS = 1600;

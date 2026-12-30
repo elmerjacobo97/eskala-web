@@ -605,6 +605,12 @@ html.light .post-body aside :not(pre) > code {
     scroll-behavior: auto !important;
   }
 
+  /* Overrides the inline entrance styles rendered by `Reveal` and `MediaReveal`. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   .marquee-fade {
     -webkit-mask-image: none;
     mask-image: none;

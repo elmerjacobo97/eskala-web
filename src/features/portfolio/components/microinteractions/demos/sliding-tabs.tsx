@@ -1,10 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { m, useReducedMotion } from "framer-motion";
+import { m } from "framer-motion";
 
 import { cn } from "@/shared/lib/cn";
 import { MOTION_EASE } from "@/shared/lib/motion";
+import { useReducedMotion } from "@/shared/lib/use-reduced-motion";
 
 export type SlidingTabItem = {
 	id: string;

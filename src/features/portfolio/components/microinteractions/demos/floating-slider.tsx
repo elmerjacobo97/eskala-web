@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { m, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { m, useMotionValue, useSpring } from "framer-motion";
 
 import { cn } from "@/shared/lib/cn";
+import { useReducedMotion } from "@/shared/lib/use-reduced-motion";
 
 const MIN = 500;
 const MAX = 5000;

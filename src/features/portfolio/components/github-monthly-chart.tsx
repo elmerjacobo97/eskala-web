@@ -1,12 +1,13 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
-import { m, useReducedMotion } from "framer-motion";
+import { m } from "framer-motion";
 
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import { cn } from "@/shared/lib/cn";
 import { MOTION_EASE } from "@/shared/lib/motion";
+import { useReducedMotion } from "@/shared/lib/use-reduced-motion";
 import type { MonthlyContribution } from "../services/github";
 
 const SVG_WIDTH = 720;

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowDown } from "lucide-react";
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 
 import { Reveal } from "@/shared/components/motion/reveal";
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
@@ -14,6 +14,7 @@ import { cn } from "@/shared/lib/cn";
 import { MOTION_EASE } from "@/shared/lib/motion";
 import { site } from "@/shared/lib/site";
 import { whatsappUrl } from "@/shared/lib/whatsapp";
+import { useReducedMotion } from "@/shared/lib/use-reduced-motion";
 
 const STEP_SPRING = {
 	type: "spring",

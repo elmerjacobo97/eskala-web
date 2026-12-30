@@ -5,9 +5,10 @@ import {
 	m,
 	useMotionTemplate,
 	useMotionValue,
-	useReducedMotion,
 	useSpring,
 } from "framer-motion";
+
+import { useReducedMotion } from "@/shared/lib/use-reduced-motion";
 
 const SPOT_SPRING = { stiffness: 260, damping: 28, mass: 0.5 } as const;
 

@@ -5,12 +5,12 @@ import {
 	AnimatePresence,
 	m,
 	useMotionValue,
-	useReducedMotion,
 	useSpring,
 } from "framer-motion";
 
 import { cn } from "@/shared/lib/cn";
 import { MOTION_EASE } from "@/shared/lib/motion";
+import { useReducedMotion } from "@/shared/lib/use-reduced-motion";
 
 const PREVIEW_SPRING = { stiffness: 280, damping: 26, mass: 0.5 } as const;
 

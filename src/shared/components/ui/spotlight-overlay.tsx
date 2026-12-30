@@ -5,9 +5,10 @@ import {
 	m,
 	useMotionTemplate,
 	useMotionValue,
-	useReducedMotion,
 	useSpring,
 } from "framer-motion";
+
+import { useReducedMotion } from "@/shared/lib/use-reduced-motion";
 
 const SPOTLIGHT_SPRING = { stiffness: 240, damping: 28, mass: 0.5 } as const;
 
@@ -67,8 +68,6 @@ export function SpotlightOverlay({
 			parent.removeEventListener("pointerleave", handlePointerLeave);
 		};
 	}, [mouseX, mouseY, prefersReduced]);
-
-	if (prefersReduced) return null;
 
 	return (
 		<m.div

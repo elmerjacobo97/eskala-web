@@ -6,11 +6,11 @@ import {
 	animate,
 	m,
 	useMotionValue,
-	useReducedMotion,
 	useTransform,
 } from "framer-motion";
 
 import { cn } from "@/shared/lib/cn";
+import { useReducedMotion } from "@/shared/lib/use-reduced-motion";
 
 const HANDLE_SIZE = 40;
 const PADDING = 4;

@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { m, useReducedMotion } from "framer-motion";
+import { m } from "framer-motion";
 
 import { cn } from "@/shared/lib/cn";
+import { useReducedMotion } from "@/shared/lib/use-reduced-motion";
 
 const TAB_SPRING = {
 	type: "spring",

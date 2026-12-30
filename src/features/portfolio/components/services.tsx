@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { m, useReducedMotion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowDown, ArrowRight, ChevronDown } from "lucide-react";
 
 import { services } from "../data/services";
@@ -15,6 +15,7 @@ import { Reveal } from "@/shared/components/motion/reveal";
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
 import { SectionHeader } from "@/shared/components/ui/section-header";
 import { SpotlightOverlay } from "@/shared/components/ui/spotlight-overlay";
+import { useReducedMotion } from "@/shared/lib/use-reduced-motion";
 import { ServiceTimeline } from "./service-timeline";
 
 const SERVICE_SPRING = {
