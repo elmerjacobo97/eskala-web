@@ -35,6 +35,7 @@ const en = {
     lineOne: "Elmer",
     lineTwo: "Jacobo",
     role: "Full-stack developer",
+    brand: "Creator of Eskala",
     statement: "I build landing pages, websites, mobile apps, and custom software for businesses.",
     supporting:
       "I work with you from idea to launch: design, development, payments, and a foundation your team can maintain. Freelance, remote from Peru.",

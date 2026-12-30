@@ -93,7 +93,9 @@ export function Hero({
 					variant="hero"
 					className="hero-meta order-2 col-span-12 mt-10 lg:order-none lg:col-span-3 lg:col-start-10 lg:row-start-1 lg:mt-0 lg:self-end lg:text-right"
 				>
-					<p className="u-label text-accent mb-4">{dict.role}</p>
+					<p className="u-label text-accent mb-4">{dict.role}
+						<span className="block">{dict.brand}</span>
+					</p>
 					<ul className="u-meta text-text-dim space-y-1.5">
 						{dict.meta.map((item) => (
 							<li key={item}>{item}</li>

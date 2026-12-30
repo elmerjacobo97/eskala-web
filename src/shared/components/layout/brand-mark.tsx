@@ -16,8 +16,12 @@ export function BrandMark() {
             x={rect.x}
             y={rect.y}
             width={rect.width}
-            height={1}
-            className="fill-accent transition-colors duration-300 group-hover:fill-text group-focus-visible:fill-text"
+            height={rect.height}
+            className={`transition-colors duration-300 ${
+              rect.isTopStep
+                ? "fill-accent group-hover:fill-text group-focus-visible:fill-text"
+                : "fill-text group-hover:fill-accent group-focus-visible:fill-accent"
+            }`}
           />
         ))}
       </svg>

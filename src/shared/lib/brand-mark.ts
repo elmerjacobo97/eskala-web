@@ -1,37 +1,9 @@
-/** Heavy pixel E + J monogram, one source of truth for the nav, OG cards and favicon. */
-const letterE = [
-  "1111111",
-  "1111111",
-  "1100000",
-  "1111100",
-  "1111100",
-  "1100000",
-  "1100000",
-  "1111111",
-  "1111111",
-];
+/** Eskala "Peldaños" mark, one source of truth for the nav and OG cards. */
+export const brandMarkViewBox = "0 0 8 8";
 
-const letterJ = [
-  "0011111",
-  "0011111",
-  "0000110",
-  "0000110",
-  "0000110",
-  "0000110",
-  "1000110",
-  "1111110",
-  "0111100",
-];
-
-const monogramRows = letterE.map((row, index) => `${row}0${letterJ[index]}`);
-
-export const brandMarkViewBox = "0 0 15 9";
-
-/** Horizontal runs of filled pixels, merged so the SVG stays small. */
-export const brandMarkRects = monogramRows.flatMap((row, y) =>
-  [...row.matchAll(/1+/g)].map((run) => ({
-    x: run.index,
-    y,
-    width: run[0].length,
-  })),
-);
+/** Three offset steps; the top one is the step still being climbed. */
+export const brandMarkRects = [
+  { x: 2, y: 0, width: 6, height: 2, isTopStep: true },
+  { x: 1, y: 3, width: 6, height: 2, isTopStep: false },
+  { x: 0, y: 6, width: 6, height: 2, isTopStep: false },
+] as const;

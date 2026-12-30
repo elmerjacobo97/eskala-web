@@ -43,10 +43,10 @@ Aim for 2 pages, two columns each. Start from this skeleton; `opencode-cheatshee
 
 ```html
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><title>NAME: guía de comandos · elmerjacobo.dev</title><link rel="stylesheet" href="cheatsheet.css"></head>
+<html lang="es"><head><meta charset="utf-8"><title>NAME: guía de comandos · Eskala</title><link rel="stylesheet" href="cheatsheet.css"></head>
 <body>
 <div class="page">
-  <header class="hero"><div class="top"><span>[ Referencia rápida · VERSION · Español ]</span><span>elmerjacobo.dev</span></div><h1>NAME</h1><p>One line on what is inside.</p></header>
+  <header class="hero"><div class="top"><span>[ Referencia rápida · VERSION · Español ]</span><span>Eskala</span></div><h1>NAME</h1><p>One line on what is inside.</p></header>
   <div class="cols">
     <div class="col">
       <section><h2><i>01</i>Section</h2>
@@ -58,10 +58,10 @@ Aim for 2 pages, two columns each. Start from this skeleton; `opencode-cheatshee
       <div class="tip"><small>Tip</small><b>Title</b><p>Text.</p></div>
     </div>
   </div>
-  <footer><span>NAME · Cheatsheet</span><span><a href="https://elmerjacobo.dev">elmerjacobo.dev</a> · 1 / 2</span></footer>
+  <footer><span>NAME · Cheatsheet</span><span><a href="https://eskala.dev">eskala.dev</a> · por Elmer Jacobo · 1 / 2</span></footer>
 </div>
 <div class="page">
-  <div class="strip"><span>[ NAME ]</span><span>elmerjacobo.dev</span></div>
+  <div class="strip"><span>[ NAME ]</span><span>Eskala</span></div>
   <div class="cols">...</div>
   <footer>...</footer>
 </div>
@@ -82,7 +82,7 @@ Aim for 2 pages, two columns each. Start from this skeleton; `opencode-cheatshee
 | `.hero .facts` | Optional bordered chips under the hero text |
 | `body.roomy` | Larger scale for a shorter guide that would leave the page empty |
 
-The style comes from `DESIGN.md`: Sora and Geist Mono, ink, chalk and bone, square corners, hairline rules. Add a class to `cheatsheet.css` only when no component fits, and re-render the other resources afterwards because they share it.
+The style comes from `DESIGN.md`: Sora and Geist Mono, the Cobalto palette (ink, chalk, cobalt), square corners, hairline rules. The header carries the Eskala mark (drawn by `cheatsheet.css`) and the name; the footer carries `eskala.dev · por Elmer Jacobo`. Add a class to `cheatsheet.css` only when no component fits, and re-render the other resources afterwards because they share it.
 
 ## Render and check
 

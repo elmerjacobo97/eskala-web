@@ -4,7 +4,7 @@
 @font-face { font-family: "Geist Mono"; src: url("fonts/geist-mono-symbols.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+2000-23FF; }
 @page { size: A4; margin: 0; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-:root { --ink: #0a0a09; --paper: #fbfaf6; --rule: #d5d1c5; --muted: #6e6b61; --bone: #e8dcc0; --tint: #efeadd; --chalk: #f3f0e8; }
+:root { --ink: #080b14; --paper: #fbfcff; --rule: #cbd5ec; --muted: #4d5875; --accent: #6b8aff; --accent-ink: #2f4be0; --tint: #e6ecfa; --chalk: #eaf0ff; --soft: #b4bfdb; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body { text-rendering: geometricPrecision; font-family: "Sora", sans-serif; color: var(--ink); background: var(--paper); font-size: 7.7pt; line-height: 1.32; }
 .page { width: 210mm; height: 297mm; overflow: hidden; display: flex; flex-direction: column; break-after: page; }
@@ -12,17 +12,17 @@ body { text-rendering: geometricPrecision; font-family: "Sora", sans-serif; colo
 
 .hero { background: var(--ink); color: var(--chalk); padding: 8mm 12mm 6mm; }
 .hero .top, .strip, footer { display: flex; justify-content: space-between; align-items: center; font-family: "Geist Mono", monospace; font-size: 7pt; letter-spacing: 0.18em; text-transform: uppercase; }
-.hero .top span:first-child { color: var(--bone); }
+.hero .top span:first-child { color: var(--accent); }
 .hero h1 { margin-top: 5mm; font-size: 34pt; font-weight: 800; line-height: 0.9; letter-spacing: -0.02em; text-transform: uppercase; }
-.hero p { margin-top: 2.5mm; font-size: 9pt; color: #c8c5bc; }
+.hero p { margin-top: 2.5mm; font-size: 9pt; color: var(--soft); }
 .strip { background: var(--ink); color: var(--chalk); padding: 4mm 12mm; }
-.strip span:first-child { color: var(--bone); }
+.strip span:first-child { color: var(--accent); }
 
 .cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; padding: 5mm 12mm 0; }
 .col { display: flex; flex-direction: column; gap: 4.2mm; min-height: 0; }
 
 h2 { display: flex; align-items: baseline; gap: 3mm; border-top: 1.6pt solid var(--ink); padding: 1.6mm 0 0.8mm; font-size: 9.6pt; font-weight: 800; letter-spacing: -0.005em; text-transform: uppercase; }
-h2 i { font-family: "Geist Mono", monospace; font-style: normal; font-weight: 500; font-size: 8pt; color: var(--muted); }
+h2 i { font-family: "Geist Mono", monospace; font-style: normal; font-weight: 500; font-size: 8pt; color: var(--accent-ink); }
 h3 { margin: 1.8mm 0 0.3mm; font-family: "Geist Mono", monospace; font-size: 6.8pt; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
 
 .row { display: grid; grid-template-columns: 28mm 1fr; gap: 2.4mm; align-items: baseline; padding: 0.8mm 0; border-bottom: 0.5pt solid var(--rule); }
@@ -35,10 +35,10 @@ code { font-size: 0.94em; font-weight: 500; background: var(--tint); padding: 0 
 
 .col > section + .tip { margin-top: auto; }
 .tip { background: var(--ink); color: var(--chalk); padding: 3mm 3.4mm; }
-.tip small { display: block; font-family: "Geist Mono", monospace; font-size: 6.8pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bone); }
+.tip small { display: block; font-family: "Geist Mono", monospace; font-size: 6.8pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
 .tip b { display: block; margin: 1.4mm 0 1mm; font-size: 8.6pt; }
-.tip p { color: #c8c5bc; }
-.tip code { background: #282825; color: var(--bone); }
+.tip p { color: var(--soft); }
+.tip code { background: #1c2440; color: var(--accent); }
 
 .step { display: grid; grid-template-columns: 11mm 1fr; gap: 3mm; padding: 1.6mm 0; border-bottom: 0.5pt solid var(--rule); }
 .step > i { font-style: normal; font-size: 20pt; font-weight: 800; line-height: 1; color: transparent; -webkit-text-stroke: 0.8pt var(--ink); }
@@ -61,8 +61,11 @@ body.roomy { font-size: 8.2pt; }
 
 /* Code sample block. */
 pre { background: var(--ink); color: var(--chalk); padding: 3mm 3.4mm; margin: 1.2mm 0; font-family: "Geist Mono", monospace; font-size: 6.9pt; line-height: 1.5; white-space: pre; }
-pre i { font-style: normal; color: var(--bone); }
+pre i { font-style: normal; color: var(--accent); }
 .hero .facts { margin-top: 3mm; display: flex; gap: 2mm; font-family: "Geist Mono", monospace; font-size: 6.8pt; letter-spacing: 0.1em; text-transform: uppercase; }
-.hero .facts span { border: 0.6pt solid #3e3e39; padding: 1mm 2mm; }
+.hero .facts span { border: 0.6pt solid #3a4566; padding: 1mm 2mm; }
 .group { padding: 0.8mm 0; border-bottom: 0.5pt solid var(--rule); }
 .group h3 { margin: 0 0 0.8mm; }
+
+/* Eskala "Peldaños" mark ahead of the site address in the header of every page. */
+.hero .top > span:last-child::before, .strip > span:last-child::before { content: ""; display: inline-block; width: 3.6mm; height: 3.6mm; margin: -1mm 2mm -1mm 0; vertical-align: -0.6mm; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%236b8aff' d='M2 0h6v2H2z'/%3E%3Cpath fill='%23eaf0ff' d='M1 3h6v2H1zM0 6h6v2H0z'/%3E%3C/svg%3E") left center / contain no-repeat; }

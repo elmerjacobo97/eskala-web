@@ -1,27 +1,27 @@
 ---
-version: 2.8.0
+version: 3.0.0
 name: Elmer Jacobo Portfolio Design System
-description: Dark-default editorial/technical visual system with restrained concentric radii, Geist Pixel typography, warm obsidian + bone palette, and Framer Motion reveals.
+description: Dark-default editorial/technical visual system with restrained concentric radii, Geist Pixel typography, navy + cobalt palette, and Framer Motion reveals.
 colors:
-  primary: "#E8DCC0"
+  primary: "#6B8AFF"
   accent: "{colors.primary}"
-  accent-fill: "{colors.bone-500}"
-  bone-300: "#F6F0E0"
-  bone-400: "#EFE6D0"
-  bone-500: "{colors.primary}"
-  bone-600: "#CDBF9E"
-  bone-700: "#A39678"
-  bone-800: "#3D372A"
-  ink-950: "#0A0A09"
-  ink-900: "#0F0F0E"
-  ink-850: "#141413"
-  ink-800: "#1A1A18"
-  ink-700: "#282825"
-  ink-600: "#3E3E39"
-  chalk-50: "#F3F0E8"
-  chalk-200: "#C8C5BC"
-  chalk-400: "#8C897F"
-  chalk-600: "#57554E"
+  accent-fill: "{colors.cobalt-500}"
+  cobalt-300: "#C7D3FF"
+  cobalt-400: "#98ADFF"
+  cobalt-500: "{colors.primary}"
+  cobalt-600: "#4F6CF0"
+  cobalt-700: "#2F4BE0"
+  cobalt-800: "#1C2A6B"
+  ink-950: "#080B14"
+  ink-900: "#0B0F1A"
+  ink-850: "#0F1422"
+  ink-800: "#151B2C"
+  ink-700: "#252E47"
+  ink-600: "#3A4566"
+  chalk-50: "#EAF0FF"
+  chalk-200: "#B4BFDB"
+  chalk-400: "#7F8BAA"
+  chalk-600: "#4D5875"
   canvas: "{colors.ink-950}"
   surface-inset: "{colors.ink-900}"
   surface: "{colors.ink-850}"
@@ -36,19 +36,19 @@ colors:
   on-accent: "{colors.ink-950}"
   scrim: "{colors.ink-950}"
   alert-500: "#FF4A1C"
-  canvas-light: "#F3F0E8"
-  surface-inset-light: "#E8E4DA"
-  surface-light: "#DFDBD0"
+  canvas-light: "#F4F7FF"
+  surface-inset-light: "#ECF1FD"
+  surface-light: "#E6ECFA"
   surface-raised-light: "#FFFFFF"
-  rule-light: "#D5D1C5"
-  rule-strong-light: "#999589"
-  outline-light: "#6E6B61"
-  text-light: "#0A0A09"
-  text-secondary-light: "#26251F"
-  text-muted-light: "#57554E"
-  accent-light: "#0A0A09"
-  accent-fill-light: "#0A0A09"
-  on-accent-light: "#F3F0E8"
+  rule-light: "#CBD5EC"
+  rule-strong-light: "#8E9BC0"
+  outline-light: "#6A7699"
+  text-light: "#080B14"
+  text-secondary-light: "#2A3350"
+  text-muted-light: "#4D5875"
+  accent-light: "#2F4BE0"
+  accent-fill-light: "#2F4BE0"
+  on-accent-light: "#F4F7FF"
 rounded:
   md: 6px
   lg: 8px
@@ -59,11 +59,11 @@ rounded:
 
 ## Overview
 
-The Elmer Jacobo portfolio uses a **dark-default modern editorial/technical system**: an obsidian canvas (`#0A0A09`), subtle tonal surface elevation (`#0F0F0E`, `#141413`, `#1A1A18`), warm chalk typography (`#F3F0E8`), and a single bone signal (`#E8DCC0`) that matches all downloadable PDF cheatsheets. An explicit light theme (`html.light`) preserves the same semantic structure, typography, and geometry.
+The Elmer Jacobo portfolio is the personal home of the **Eskala** brand and uses its "Cobalto" palette in a **dark-default modern editorial/technical system**: a navy canvas (`#080B14`), tonal surface elevation (`#0B0F1A`, `#0F1422`, `#151B2C`), cool off-white typography (`#EAF0FF`), and a single cobalt signal (`#6B8AFF`). An explicit light theme (`html.light`) preserves the same semantic structure, typography, and geometry, with `#2F4BE0` as its accent. Downloadable PDF cheatsheets use the same palette and carry the Eskala mark.
 
 ## Color System
 
-- **Preserved palette:** `#0A0A09` canvas, `#0F0F0E` inset cards/panels, `#141413` nested surfaces & media wells, `#1A1A18` active/raised highlights, `#282825` hairline borders, `#3E3E39` interactive outlines, `#F3F0E8` primary text, `#C8C5BC` secondary copy, `#8C897F` metadata, `#E8DCC0` single bone accent, and `#FF4A1C` form-error alert only.
+- **Palette:** `#080B14` canvas, `#0B0F1A` inset cards/panels, `#0F1422` nested surfaces & media wells, `#151B2C` active/raised highlights, `#252E47` hairline borders, `#3A4566` interactive outlines, `#EAF0FF` primary text, `#B4BFDB` secondary copy, `#7F8BAA` metadata, `#6B8AFF` single accent, and `#FF4A1C` form-error alert only.
 - **Clean canvas:** No full-page background column lines (`GridOverlay` removed) or checkered grid textures (`plate-bed` removed). A single subtle top ambient radial wash (`hero-ambient`) softly grounds the Hero section.
 
 ## Concentric Radius Hierarchy
@@ -110,5 +110,5 @@ Two companion Geist typefaces loaded on `<html>` (`src/app/[locale]/layout.tsx` 
 
 ## Icons & Motion
 
-- **Icons:** Lucide React with rounded default strokes (`strokeWidth={1.75}`), harmonized with the rounded surfaces. Custom EJ SVG brand mark remains separate.
+- **Icons:** Lucide React with rounded default strokes (`strokeWidth={1.75}`), harmonized with the rounded surfaces. The Eskala "Peldaños" mark (`src/shared/lib/brand-mark.ts`) remains separate.
 - **Motion:** Framer Motion (`LazyMotion` + `domAnimation` + `MotionConfig reducedMotion="user"`), native scrolling, `cubic-bezier(0.22, 1, 0.36, 1)` curve, non-overlapping `<Reveal>` and `<MediaReveal>` entrances, and `useModalDialog` scroll locking.

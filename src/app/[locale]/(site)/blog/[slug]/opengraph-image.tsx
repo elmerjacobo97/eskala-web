@@ -63,10 +63,10 @@ export default async function OpengraphImage({
 					display: "flex",
 					flexDirection: "column",
 					justifyContent: "space-between",
-					backgroundColor: "#0A0A09",
+					backgroundColor: "#080B14",
 					backgroundImage:
-						"radial-gradient(circle at 50% -15%, rgba(232, 220, 192, 0.14), rgba(10, 10, 9, 0) 65%)",
-					color: "#F3F0E8",
+						"radial-gradient(circle at 50% -15%, rgba(107, 138, 255, 0.14), rgba(8, 11, 20, 0) 65%)",
+					color: "#EAF0FF",
 					padding: 72,
 					fontFamily: "sans-serif",
 				}}
@@ -81,14 +81,14 @@ export default async function OpengraphImage({
 					<div style={{ display: "flex", alignItems: "center", gap: 20 }}>
 						<OgLogo />
 						<span
-							style={{ fontSize: 22, letterSpacing: 4, color: "#8C897F" }}
+							style={{ fontSize: 22, letterSpacing: 4, color: "#7F8BAA" }}
 						>
 							{site.shortName.toUpperCase()} / {dict.blog.title.toUpperCase()}
 						</span>
 					</div>
 					{metaParts.length > 0 ? (
 						<span
-							style={{ fontSize: 20, letterSpacing: 3, color: "#E8DCC0" }}
+							style={{ fontSize: 20, letterSpacing: 3, color: "#6B8AFF" }}
 						>
 							{metaParts.join("  ·  ")}
 						</span>
@@ -102,7 +102,7 @@ export default async function OpengraphImage({
 							fontWeight: 800,
 							lineHeight: 1.04,
 							letterSpacing: -2,
-							color: "#F3F0E8",
+							color: "#EAF0FF",
 						}}
 					>
 						{title}
@@ -110,8 +110,8 @@ export default async function OpengraphImage({
 				</div>
 
 				<div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-					<div style={{ display: "flex", height: 2, background: "#E8DCC0" }} />
-					<div style={{ display: "flex", fontSize: 26, color: "#C8C5BC" }}>
+					<div style={{ display: "flex", height: 2, background: "#6B8AFF" }} />
+					<div style={{ display: "flex", fontSize: 26, color: "#B4BFDB" }}>
 						{description}
 					</div>
 				</div>

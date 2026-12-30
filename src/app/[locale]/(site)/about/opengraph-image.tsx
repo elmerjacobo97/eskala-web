@@ -29,7 +29,7 @@ export default async function OpengraphImage({
       ? `${dict.story.lead.slice(0, 110).trimEnd()}…`
       : dict.story.lead
 
-  // Same card language as the home OG image: system grotesque, bone on near-black.
+  // Same card language as the home OG image: system grotesque, cobalt on near-black.
   return new ImageResponse(
     (
       <div
@@ -39,10 +39,10 @@ export default async function OpengraphImage({
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#0A0A09',
+          backgroundColor: '#080B14',
           backgroundImage:
-            'radial-gradient(circle at 50% -15%, rgba(232, 220, 192, 0.14), rgba(10, 10, 9, 0) 65%)',
-          color: '#F3F0E8',
+            'radial-gradient(circle at 50% -15%, rgba(107, 138, 255, 0.14), rgba(8, 11, 20, 0) 65%)',
+          color: '#EAF0FF',
           padding: 72,
           fontFamily: 'sans-serif',
         }}
@@ -50,11 +50,11 @@ export default async function OpengraphImage({
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
             <OgLogo />
-            <span style={{ fontSize: 24, letterSpacing: 4, color: '#8C897F' }}>
+            <span style={{ fontSize: 24, letterSpacing: 4, color: '#7F8BAA' }}>
               {site.shortName.toUpperCase()}
             </span>
           </div>
-          <span style={{ fontSize: 24, letterSpacing: 4, color: '#E8DCC0' }}>
+          <span style={{ fontSize: 24, letterSpacing: 4, color: '#6B8AFF' }}>
             {site.city.toUpperCase()}, {site.country}
           </span>
         </div>
@@ -63,14 +63,14 @@ export default async function OpengraphImage({
           <div style={{ fontSize: 132, fontWeight: 800, lineHeight: 0.9, letterSpacing: -4 }}>
             {dict.story.title.toUpperCase()}
           </div>
-          <div style={{ fontSize: 40, fontWeight: 800, letterSpacing: 2, marginTop: 16, color: '#C8C5BC' }}>
+          <div style={{ fontSize: 40, fontWeight: 800, letterSpacing: 2, marginTop: 16, color: '#B4BFDB' }}>
             {dict.hero.role.toUpperCase()}
           </div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-          <div style={{ display: 'flex', height: 2, background: '#E8DCC0' }} />
-          <div style={{ display: 'flex', fontSize: 28, color: '#C8C5BC' }}>{lead}</div>
+          <div style={{ display: 'flex', height: 2, background: '#6B8AFF' }} />
+          <div style={{ display: 'flex', fontSize: 28, color: '#B4BFDB' }}>{lead}</div>
         </div>
       </div>
     ),
