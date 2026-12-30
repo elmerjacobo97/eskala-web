@@ -125,7 +125,13 @@ export function CaseStudyDialog({
 				</Button>
 			</div>
 
-			<div className="min-h-0 flex-1 overflow-y-auto px-6 py-8 sm:px-10 sm:py-10">
+			{/* Focusable so the keyboard can scroll it in every browser. */}
+			<div
+				role="region"
+				aria-labelledby="case-study-dialog-title"
+				tabIndex={0}
+				className="min-h-0 flex-1 overflow-y-auto px-6 py-8 sm:px-10 sm:py-10"
+			>
 				<p className="u-label text-text">{t(project.role, locale)}</p>
 				<h2 id="case-study-dialog-title" className="text-h1 u-wide mt-3">
 					{t(project.title, locale)}

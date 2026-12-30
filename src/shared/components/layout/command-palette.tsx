@@ -20,6 +20,7 @@ import { toast } from "sonner";
 
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionary";
+import { focusNavigationTarget } from "@/shared/lib/focus";
 import { prefersReducedMotion } from "@/shared/lib/motion";
 import { site } from "@/shared/lib/site";
 import { normalizeText } from "@/shared/lib/text";
@@ -241,6 +242,7 @@ export function CommandPalette({
 				);
 				if (target) {
 					target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+					focusNavigationTarget(target);
 				} else {
 					window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
 				}
@@ -350,7 +352,8 @@ export function CommandPalette({
 					ref={inputRef}
 					type="text"
 					role="combobox"
-					aria-expanded={true}
+					aria-label={dict.placeholder}
+					aria-expanded={filtered.length > 0}
 					aria-controls={listboxId}
 					aria-activedescendant={activeOptionId}
 					aria-autocomplete="list"
@@ -373,78 +376,86 @@ export function CommandPalette({
 				</Button>
 			</div>
 
+			<div role="status">
+				{filtered.length === 0 ? (
+					<p className="text-body text-text-dim px-5 py-10 text-center">
+						{dict.empty}
+					</p>
+				) : null}
+			</div>
+
+			{/* Focus stays in the input: options are reached with the arrow keys. */}
 			<div
 				ref={listRef}
 				id={listboxId}
 				role="listbox"
 				aria-label={dict.label}
+				tabIndex={-1}
+				hidden={filtered.length === 0}
 				className="min-h-0 flex-1 overflow-y-auto py-2"
 			>
-				{grouped.length === 0 ? (
-					<p className="text-body text-text-dim px-5 py-10 text-center">
-						{dict.empty}
-					</p>
-				) : (
-					grouped.map(({ group, entries }) => (
-						<div key={group} className="py-2">
-							<p className="u-label text-text-dim px-5 pb-2">
-								{dict.groups[group]}
-							</p>
-							<ul>
-								{entries.map(({ item, flatIndex }) => {
-									const isActive = flatIndex === clampedActiveIndex;
-									return (
-										<li
-											key={item.id}
-											id={`${listboxId}-opt-${flatIndex}`}
-											role="option"
-											aria-selected={isActive}
-											data-palette-index={flatIndex}
+				{grouped.map(({ group, entries }) => (
+					<div
+						key={group}
+						role="group"
+						aria-labelledby={`${listboxId}-${group}`}
+						className="py-2"
+					>
+						<p
+							id={`${listboxId}-${group}`}
+							role="presentation"
+							className="u-label text-text-dim px-5 pb-2"
+						>
+							{dict.groups[group]}
+						</p>
+						{entries.map(({ item, flatIndex }) => {
+							const isActive = flatIndex === clampedActiveIndex;
+							return (
+								<div
+									key={item.id}
+									id={`${listboxId}-opt-${flatIndex}`}
+									role="option"
+									aria-selected={isActive}
+									data-palette-index={flatIndex}
+									onMouseEnter={() => setActiveIndex(flatIndex)}
+									onClick={() => void execute(item)}
+									className={`mx-2 flex cursor-pointer items-center justify-between gap-4 rounded-xl px-4 py-2.5 text-left transition-colors duration-150 ${
+										isActive
+											? "bg-surface-raised text-text"
+											: "text-text-secondary hover:bg-surface-inset"
+									}`}
+								>
+									<span className="flex min-w-0 items-center gap-3">
+										<span
+											className={
+												isActive ? "text-accent shrink-0" : "text-text-dim shrink-0"
+											}
 										>
-											<button
-												type="button"
-												onMouseEnter={() => setActiveIndex(flatIndex)}
-												onClick={() => void execute(item)}
-												className={`mx-2 flex w-[calc(100%-1rem)] items-center justify-between gap-4 rounded-xl px-4 py-2.5 text-left transition-colors duration-150 ${
-													isActive
-														? "bg-surface-raised text-text"
-														: "text-text-secondary hover:bg-surface-inset"
-												}`}
-											>
-												<span className="flex min-w-0 items-center gap-3">
-													<span
-														className={
-															isActive ? "text-accent shrink-0" : "text-text-dim shrink-0"
-														}
-													>
-														<ItemIcon item={item} />
-													</span>
-													<span className="min-w-0">
-														<span className="text-body block truncate">
-															{item.title}
-														</span>
-														{item.subtitle ? (
-															<span className="u-label text-text-dim mt-0.5 block truncate">
-																{item.subtitle}
-															</span>
-														) : null}
-													</span>
+											<ItemIcon item={item} />
+										</span>
+										<span className="min-w-0">
+											<span className="text-body block truncate">
+												{item.title}
+											</span>
+											{item.subtitle ? (
+												<span className="u-label text-text-dim mt-0.5 block truncate">
+													{item.subtitle}
 												</span>
-												{item.external ? (
-													<ArrowUpRight
-														{...ICON_PROPS}
-														size={14}
-														className="text-text-dim shrink-0"
-													/>
-												) : null}
-											</button>
-										</li>
-									);
-								})}
-							</ul>
-						</div>
-					))
-				)}
+											) : null}
+										</span>
+									</span>
+									{item.external ? (
+										<ArrowUpRight
+											{...ICON_PROPS}
+											size={14}
+											className="text-text-dim shrink-0"
+										/>
+									) : null}
+								</div>
+							);
+						})}
+					</div>
+				))}
 			</div>
 
 			<div className="border-rule bg-surface-inset u-label text-text-dim hidden flex-wrap items-center justify-between gap-4 border-t px-5 py-3 pointer-fine:flex">

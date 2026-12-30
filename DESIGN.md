@@ -107,6 +107,7 @@ Corners follow a restrained, concentric precision scale — never `rounded-full`
 ## Border Discipline
 
 - Major sections separate with a single top `border-t border-rule` on `<section>`.
+- Form fields and search boxes use `border-field`, the only border with 3:1 contrast on every surface (WCAG 1.4.11). `rule` and `rule-strong` are decorative.
 - `SectionHeader` sits cleanly in whitespace without a redundant horizontal rule beneath it.
 - Internal pages open with `PageHeader`: a link one level up, optional metadata, the title, and the lead stacked below it, all on the content's left edge (column 2 on desktop) and without a section number.
 - Services and the FAQ are open rows separated by hairlines. Services shows everything without a click: title, what it is, what it includes and the usual weeks on a scale shared by all rows. Only the FAQ opens in place.

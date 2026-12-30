@@ -143,7 +143,7 @@ export function BlogSearch({
 							{rssLabel}
 						</a>
 					</div>
-					<div className="border-rule bg-surface-inset focus-within:border-accent relative mt-3 flex items-center rounded-xl border transition-colors duration-200">
+					<div className="border-field bg-surface-inset focus-within:border-accent relative mt-3 flex items-center rounded-xl border transition-colors duration-200">
 						<Search
 							aria-hidden
 							size={18}
@@ -203,13 +203,15 @@ export function BlogSearch({
 				</Button>
 			</div>
 
-			<p
-				data-no-results
-				hidden
-				className="text-body text-text-secondary page-pad mt-16 md:mt-20"
-			>
-				{noResults}
-			</p>
+			<div role="status">
+				<p
+					data-no-results
+					hidden
+					className="text-body text-text-secondary page-pad mt-16 md:mt-20"
+				>
+					{noResults}
+				</p>
+			</div>
 		</div>
 	);
 }

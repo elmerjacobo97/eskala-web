@@ -162,7 +162,7 @@ export function InteractiveCheatsheet({
 					<p className="u-label text-text-dim">{labels.copyHint}</p>
 				</div>
 
-				<div className="border-rule bg-surface-inset focus-within:border-accent relative mt-3 flex items-center rounded-xl border transition-colors duration-200">
+				<div className="border-field bg-surface-inset focus-within:border-accent relative mt-3 flex items-center rounded-xl border transition-colors duration-200">
 					<Search
 						aria-hidden
 						size={18}
@@ -197,13 +197,15 @@ export function InteractiveCheatsheet({
 				dangerouslySetInnerHTML={{ __html: html }}
 			/>
 
-			<p
-				data-cs-no-results
-				hidden
-				className="text-body text-text-secondary mt-12"
-			>
-				{labels.noResults}
-			</p>
+			<div role="status">
+				<p
+					data-cs-no-results
+					hidden
+					className="text-body text-text-secondary mt-12"
+				>
+					{labels.noResults}
+				</p>
+			</div>
 		</div>
 	);
 }

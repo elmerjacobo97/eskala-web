@@ -17,6 +17,7 @@ export function MobileMenu({
 	onNavigateAction,
 	links,
 	label,
+	navLabel,
 	closeLabel,
 }: {
 	open: boolean;
@@ -24,6 +25,7 @@ export function MobileMenu({
 	onNavigateAction: () => void;
 	links: readonly NavLink[];
 	label: string;
+	navLabel: string;
 	closeLabel: string;
 }) {
 	const dialogRef = useRef<HTMLDialogElement>(null);
@@ -61,7 +63,7 @@ export function MobileMenu({
 			</div>
 
 			<nav
-				aria-label="Primary"
+				aria-label={navLabel}
 				className="page-pad flex flex-1 flex-col justify-center gap-4"
 			>
 				{links.map((link) => (
@@ -69,7 +71,7 @@ export function MobileMenu({
 						key={link.href}
 						href={link.href}
 						onClick={onNavigateAction}
-						className="text-h1 u-wide flex min-h-11 items-center py-1"
+						className="text-h1 u-wide focus-visible:!outline-on-accent flex min-h-11 items-center py-1"
 					>
 						{link.label}
 					</TransitionLink>

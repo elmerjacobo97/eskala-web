@@ -18,6 +18,10 @@ export type SegmentedTabOption<T extends string> = {
 	label: string;
 };
 
+export function segmentedTabId(panelId: string, tab: string) {
+	return `${panelId}-tab-${tab}`;
+}
+
 /**
  * Accessible segmented tabs with a spring-animated sliding indicator.
  * Compatible with `LazyMotion features={domAnimation} strict`.
@@ -27,12 +31,15 @@ export function SegmentedTabs<T extends string>({
 	value,
 	onChange,
 	ariaLabel,
+	panelId,
 	className,
 }: {
 	items: readonly SegmentedTabOption<T>[];
 	value: T;
 	onChange: (value: T) => void;
 	ariaLabel: string;
+	/** Id of the `tabpanel` these tabs switch; label it with `segmentedTabId`. */
+	panelId: string;
 	className?: string;
 }) {
 	const prefersReduced = useReducedMotion();
@@ -121,6 +128,8 @@ export function SegmentedTabs<T extends string>({
 						}}
 						type="button"
 						role="tab"
+						id={segmentedTabId(panelId, item.id)}
+						aria-controls={panelId}
 						aria-selected={selected}
 						tabIndex={selected ? 0 : -1}
 						onClick={() => onChange(item.id)}

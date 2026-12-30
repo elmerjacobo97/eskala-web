@@ -27,6 +27,7 @@ export function CookieNotice({
 
 	return (
 		<section
+			data-cookie-notice
 			aria-labelledby="cookie-notice-title"
 			className="border-rule-strong bg-surface-inset fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 rounded-2xl border p-5 sm:left-auto sm:max-w-md sm:p-6"
 		>

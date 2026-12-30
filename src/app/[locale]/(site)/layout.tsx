@@ -115,6 +115,7 @@ export default async function SiteLayout({
 				themeLabel={dict.nav.theme}
 				lightThemeLabel={dict.nav.activateLight}
 				darkThemeLabel={dict.nav.activateDark}
+				navLabel={dict.nav.label}
 				menuLabel={dict.nav.menu}
 				closeLabel={dict.nav.close}
 				searchLabel={dict.nav.search}

@@ -39,7 +39,7 @@ export function Field({
 		"peer text-base text-text placeholder:text-text-muted sm:text-body bg-surface w-full rounded-xl border px-4 py-3 outline-none transition-colors duration-200",
 		error
 			? "border-alert-500 focus:border-alert-500"
-			: "border-rule hover:border-rule-strong focus:border-accent group-data-[highlighted=true]:border-accent",
+			: "border-field hover:border-text-dim focus:border-accent group-data-[highlighted=true]:border-accent",
 	);
 	const isSelect = Boolean(options);
 

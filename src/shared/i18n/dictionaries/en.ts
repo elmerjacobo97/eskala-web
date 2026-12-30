@@ -9,6 +9,7 @@ const en = {
   },
 
   nav: {
+    label: "Main",
     services: "What I build",
     projects: "Projects",
     resources: "Resources",
@@ -109,7 +110,7 @@ const en = {
       },
       chart: {
         monthlyAria: "Monthly GitHub contributions over the last 12 months",
-        heatmapAria: "Annual GitHub contributions calendar",
+        heatmapAria: "Annual GitHub contributions calendar. Use the arrow keys to change the day.",
         contributionSingular: "contribution",
         contributionPlural: "contributions",
         noContributions: "No contributions",

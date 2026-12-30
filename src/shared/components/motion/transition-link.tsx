@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
+import { focusNavigationTarget } from "@/shared/lib/focus";
 import { prefersReducedMotion } from "@/shared/lib/motion";
 
 /** Tracks the previous pathname within the SPA so back links can restore scroll via `router.back()`. */
@@ -74,6 +75,7 @@ export function TransitionLink({
 
 		if (target) {
 			target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+			focusNavigationTarget(target);
 		} else {
 			window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
 		}

@@ -1,10 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 
 import { ArrowLink } from "@/shared/components/ui/arrow-link";
-import { SegmentedTabs } from "@/shared/components/ui/segmented-tabs";
+import {
+	SegmentedTabs,
+	segmentedTabId,
+} from "@/shared/components/ui/segmented-tabs";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import { MOTION_EASE } from "@/shared/lib/motion";
@@ -29,6 +32,7 @@ export function GithubActivityPanel({
 }) {
 	const [view, setView] = useState<ChartView>("trend");
 	const reduced = useReducedMotion();
+	const panelId = useId();
 
 	const peakLabel = useMemo(() => {
 		const date = new Date(
@@ -73,6 +77,7 @@ export function GithubActivityPanel({
 				<div className="flex flex-wrap items-center gap-3">
 					<SegmentedTabs
 						ariaLabel={dict.label}
+						panelId={panelId}
 						value={view}
 						onChange={setView}
 						items={[
@@ -89,34 +94,40 @@ export function GithubActivityPanel({
 			</div>
 
 			<div className="mt-8 grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-				<AnimatePresence mode="wait" initial={false}>
-					<m.div
-						key={view}
-						initial={reduced ? false : { opacity: 0, y: 6 }}
-						animate={{ opacity: 1, y: 0 }}
-						exit={reduced ? undefined : { opacity: 0, transition: { duration: 0.1 } }}
-						transition={{ duration: 0.22, ease: MOTION_EASE }}
-						className="min-w-0"
-					>
-						{view === "trend" ? (
-							<GithubMonthlyChart
-								monthly={data.monthly}
-								peakKey={data.stats.peakMonth.key}
-								totalContributions={data.stats.total}
-								locale={locale}
-								labels={dict.chart}
-							/>
-						) : (
-							<GithubContributionChart
-								days={data.days}
-								firstWeekday={data.firstWeekday}
-								weeks={data.weeks}
-								locale={locale}
-								labels={dict.chart}
-							/>
-						)}
-					</m.div>
-				</AnimatePresence>
+				<div
+					id={panelId}
+					role="tabpanel"
+					aria-labelledby={segmentedTabId(panelId, view)}
+					className="min-w-0"
+				>
+					<AnimatePresence mode="wait" initial={false}>
+						<m.div
+							key={view}
+							initial={reduced ? false : { opacity: 0, y: 6 }}
+							animate={{ opacity: 1, y: 0 }}
+							exit={reduced ? undefined : { opacity: 0, transition: { duration: 0.1 } }}
+							transition={{ duration: 0.22, ease: MOTION_EASE }}
+						>
+							{view === "trend" ? (
+								<GithubMonthlyChart
+									monthly={data.monthly}
+									peakKey={data.stats.peakMonth.key}
+									totalContributions={data.stats.total}
+									locale={locale}
+									labels={dict.chart}
+								/>
+							) : (
+								<GithubContributionChart
+									days={data.days}
+									firstWeekday={data.firstWeekday}
+									weeks={data.weeks}
+									locale={locale}
+									labels={dict.chart}
+								/>
+							)}
+						</m.div>
+					</AnimatePresence>
+				</div>
 
 				<div className="flex min-w-0 flex-col justify-between gap-8">
 					<dl className="divide-rule divide-y">

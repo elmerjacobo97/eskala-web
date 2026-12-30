@@ -133,7 +133,7 @@ export function ResourceSearch({
 					<label htmlFor="resource-search" className="u-label text-text">
 						{label}
 					</label>
-					<div className="border-rule bg-surface-inset focus-within:border-accent relative mt-3 flex items-center rounded-xl border transition-colors duration-200">
+					<div className="border-field bg-surface-inset focus-within:border-accent relative mt-3 flex items-center rounded-xl border transition-colors duration-200">
 						<Search
 							aria-hidden
 							size={18}
@@ -179,13 +179,15 @@ export function ResourceSearch({
 
 			{children}
 
-			<p
-				data-no-results
-				hidden
-				className="text-body text-text-secondary mt-16 md:mt-20"
-			>
-				{noResults}
-			</p>
+			<div role="status">
+				<p
+					data-no-results
+					hidden
+					className="text-body text-text-secondary mt-16 md:mt-20"
+				>
+					{noResults}
+				</p>
+			</div>
 		</div>
 	);
 }

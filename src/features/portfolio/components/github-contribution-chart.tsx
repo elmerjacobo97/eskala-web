@@ -15,6 +15,14 @@ const LEVEL_OPACITY = [
 	"opacity-100",
 ] as const;
 
+/** Weeks are columns, so left and right move seven days. */
+const ARROW_STEPS: Record<string, number> = {
+	ArrowUp: -1,
+	ArrowDown: 1,
+	ArrowLeft: -7,
+	ArrowRight: 7,
+};
+
 type HoveredCell = {
 	day: ContributionDay;
 	weekIndex: number;
@@ -126,6 +134,23 @@ export function GithubContributionChart({
 		}`;
 	};
 
+	const handleCellKeyDown = (
+		event: React.KeyboardEvent<HTMLButtonElement>,
+		index: number,
+	) => {
+		let nextIndex: number;
+		if (event.key === "Home") nextIndex = 0;
+		else if (event.key === "End") nextIndex = days.length - 1;
+		else if (event.key in ARROW_STEPS)
+			nextIndex = index + ARROW_STEPS[event.key];
+		else return;
+
+		event.preventDefault();
+		event.currentTarget.parentElement
+			?.querySelectorAll<HTMLButtonElement>("button")
+			[nextIndex]?.focus();
+	};
+
 	const selectedCount = selectedDay?.count ?? 0;
 
 	return (
@@ -171,8 +196,7 @@ export function GithubContributionChart({
 			>
 				{hoveredCell && (
 					<div
-						role="status"
-						aria-live="polite"
+						aria-hidden
 						style={{
 							left: hoveredCell.x,
 							top: hoveredCell.y,
@@ -230,6 +254,9 @@ export function GithubContributionChart({
 									<button
 										key={day.date}
 										type="button"
+										// One Tab stop for the whole year; arrows move inside it.
+										tabIndex={isSelected ? 0 : -1}
+										onKeyDown={(event) => handleCellKeyDown(event, index)}
 										aria-label={`${formatDayLabel(day)}: ${formatCountText(day.count)}`}
 										onMouseEnter={(event) => {
 											setSelectedDay(day);

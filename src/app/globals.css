@@ -42,6 +42,7 @@
   --color-outline: var(--color-ink-600);
   --color-control: var(--color-ink-700); /* secondary buttons */
   --color-control-hover: #4b4a44;
+  --color-field: #7d7a70; /* form field borders: 3:1 on every surface */
   --color-text: var(--color-chalk-50);
   --color-text-secondary: var(--color-chalk-200);
   --color-text-muted: var(--color-chalk-400);
@@ -405,6 +406,16 @@ html.light .shiki-code pre.shiki span {
     scroll-margin-top: 5.5rem;
   }
 
+  /* Keeps keyboard focus from landing behind the fixed cookie notice. */
+  html:has([data-cookie-notice]) {
+    scroll-padding-bottom: 16rem;
+  }
+
+  /* Lets the end of the page scroll clear of the notice too. */
+  html:has([data-cookie-notice]) body {
+    padding-bottom: 16rem;
+  }
+
   html.light {
     --color-canvas: #f6f5f2;
     --color-surface-inset: #ffffff;
@@ -415,6 +426,7 @@ html.light .shiki-code pre.shiki span {
     --color-outline: #7c776c;
     --color-control: #e0dcd2;
     --color-control-hover: #d0cbbf;
+    --color-field: #857f74;
     --color-text: #131312;
     --color-text-secondary: #45423b;
     --color-text-muted: var(--color-chalk-600);

@@ -37,6 +37,7 @@ export function Nav({
 	themeLabel,
 	lightThemeLabel,
 	darkThemeLabel,
+	navLabel,
 	menuLabel,
 	closeLabel,
 	searchLabel,
@@ -47,6 +48,7 @@ export function Nav({
 	themeLabel: string;
 	lightThemeLabel: string;
 	darkThemeLabel: string;
+	navLabel: string;
 	menuLabel: string;
 	closeLabel: string;
 	searchLabel: string;
@@ -115,7 +117,7 @@ export function Nav({
 					</TransitionLink>
 
 					<nav
-						aria-label="Primary"
+						aria-label={navLabel}
 						className="hidden items-center lg:flex xl:gap-1"
 					>
 						{links.map((link) => (
@@ -149,6 +151,7 @@ export function Nav({
 						<Button
 							onClick={openCommandPalette}
 							aria-label={searchLabel}
+							aria-keyshortcuts="Meta+K Control+K"
 							tone="ghost"
 							size="sm"
 						>
@@ -183,6 +186,7 @@ export function Nav({
 				onNavigateAction={() => setOpen(false)}
 				links={links}
 				label={menuLabel}
+				navLabel={navLabel}
 				closeLabel={closeLabel}
 			/>
 		</>
