@@ -81,7 +81,10 @@ export async function submitContact(
         errors[field] ??= issue.message
       }
     }
-    return { ok: false, errors, values }
+    // `company` and `scope` have no error slot, so they need the general message.
+    const formError =
+      Object.keys(errors).length === 0 ? dict.contact.form.errorGeneric : undefined
+    return { ok: false, errors, formError, values }
   }
 
   // 4. Turnstile, after validation so a typo does not burn the single-use token.

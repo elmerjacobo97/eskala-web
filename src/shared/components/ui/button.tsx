@@ -10,7 +10,7 @@ type ButtonStyle = {
 };
 
 const BASE =
-	"inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg font-medium whitespace-nowrap transition-[scale,background-color,color,border-color] duration-200 ease-(--ease-motion) active:scale-[0.99] disabled:cursor-default disabled:opacity-50";
+	"inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg font-medium whitespace-nowrap transition-[scale,background-color,color,border-color] duration-200 ease-(--ease-motion) active:scale-[0.99] disabled:cursor-default disabled:opacity-50 aria-disabled:cursor-default aria-disabled:opacity-50";
 
 const TONES: Record<ButtonTone, string> = {
 	/** The one main action of a block, or the selected option of a filter. */

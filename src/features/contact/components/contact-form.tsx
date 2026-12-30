@@ -11,6 +11,7 @@ import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import { trackEvent } from "@/shared/lib/analytics";
 import { subscribeContactScope } from "@/shared/lib/contact-scope";
+import { focusFirstInvalidField } from "@/shared/lib/focus";
 import { MOTION_EASE } from "@/shared/lib/motion";
 import { site } from "@/shared/lib/site";
 import { Button } from "@/shared/components/ui/button";
@@ -33,6 +34,7 @@ export function ContactForm({
 		useState(initialContactState);
 	const reduced = useReducedMotion();
 	const rootRef = useRef<HTMLDivElement>(null);
+	const formErrorRef = useRef<HTMLParagraphElement>(null);
 	const mountedAtRef = useRef<HTMLInputElement>(null);
 	const hasSubmittedRef = useRef(false);
 	const lastReportedStateRef = useRef(initialContactState);
@@ -62,9 +64,8 @@ export function ContactForm({
 			return;
 		}
 
-		const detail = state.formError ?? Object.values(state.errors ?? {})[0];
-		if (detail) toast.error(dict.errorGeneric, { description: detail });
-	}, [dict.errorGeneric, dict.successBody, dict.successTitle, locale, state]);
+		if (!focusFirstInvalidField(rootRef.current)) formErrorRef.current?.focus();
+	}, [dict.successBody, dict.successTitle, locale, state]);
 
 	useEffect(() => {
 		if (!state.ok) return;
@@ -112,19 +113,19 @@ export function ContactForm({
 		<div ref={rootRef}>
 			<form
 				action={formAction}
-				onSubmit={() => {
+				onSubmit={(event) => {
+					if (pending) {
+						event.preventDefault();
+						return;
+					}
 					hasSubmittedRef.current = true;
 				}}
 				aria-busy={pending}
 				className="form-panel space-y-8"
 			>
 				<input type="hidden" name="locale" value={locale} />
-				<input
-					ref={mountedAtRef}
-					type="hidden"
-					name="mountedAt"
-					defaultValue=""
-				/>
+				{/* No `defaultValue`: React would write it back on re-render and erase the stamp. */}
+				<input ref={mountedAtRef} type="hidden" name="mountedAt" />
 
 				{/* Honeypot. Hidden from sight, from tab order and from a11y. */}
 				<div aria-hidden className="sr-only">
@@ -194,6 +195,18 @@ export function ContactForm({
 					/>
 				) : null}
 
+				{state.formError && !pending ? (
+					<p
+						ref={formErrorRef}
+						tabIndex={-1}
+						className="u-meta text-alert-500 outline-none"
+					>
+						{state.formError === dict.errorGeneric
+							? dict.errorGeneric
+							: `${dict.errorGeneric} ${state.formError}`}
+					</p>
+				) : null}
+
 				<div className="flex flex-wrap items-center gap-x-6 gap-y-3">
 					{(() => {
 						const status = pending
@@ -205,7 +218,8 @@ export function ContactForm({
 						return (
 							<Button
 								type="submit"
-								disabled={pending}
+								// Not `disabled`: that would drop keyboard focus while sending.
+								aria-disabled={pending}
 								aria-live="polite"
 								className="relative min-w-[216px] overflow-hidden"
 							>

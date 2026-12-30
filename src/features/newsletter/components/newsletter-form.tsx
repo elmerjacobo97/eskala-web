@@ -8,6 +8,7 @@ import { initialSubscribeState } from "../actions/newsletter-state";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import { trackEvent } from "@/shared/lib/analytics";
+import { focusFirstInvalidField } from "@/shared/lib/focus";
 import { site } from "@/shared/lib/site";
 import { Button } from "@/shared/components/ui/button";
 import { Field } from "@/shared/components/ui/field";
@@ -24,6 +25,7 @@ export function NewsletterForm({
 		subscribeToNewsletter,
 		initialSubscribeState,
 	);
+	const formRef = useRef<HTMLFormElement>(null);
 	const mountedAtRef = useRef<HTMLInputElement>(null);
 	const hasSubmittedRef = useRef(false);
 	const lastReportedStateRef = useRef(initialSubscribeState);
@@ -45,20 +47,29 @@ export function NewsletterForm({
 		if (state.ok) {
 			trackEvent("newsletter_subscribe", { locale });
 			toast.success(dict.successTitle, { description: dict.successBody });
+			return;
 		}
+
+		focusFirstInvalidField(formRef.current);
 	}, [dict.successBody, dict.successTitle, locale, state]);
 
 	return (
 		<form
+			ref={formRef}
 			action={formAction}
-			onSubmit={() => {
+			onSubmit={(event) => {
+				if (pending) {
+					event.preventDefault();
+					return;
+				}
 				hasSubmittedRef.current = true;
 			}}
 			aria-busy={pending}
 			className="mt-8"
 		>
 			<input type="hidden" name="locale" value={locale} />
-			<input ref={mountedAtRef} type="hidden" name="mountedAt" defaultValue="" />
+			{/* No `defaultValue`: React would write it back on re-render and erase the stamp. */}
+			<input ref={mountedAtRef} type="hidden" name="mountedAt" />
 
 			{/* Honeypot. Hidden from sight, from tab order and from a11y. */}
 			<div aria-hidden className="sr-only">
@@ -90,7 +101,7 @@ export function NewsletterForm({
 				error={state.error}
 				defaultValue={state.email}
 				action={
-					<Button type="submit" disabled={pending}>
+					<Button type="submit" aria-disabled={pending}>
 						{pending ? dict.sending : dict.submit}
 					</Button>
 				}
