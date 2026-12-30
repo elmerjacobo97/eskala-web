@@ -2,9 +2,9 @@
 
 > Full-stack software engineer based in Trujillo, Peru. Builds websites, mobile apps, custom internal systems, Stripe/API integrations, and applied AI workflows (Claude Code, Agent Skills, MCP) for small and mid-sized businesses.
 
-- Website (ES): https://elmerjacobo.dev/es
-- Website (EN): https://elmerjacobo.dev/en
-- Contact: contacto@elmerjacobo.dev
+- Website (ES): https://eskala.dev/es
+- Website (EN): https://eskala.dev/en
+- Contact: hola@eskala.dev
 - LinkedIn: https://linkedin.com/in/elmerjacobo97
 - GitHub: https://github.com/elmerjacobo97
 - TikTok: https://www.tiktok.com/@elmerjacobo.dev
@@ -36,23 +36,23 @@
 
 ## Interactive Cheatsheets & PDF Resources
 
-- All resources (ES): https://elmerjacobo.dev/es/resources
-- All resources (EN): https://elmerjacobo.dev/en/resources
-- [Claude Code Cheatsheet](https://elmerjacobo.dev/es/resources/claude-code-cheatsheet)
-- [OpenCode Cheatsheet](https://elmerjacobo.dev/es/resources/opencode-cheatsheet)
-- [Laravel 13 Cheatsheet](https://elmerjacobo.dev/es/resources/laravel-13-cheatsheet)
-- [React 19.3 Cheatsheet](https://elmerjacobo.dev/es/resources/react-19-cheatsheet)
-- [Next.js 16.5 Cheatsheet](https://elmerjacobo.dev/es/resources/nextjs-16-cheatsheet)
-- [Tailwind CSS 4.3 Cheatsheet](https://elmerjacobo.dev/es/resources/tailwind-4-cheatsheet)
-- [TypeScript 7.0 Cheatsheet](https://elmerjacobo.dev/es/resources/typescript-7-cheatsheet)
-- [cmac Cheatsheet](https://elmerjacobo.dev/es/resources/cmac-cheatsheet)
-- [Git Cheatsheet](https://elmerjacobo.dev/es/resources/git-cheatsheet)
-- [Docker Cheatsheet](https://elmerjacobo.dev/es/resources/docker-cheatsheet)
+- All resources (ES): https://eskala.dev/es/resources
+- All resources (EN): https://eskala.dev/en/resources
+- [Claude Code Cheatsheet](https://eskala.dev/es/resources/claude-code-cheatsheet)
+- [OpenCode Cheatsheet](https://eskala.dev/es/resources/opencode-cheatsheet)
+- [Laravel 13 Cheatsheet](https://eskala.dev/es/resources/laravel-13-cheatsheet)
+- [React 19.3 Cheatsheet](https://eskala.dev/es/resources/react-19-cheatsheet)
+- [Next.js 16.5 Cheatsheet](https://eskala.dev/es/resources/nextjs-16-cheatsheet)
+- [Tailwind CSS 4.3 Cheatsheet](https://eskala.dev/es/resources/tailwind-4-cheatsheet)
+- [TypeScript 7.0 Cheatsheet](https://eskala.dev/es/resources/typescript-7-cheatsheet)
+- [cmac Cheatsheet](https://eskala.dev/es/resources/cmac-cheatsheet)
+- [Git Cheatsheet](https://eskala.dev/es/resources/git-cheatsheet)
+- [Docker Cheatsheet](https://eskala.dev/es/resources/docker-cheatsheet)
 
 ## Technical Blog & Feeds
 
-- Blog (ES): https://elmerjacobo.dev/es/blog
-- Blog (EN): https://elmerjacobo.dev/en/blog
-- RSS Feed (ES): https://elmerjacobo.dev/es/rss.xml
-- RSS Feed (EN): https://elmerjacobo.dev/en/rss.xml
-- Sitemap: https://elmerjacobo.dev/sitemap.xml
+- Blog (ES): https://eskala.dev/es/blog
+- Blog (EN): https://eskala.dev/en/blog
+- RSS Feed (ES): https://eskala.dev/es/rss.xml
+- RSS Feed (EN): https://eskala.dev/en/rss.xml
+- Sitemap: https://eskala.dev/sitemap.xml

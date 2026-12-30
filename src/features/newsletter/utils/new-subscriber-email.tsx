@@ -39,7 +39,7 @@ export async function notifyOwnerOfSubscriber({
       <EmailLayout
         locale={locale}
         eyebrow="Elmer Jacobo / Newsletter"
-        footer="Enviado desde elmerjacobo.dev"
+        footer="Enviado desde eskala.dev"
       >
         <EmailLabel marginBottom={12}>Nuevo suscriptor</EmailLabel>
         <EmailHeading>{email}</EmailHeading>

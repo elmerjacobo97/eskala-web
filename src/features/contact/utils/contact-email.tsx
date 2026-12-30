@@ -85,7 +85,7 @@ export async function buildContactEmail({
       locale={locale}
       eyebrow="Elmer Jacobo / Contacto"
       preheader={`Nuevo contacto de ${name} desde el portfolio.`}
-      footer="Enviado desde el formulario de elmerjacobo.dev"
+      footer="Enviado desde el formulario de eskala.dev"
     >
       <EmailLabel marginBottom={12}>{`Nuevo mensaje / ${locale.toUpperCase()}`}</EmailLabel>
       <EmailHeading>{`${name} quiere conversar.`}</EmailHeading>

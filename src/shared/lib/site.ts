@@ -7,12 +7,12 @@ export function getYearsOfExperience() {
 export const site = {
 	name: "Elmer Augusto Jacobo Otiniano",
 	shortName: "Elmer Jacobo",
-	email: "contacto@elmerjacobo.dev",
+	email: "hola@eskala.dev",
 	phone: "+51 927 347 691",
 	city: "Trujillo",
 	country: "PE",
 	timeZone: "America/Lima",
-	url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://elmerjacobo.dev",
+	url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://eskala.dev",
 	whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "51927347691",
 	/** One Cal.com event type per locale: title/description live in Cal, not here. */
 	calLinks: {

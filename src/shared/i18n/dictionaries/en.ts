@@ -465,7 +465,7 @@ const en = {
     channelsTitle: "Direct channels",
     whatsapp: "WhatsApp",
     booking: "Book 30 min",
-    email: "contacto@elmerjacobo.dev",
+    email: "hola@eskala.dev",
     whatsappPrefill:
       "Hi Elmer, I saw your portfolio and I would like to talk about a project.",
     directLabel: "Direct with me",
@@ -604,9 +604,9 @@ const en = {
         "If this was not you, ignore this email and you will not be subscribed.",
       footerRole: "Full-stack developer · Trujillo, Peru",
       footerReasonPost:
-        "You are receiving this email because you subscribed to new articles from the elmerjacobo.dev blog.",
+        "You are receiving this email because you subscribed to new articles from the eskala.dev blog.",
       footerReasonConfirm:
-        "We sent this email to the address you entered in the elmerjacobo.dev subscription form.",
+        "We sent this email to the address you entered in the eskala.dev subscription form.",
       footerSiteLink: "Website",
       footerBlogLink: "Blog",
       linkFallback: "Button not working? Copy and paste this URL into your browser:",

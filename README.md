@@ -2,7 +2,7 @@
 
 Bilingual portfolio for Elmer Jacobo, a freelance full-stack developer based in Trujillo, Peru. The site presents open-source projects, professional experience, services, applied AI work, and a direct contact flow.
 
-**Live site:** [elmerjacobo.dev](https://elmerjacobo.dev)
+**Live site:** [eskala.dev](https://eskala.dev)
 
 ## Stack
 
@@ -50,7 +50,7 @@ Copy `.env.example` to `.env.local`. Never commit `.env.local`.
 | `RESEND_API_KEY` | Server | Resend API key for contact submissions |
 | `CONTACT_TO_EMAIL` | Server | Inbox receiving contact submissions |
 | `CONTACT_FROM_EMAIL` | Server | Domain-verified sender address |
-| `NEXT_PUBLIC_SITE_URL` | Public | Canonical site origin; production is `https://elmerjacobo.dev` |
+| `NEXT_PUBLIC_SITE_URL` | Public | Canonical site origin; production is `https://eskala.dev` |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Public | WhatsApp number in international format |
 | `NEXT_PUBLIC_CAL_LINK` | Public | Cal.com path used by the booking button |
 | `NEXT_PUBLIC_CAL_LINK_EN` | Public | English Cal.com event path used by the booking button |
@@ -67,7 +67,7 @@ pnpm build
 
 ## Deployment
 
-This repository deploys to the existing Vercel project `my-portfolio`, which owns `elmerjacobo.dev`.
+This repository deploys to the existing Vercel project `my-portfolio`, which owns `eskala.dev`.
 
 ```bash
 vercel link --yes --scope elmer-jacobos-projects --project my-portfolio

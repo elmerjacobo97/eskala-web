@@ -174,7 +174,7 @@ async function fetchPublicLanguages(): Promise<GithubActivityData["languages"]> 
 	try {
 		const headers: Record<string, string> = {
 			Accept: "application/vnd.github+json",
-			"User-Agent": "elmerjacobo.dev",
+			"User-Agent": "eskala.dev",
 		};
 		if (process.env.GITHUB_TOKEN) {
 			headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
