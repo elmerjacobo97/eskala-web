@@ -254,6 +254,7 @@ const es = {
   microinteractions: {
     title: "Microinteracciones",
     lead: "Botones, inputs y detalles de interfaz que responden cuando alguien los usa. Pruébalos aquí y copia el prompt para tu IA o el código React + Tailwind + Framer Motion. Sin registro.",
+    usageNote: "Puedes usar y modificar estos prompts y códigos gratis, también en proyectos comerciales. No hace falta que me menciones.",
     metaTitle: "Microinteracciones gratis para tu web",
     copyPrompt: "Copiar prompt",
     copiedPrompt: "Prompt copiado",

@@ -256,6 +256,7 @@ const en = {
   microinteractions: {
     title: "Microinteractions",
     lead: "Buttons, inputs, and interface details that respond when someone uses them. Try them live and copy the AI prompt or the React + Tailwind + Framer Motion code. No sign-up.",
+    usageNote: "You can use and modify these prompts and snippets for free, including in commercial projects. No credit needed.",
     metaTitle: "Free web microinteractions",
     copyPrompt: "Copy prompt",
     copiedPrompt: "Prompt copied",

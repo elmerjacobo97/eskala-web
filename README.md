@@ -116,4 +116,6 @@ import and render intentionally commented out.
 
 ## License
 
-No license has been assigned yet. Public visibility does not grant permission to reuse the source code or visual assets.
+All rights reserved. Public visibility does not grant permission to reuse the source code or visual assets.
+
+Exception: the prompts and code snippets published in the [microinteractions gallery](https://eskala.dev/en/resources/microinteractions) (`prompt` and `code` in `src/features/portfolio/data/microinteractions.ts`) are free to use and modify, including in commercial projects, without attribution. They come as is, with no warranty.

@@ -63,7 +63,11 @@ export default async function MicrointeractionsPage({
 						backLabel={dict.resources.backToResources}
 						title={dict.microinteractions.title}
 						lead={dict.microinteractions.lead}
-					/>
+					>
+						<p className="text-body text-text-dim mt-4 max-w-[58ch]">
+							{dict.microinteractions.usageNote}
+						</p>
+					</PageHeader>
 				</div>
 			</div>
 
