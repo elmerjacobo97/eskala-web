@@ -543,7 +543,7 @@ const en = {
         id: "third-parties",
         title: "Third-party services",
         paragraphs: [
-          "Blog comments use Giscus and GitHub, and they load when you get close to that section. Booking uses Cal.com and loads only if you open it. Each service applies its own privacy policy.",
+          "Booking uses Cal.com and loads only if you open it. That service applies its own privacy policy.",
         ],
       },
       {
@@ -585,8 +585,6 @@ const en = {
     shareOn: "Share on",
     copyLink: "Copy link",
     linkCopied: "Link copied",
-    commentsTitle: "Comments",
-    commentsNote: "Comments run on GitHub Discussions: you need a GitHub account to take part.",
     updatedOn: "Updated",
     authorTitle: "About the author",
     authorBio:

@@ -29,7 +29,6 @@ import { PixelScene } from "@/shared/components/ui/pixel-scene";
 import { postScene } from "@/features/blog/data/post-scenes";
 import { createMdxComponents } from "@/features/blog/components/mdx-components";
 import { AuthorBox } from "@/features/blog/components/author-box";
-import { PostComments } from "@/features/blog/components/post-comments";
 import { ShareButtons } from "@/features/blog/components/share-buttons";
 import { PostStatsProvider } from "@/features/blog/components/post-stats-provider";
 import { PostViews } from "@/features/blog/components/post-views";
@@ -312,13 +311,6 @@ export default async function BlogArticle({ params }: { params: Params }) {
 					<AuthorBox
 						title={dict.blog.authorTitle}
 						bio={dict.blog.authorBio}
-					/>
-
-					<PostComments
-						slug={slug}
-						locale={locale}
-						title={dict.blog.commentsTitle}
-						note={dict.blog.commentsNote}
 					/>
 
 					{relatedPosts.length > 0 ? (

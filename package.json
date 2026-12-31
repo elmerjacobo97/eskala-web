@@ -1,6 +1,6 @@
 {
   "name": "eskala-web",
-  "version": "3.21.2",
+  "version": "3.21.3",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -10,7 +10,6 @@
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",
-    "@giscus/react": "3.1.0",
     "@next/third-parties": "16.5.1",
     "@shikijs/rehype": "^4.6.1",
     "@supabase/supabase-js": "2.120.0",

@@ -540,7 +540,7 @@ const es = {
         id: "third-parties",
         title: "Servicios de terceros",
         paragraphs: [
-          "Los comentarios del blog usan Giscus y GitHub, y se cargan cuando te acercas a esa sección. La agenda usa Cal.com y se carga solo si la abres. Cada servicio aplica su propia política de privacidad.",
+          "La agenda usa Cal.com y se carga solo si la abres. Ese servicio aplica su propia política de privacidad.",
         ],
       },
       {
@@ -582,8 +582,6 @@ const es = {
     shareOn: "Compartir en",
     copyLink: "Copiar enlace",
     linkCopied: "Enlace copiado",
-    commentsTitle: "Comentarios",
-    commentsNote: "Los comentarios usan GitHub Discussions: necesitas una cuenta de GitHub para participar.",
     updatedOn: "Actualizado",
     authorTitle: "Sobre el autor",
     authorBio:

@@ -26,13 +26,6 @@ export const site = {
 		es: "/cv/elmer-jacobo-cv.pdf",
 		en: "/cv/elmer-jacobo-cv-en.pdf",
 	},
-	/** Blog comments live in GitHub Discussions; ids come from https://giscus.app. */
-	giscus: {
-		repo: "elmerjacobo97/eskala-web",
-		repoId: process.env.NEXT_PUBLIC_GISCUS_REPO_ID ?? "",
-		category: process.env.NEXT_PUBLIC_GISCUS_CATEGORY ?? "Announcements",
-		categoryId: process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID ?? "",
-	},
 	/** GA4 measurement id. Unset (local development) means no Google Analytics and no cookie notice. */
 	gaId: process.env.NEXT_PUBLIC_GA_ID ?? "",
 	/** Public Turnstile site key. Forms skip the widget while it is unset (local development). */
