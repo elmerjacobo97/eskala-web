@@ -77,7 +77,7 @@ export function ResourceCard({
 			</div>
 
 			<div className="flex flex-1 flex-col p-4 sm:p-6">
-				<Heading className="text-h3 font-medium">
+				<Heading className="text-h3 font-medium wrap-break-word hyphens-auto">
 					<ViewTransition
 						name={`resource-title-${resource.slug}`}
 						share="morph"

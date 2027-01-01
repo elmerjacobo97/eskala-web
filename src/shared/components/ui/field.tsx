@@ -36,7 +36,7 @@ export function Field({
 	const hasAction = Boolean(action);
 
 	const control = cn(
-		"peer text-base text-text placeholder:text-text-muted sm:text-body bg-surface w-full rounded-xl border px-4 py-3 outline-none transition-colors duration-200",
+		"peer text-base text-text placeholder:text-text-muted sm:text-body bg-surface w-full rounded-xl border px-4 outline-none transition-colors duration-200",
 		error
 			? "border-alert-500 focus:border-alert-500"
 			: "border-field hover:border-text-dim focus:border-accent group-data-[highlighted=true]:border-accent",
@@ -69,7 +69,7 @@ export function Field({
 						defaultValue={defaultValue}
 						aria-invalid={error ? true : undefined}
 						aria-describedby={error ? errorId : undefined}
-						className={cn(control, "field-sizing-content min-h-32 resize-none")}
+						className={cn(control, "field-sizing-content min-h-32 resize-none py-2.5")}
 					/>
 				) : options ? (
 					<select
@@ -77,7 +77,7 @@ export function Field({
 						name={name}
 						required={required}
 						defaultValue={defaultValue || undefined}
-						className={cn(control, "appearance-none pr-10")}
+						className={cn(control, "h-11 appearance-none pr-10")}
 					>
 						{options.map((option) => (
 							<option key={option} value={option} className="bg-surface">
@@ -97,7 +97,7 @@ export function Field({
 						defaultValue={defaultValue}
 						aria-invalid={error ? true : undefined}
 						aria-describedby={error ? errorId : undefined}
-						className={cn(control, hasAction && "sm:min-w-0 sm:flex-1")}
+						className={cn(control, "h-11", hasAction && "sm:min-w-0 sm:flex-1")}
 					/>
 				)}
 				{action}

@@ -1,11 +1,11 @@
 "use client";
 
-import { Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import type { ResourceKind } from "../data/resources";
 import { normalizeText } from "@/shared/lib/text";
-import { Button } from "@/shared/components/ui/button";
+import { FilterList } from "@/shared/components/ui/filter-list";
+import { SearchField } from "@/shared/components/ui/search-field";
 
 const VALID_KINDS: readonly ResourceKind[] = [
 	"interactive",
@@ -125,56 +125,24 @@ export function ResourceSearch({
 
 	return (
 		<div ref={rootRef}>
-			<div className="mb-12 flex flex-col gap-4 lg:mb-16 lg:flex-row lg:items-end lg:gap-6">
-				<form
-					role="search"
-					className="lg:flex-1"
-					onSubmit={(event) => event.preventDefault()}>
-					<label htmlFor="resource-search" className="u-label text-text">
-						{label}
-					</label>
-					<div className="border-field bg-surface-inset focus-within:border-accent relative mt-3 flex items-center rounded-xl border transition-colors duration-200">
-						<Search
-							aria-hidden
-							size={18}
-							strokeWidth={1.75}
-							className="text-text-dim ml-4 shrink-0"
-						/>
-						<input
-							id="resource-search"
-							value={query}
-							onChange={(event) => updateQuery(event.target.value)}
-							placeholder={placeholder}
-							className="text-body text-text placeholder:text-text-dim min-h-12 min-w-0 flex-1 bg-transparent px-3 py-3 outline-none"
-						/>
-						{query ? (
-							<Button
-								onClick={() => updateQuery("")}
-								aria-label={clearLabel}
-								tone="ghost"
-								size="icon"
-								className="mr-1.5"
-							>
-								<X aria-hidden size={16} strokeWidth={1.75} />
-							</Button>
-						) : null}
-					</div>
+			<div className="mb-12 lg:mb-16">
+				<form role="search" onSubmit={(event) => event.preventDefault()}>
+					<SearchField
+						id="resource-search"
+						label={label}
+						value={query}
+						onChange={updateQuery}
+						placeholder={placeholder}
+						clearLabel={clearLabel}
+					/>
 				</form>
 
-				<ul className="flex flex-wrap gap-2 lg:min-h-12 lg:items-center">
-					{filterOptions.map((option) => (
-						<li key={option.value || "all"}>
-							<Button
-								onClick={() => updateKind(option.value)}
-								aria-pressed={kind === option.value}
-								tone={kind === option.value ? "action" : "soft"}
-								size="sm"
-							>
-								{option.label}
-							</Button>
-						</li>
-					))}
-				</ul>
+				<FilterList
+					options={filterOptions}
+					value={kind}
+					onChange={updateKind}
+					className="mt-4"
+				/>
 			</div>
 
 			{children}

@@ -1,10 +1,12 @@
 "use client";
 
-import { Rss, Search, X } from "lucide-react";
+import { Rss } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { normalizeText } from "@/shared/lib/text";
 import { Button } from "@/shared/components/ui/button";
+import { FilterList } from "@/shared/components/ui/filter-list";
+import { SearchField } from "@/shared/components/ui/search-field";
 
 function readFiltersFromUrl(validCategories: readonly string[]) {
 	const params = new URLSearchParams(window.location.search);
@@ -131,60 +133,34 @@ export function BlogSearch({
 					onSubmit={(event) => event.preventDefault()}
 					className="col-span-12 lg:col-span-10 lg:col-start-2"
 				>
-					<div className="flex items-center justify-between gap-4">
-						<label htmlFor="blog-search" className="u-label text-text">
-							{label}
-						</label>
-						<a
-							href={rssHref}
-							className="u-label text-text-dim hover:text-accent inline-flex items-center gap-1.5 transition-colors duration-200"
-						>
-							<Rss aria-hidden size={13} strokeWidth={1.75} />
-							{rssLabel}
-						</a>
-					</div>
-					<div className="border-field bg-surface-inset focus-within:border-accent relative mt-3 flex items-center rounded-xl border transition-colors duration-200">
-						<Search
-							aria-hidden
-							size={18}
-							strokeWidth={1.75}
-							className="text-text-dim ml-4 shrink-0"
-						/>
-						<input
-							id="blog-search"
-							value={query}
-							onChange={(event) => updateQuery(event.target.value)}
-							placeholder={placeholder}
-							className="text-body text-text placeholder:text-text-dim min-h-12 min-w-0 flex-1 bg-transparent px-3 py-3 outline-none"
-						/>
-						{query ? (
-							<Button
-								onClick={() => updateQuery("")}
-								aria-label={clearLabel}
-								tone="ghost"
-								size="icon"
-								className="mr-1.5"
+					<SearchField
+						id="blog-search"
+						label={label}
+						aside={
+							<a
+								href={rssHref}
+								className="u-label text-text-dim hover:text-accent inline-flex items-center gap-1.5 transition-colors duration-200"
 							>
-								<X aria-hidden size={16} strokeWidth={1.75} />
-							</Button>
-						) : null}
-					</div>
+								<Rss aria-hidden size={13} strokeWidth={1.75} />
+								{rssLabel}
+							</a>
+						}
+						value={query}
+						onChange={updateQuery}
+						placeholder={placeholder}
+						clearLabel={clearLabel}
+					/>
 				</form>
 
-				<ul className="col-span-12 mt-4 flex flex-wrap gap-2 lg:col-span-10 lg:col-start-2">
-					{["", ...categories].map((item) => (
-						<li key={item}>
-							<Button
-								onClick={() => updateCategory(item)}
-								aria-pressed={category === item}
-								tone={category === item ? "action" : "soft"}
-								size="sm"
-							>
-								{item || allLabel}
-							</Button>
-						</li>
-					))}
-				</ul>
+				<FilterList
+					options={[
+						{ value: "", label: allLabel },
+						...categories.map((item) => ({ value: item, label: item })),
+					]}
+					value={category}
+					onChange={updateCategory}
+					className="col-span-12 mt-4 lg:col-span-10 lg:col-start-2"
+				/>
 			</div>
 
 			{children}

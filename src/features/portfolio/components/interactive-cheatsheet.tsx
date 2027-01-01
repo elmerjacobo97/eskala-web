@@ -1,12 +1,11 @@
 "use client";
 
-import { Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { trackEvent } from "@/shared/lib/analytics";
 import { normalizeText } from "@/shared/lib/text";
-import { Button } from "@/shared/components/ui/button";
+import { SearchField } from "@/shared/components/ui/search-field";
 
 export function InteractiveCheatsheet({
 	slug,
@@ -155,39 +154,15 @@ export function InteractiveCheatsheet({
 	return (
 		<div>
 			<div className="mb-10">
-				<div className="flex flex-wrap items-center justify-between gap-3">
-					<label htmlFor="cheatsheet-filter" className="u-label text-text">
-						{labels.filterLabel}
-					</label>
-					<p className="u-label text-text-dim">{labels.copyHint}</p>
-				</div>
-
-				<div className="border-field bg-surface-inset focus-within:border-accent relative mt-3 flex items-center rounded-xl border transition-colors duration-200">
-					<Search
-						aria-hidden
-						size={18}
-						strokeWidth={1.75}
-						className="text-text-dim ml-4 shrink-0"
-					/>
-					<input
-						id="cheatsheet-filter"
-						value={query}
-						onChange={(event) => setQuery(event.target.value)}
-						placeholder={labels.filterPlaceholder}
-						className="text-body text-text placeholder:text-text-dim min-h-12 min-w-0 flex-1 bg-transparent px-3 py-3 outline-none"
-					/>
-					{query ? (
-						<Button
-							onClick={() => setQuery("")}
-							aria-label={labels.clearLabel}
-							tone="ghost"
-							size="icon"
-							className="mr-1.5"
-						>
-							<X aria-hidden size={16} strokeWidth={1.75} />
-						</Button>
-					) : null}
-				</div>
+				<SearchField
+					id="cheatsheet-filter"
+					label={labels.filterLabel}
+					aside={<p className="u-label text-text-dim">{labels.copyHint}</p>}
+					value={query}
+					onChange={setQuery}
+					placeholder={labels.filterPlaceholder}
+					clearLabel={labels.clearLabel}
+				/>
 			</div>
 
 			<div
