@@ -15,7 +15,7 @@ export type StoryPhoto = {
 	afterParagraph: number;
 	alt: Localized;
 	caption: Localized;
-	/** CSS brightness that lifts a dark shot so it reads against the print paper. */
+	/** CSS brightness that lifts a dark shot so it reads next to the others. */
 	brightness: number;
 };
 
