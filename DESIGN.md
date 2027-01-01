@@ -1,7 +1,7 @@
 ---
 version: 4.1.0
 name: Elmer Jacobo Portfolio Design System
-description: Dark-default editorial/technical visual system with restrained concentric radii, Geist Pixel as the only typeface, near-neutral ink + ochre palette, and Framer Motion reveals.
+description: Dark-default editorial/technical visual system with restrained concentric radii, Geist Pixel, Sans and Mono, near-neutral ink + ochre palette, and Framer Motion reveals.
 colors:
   primary: "#F4B740"
   accent: "{colors.primary}"
@@ -38,6 +38,10 @@ colors:
   tone-moss: "#A8BC58"
   tone-rose: "#E29AAE"
   tone-paper: "#D8CBB2"
+  hill-shade: "#2B3320"
+  hill: "#46532E"
+  hill-light: "#6F7F3E"
+  hill-tree: "#1E2618"
   canvas-light: "#F6F5F2"
   surface-inset-light: "#FFFFFF"
   surface-light: "#F1EFEA"
@@ -51,6 +55,10 @@ colors:
   accent-light: "{colors.ochre-800}"
   accent-fill-light: "{colors.ochre-500}"
   on-accent-light: "{colors.ink-950}"
+  hill-shade-light: "#93A565"
+  hill-light-theme: "#AEBD7C"
+  hill-light-light: "#C9D49D"
+  hill-tree-light: "#66783F"
   alert-500-light: "#B3301F"
 rounded:
   md: 6px
@@ -76,13 +84,14 @@ The Elmer Jacobo portfolio is the personal home of the **Eskala** brand and uses
 
 ## The Climb
 
-The brand is about getting better, and the home page tells it as a story a visitor reads at first sight, in pixel scenes on the grid of the display font:
+The brand is about getting better, and the home page tells it as a story a visitor reads at first sight, in pixel scenes on the grid of the display font. The mountain is **Cerro La Botica**, the hill of the author's home town, traced from their own photo. `src/shared/lib/la-botica.ts` draws it once for the hero, the contact section and the home share image; never draw another mountain.
 
-1. **Hero (`climb-scene.ts`):** two people roped together climb to an ochre flag. They are the client and the author, as the copy next to them says. An abstract staircase was tried here and nobody could tell what it was.
+1. **Hero (`climb-scene.ts`):** two people roped together climb La Botica to an ochre flag. They are the client and the author, as the copy next to them says. An abstract staircase was tried here and nobody could tell what it was.
 2. **Process:** the four steps climb in the order the work happens; the surfaces get lighter and delivery is ochre. Two columns on tablet, a plain stack on phone. Steps are allowed here because their labels explain them.
-3. **Contact (`summit-scene.ts`):** both people are at the flag, on a ridge that is the top edge of the section's `surface`. The form is the one panel (`surface-inset`) and the channels are open rows split by hairlines, so dark and light carry the same weight.
+3. **Contact (`summit-scene.ts`):** both people are at the flag, on the summit of the same hill, which dissolves into the section's `surface`. The form is the one panel (`surface-inset`) and the channels are open rows split by hairlines, so dark and light carry the same weight.
+4. **Story (`story-scenes.ts`, `/about`):** every chapter opens with one stretch of the hill, each higher than the last: the year without a job is the flat shoulder, today is the summit, and the last chapter goes back down to rope up with someone who starts. The photos keep their paper prints.
 
-The flag is the only ochre in each scene.
+The flag is the only ochre in each scene. The hill uses the four `hill-*` greens, with their own values on light; green never leaves these drawings.
 
 ## Pixel Texture
 
@@ -98,15 +107,16 @@ Corners follow a restrained, concentric precision scale — never `rounded-full`
 - **`rounded-md` (6px):** Compact metadata tags (tech stack chips, language badges, `<kbd>` keys, inline command tokens, code copy buttons).
 - **`rounded-full` (9999px):** Reserved strictly for circular 6px–8px status dots.
 
-## Photo Prints
+## Story Photos
 
-- The `/about` story mounts its photos on paper (`print`, `print-accent`, `on-print` tokens; `rounded-lg` paper, `rounded-xs` photo) with the caption on the margin and a static tilt of 2–3 degrees.
-- One photo is a loose print. Two photos after the same paragraph overlap as then and now, the newer one on `print-accent`.
+- The `/about` story shows its photos straight, with no frame, and `pixel-corners` (the stepped corners of the app icon), so they sit on the same grid as the pixel scenes. The caption goes below in secondary text.
+- One photo fills the reading column. Two photos after the same paragraph go side by side as then and now, stacked on mobile.
 - This treatment is only for personal memories; project and product media keep `MediaPlate`.
 
 ## Border Discipline
 
 - Major sections separate with a single top `border-t border-rule` on `<section>`.
+- Every one-line field is 44px tall, like an `md` button. Forms use `Field`; lists use `SearchField`, full width, with its `FilterList` on the next line. Never write a field by hand.
 - Form fields and search boxes use `border-field`, the only border with 3:1 contrast on every surface (WCAG 1.4.11). `rule` and `rule-strong` are decorative.
 - `SectionHeader` sits cleanly in whitespace without a redundant horizontal rule beneath it.
 - Internal pages open with `PageHeader`: a link one level up, optional metadata, the title, and the lead stacked below it, all on the content's left edge (column 2 on desktop) and without a section number.
@@ -118,17 +128,20 @@ Corners follow a restrained, concentric precision scale — never `rounded-full`
 
 ## Typography Scale
 
-One typeface for everything: `Geist Pixel` (`GeistPixel`, `--font-geist-pixel`), loaded on `<html>` in `src/app/[locale]/layout.tsx` and `src/app/global-not-found.tsx`. It is the only typeface of the Eskala family, so do not add another one:
-- **`--font-sans`** is the single source, inherited from `<body>`. `--font-mono` only points at it, so Tailwind and the browser do not bring another typeface into `<pre>`, `<code>`, and `<kbd>`.
-- It ships one weight and `font-synthesis: none` blocks a fake bold, so hierarchy comes from size and color: `text` for titles and emphasis, `text-secondary` for copy, `text-dim` for metadata. Keep copy at `body` size or larger and never go below `micro`.
-- Share images load the static `assets/geist-pixel-square.ttf` through `loadOgFonts()`, because Satori reads neither woff2 nor variable fonts. Emails keep a system font: mail clients do not load web fonts.
+Three typefaces of one family, loaded on `<html>` through `fontVariables` (`src/shared/lib/fonts.ts`). Do not add another one. The rule: **Pixel to look at, Sans to read, Mono for what gets typed or copied.**
+- **`--font-pixel`** (Geist Pixel): titles and standout figures, always through `u-wide` or a prose `h2`, and only from 24px up. It ships one weight and blurs when small.
+- **`--font-sans`** (Geist): everything else, inherited from `<body>`: copy, `h3` titles, buttons, forms, metadata. Weights 400, 500 and 600.
+- **`--font-mono`** (Geist Mono): commands, code and keys. `<pre>`, `<code>`, and `<kbd>` take it on their own; use `font-mono` elsewhere.
+- Color still carries hierarchy: `text` for titles and emphasis, `text-secondary` for copy, `text-dim` for metadata. Keep copy at `body` size or larger and never go below `micro`.
+- Share images follow the same rule with the static `.ttf` files in `assets/`, loaded through `loadOgFonts()`, because Satori reads neither woff2 nor variable fonts. Emails keep a system font: mail clients do not load web fonts.
+- PDF resources follow the same rule, with Geist Pixel from 12pt.
 
 | Token | Fluid CSS size | Role |
 | --- | --- | --- |
 | `display` | `clamp(2.5rem, 6vw, 5.5rem)` | Closing Contact headline |
 | `h1` | `clamp(2rem, 1.5rem + 3vw, 4.5rem)` | Section headings (`SectionHeader`) & internal page `<h1>` (`PageHeader`) |
 | `group` | `clamp(1.75rem, 1.35rem + 1.6vw, 3rem)` | Company names and the standout figure in Experience, article titles |
-| `h2` | `clamp(1.375rem, 2.2vw, 2rem)` | Card titles across Services, Experience, Projects & Process, prose `<h2>` |
+| `h2` | `clamp(1.5rem, 2.2vw, 2rem)` | Card titles across Services, Experience, Projects & Process, prose and cheatsheet `<h2>` |
 | `h3` | `clamp(1.125rem, 1.45vw, 1.375rem)` | Row titles, resource and article titles in lists, tabs, FAQ questions, metric figures |
 | `lead` | `clamp(1.0625rem, 1.5vw, 1.4375rem)` | Section leads & taglines |
 | `body` | `clamp(1rem, 1.1vw, 1.0625rem)` | Standard paragraphs & inputs |
@@ -162,5 +175,5 @@ Icons follow the label (16px in `md`, 14px in `sm`). Only the previous chevron, 
 ## Icons & Motion
 
 - **Icons:** Lucide React with rounded default strokes (`strokeWidth={1.75}`), harmonized with the rounded surfaces. The Eskala brand files remain separate.
-- **Logo:** the Peldaños steps are the E of "Eskala". It is a drawn file (`public/brand/eskala-logo-{dark,light}.svg`), never live text or shapes written in a component, and it renders at whole multiples of its 82×19 grid. The hero and the home share image show it large, in place of the typed name: never set the symbol next to "Eskala" in text, because it reads as two Es. Small square spots (favicon, app icon, avatar) use the symbol alone. Product names are always written in full ("Eskala Cash").
+- **Logo:** the Peldaños steps are the E of "Eskala". It is a drawn file (`public/brand/eskala-logo-{dark,light}.svg`), never live text or shapes written in a component, and it renders at whole multiples of its 82×19 grid. The hero and the home share image show it large, in place of the typed name: never set the symbol next to "Eskala" in text, because it reads as two Es. Small square spots (favicon, app icon, avatar) use the symbol alone: 8×2 steps, each 1 right and 4 up (the same slope as the E), on a tile with stepped pixel corners. Product names are always written in full ("Eskala Cash").
 - **Motion:** Framer Motion (`LazyMotion` + `domAnimation` + `MotionConfig reducedMotion="user"`), native scrolling, `cubic-bezier(0.22, 1, 0.36, 1)` curve, non-overlapping `<Reveal>` and `<MediaReveal>` entrances, and `useModalDialog` scroll locking. The steps rising in the hero and in Process are the only authored entrances; everything else uses the quiet reveals. No looping motion, pointer spotlights, or cards that grow on hover.

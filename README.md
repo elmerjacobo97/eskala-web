@@ -18,7 +18,7 @@ Bilingual portfolio for Elmer Jacobo, a freelance full-stack developer based in 
 
 - Spanish and English routes at `/es` and `/en`
 - Localized metadata, canonical URLs, hreflang, Open Graph, Twitter cards, sitemap, and robots rules
-- Custom EJ SVG favicon at `src/app/icon.svg`
+- Eskala pixel favicon at `src/app/icon.svg`
 - JSON-LD for the person, professional service, and service catalog
 - Conversion events for contact, booking, LinkedIn, WhatsApp, and project links
 - Global security headers and a web app manifest

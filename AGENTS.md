@@ -24,6 +24,7 @@
 - `src/shared/` owns reusable layout, motion, UI, internationalization, and infrastructure. It never imports features. `PageHeader` (back link, `h1`, lead) opens every internal page; `SectionHeader` is only for home sections.
 - Buttons and button-like links always use `buttonClasses`, `Button`, or `ArrowLink` (`src/shared/components/ui/`): tones `action`, `strong`, `soft` and `ghost` (icon controls only), three sizes, no outlined or text-only buttons, no hand-written button styles.
 - Use direct imports through `@/features/...` and `@/shared/...`; `@/*` resolves to `src/*`. Use `kebab-case` filenames except Next.js reserved names. Create directories only for real code.
+- `brand/` holds the logos and social images to upload by hand (`brand/README.md`); it is not published. Regenerate the images with `node brand/generate-social.mjs`, never edit a PNG.
 - Keep `public/`, `content/`, environment files, and tool configuration at the project root. Use only `src/app/`: a root `app/` directory takes precedence even when empty.
 
 ## Motion And Styling
@@ -33,7 +34,7 @@
 - Read the reduced-motion preference in components with `useReducedMotion` from `src/shared/lib/use-reduced-motion.ts`, never the one from `framer-motion`: that one breaks hydration when the render output depends on it.
 - Scrolling is 100% native (no scroll-jacking wrapper). Modal `<dialog>` elements synchronize with `useModalDialog` (`src/shared/lib/use-modal-dialog.ts`) for open/close state and ref-counted background scroll locking.
 - Internal links use `TransitionLink` (`src/shared/components/motion/transition-link.tsx`) for instant route navigation and native smooth scrolling on same-document `#hash` anchors (respecting `prefers-reduced-motion`).
-- Tailwind v4 tokens and custom utilities live in `src/app/globals.css`. Keep `@theme static`, use semantic color aliases, and keep the `GeistPixel.variable` class (from `geist/font/pixel/variable`, `--font-geist-pixel`) on `<html>`.
+- Tailwind v4 tokens and custom utilities live in `src/app/globals.css`. Keep `@theme static`, use semantic color aliases, and keep the `fontVariables` class (`src/shared/lib/fonts.ts`: Geist Pixel, Sans and Mono) on `<html>`. Pixel is for titles from 24px (`u-wide`), Sans for reading, Mono for commands and code.
 - `DESIGN.md` documents the implemented visual tokens and interaction rules; consult it before changing frontend styling.
 
 ## Analytics And Consent
