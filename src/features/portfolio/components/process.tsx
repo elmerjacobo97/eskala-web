@@ -58,8 +58,13 @@ export function Process({
 						return (
 							<li
 								key={step.code}
-								style={{ "--step": index } as CSSProperties}
-								className="overflow-hidden lg:min-h-[calc(28.5rem+3.5rem*var(--step))] lg:[&>div]:min-h-[inherit]"
+								style={
+									{
+										"--step": index,
+										"--steps-left": processSteps.length - 1 - index,
+									} as CSSProperties
+								}
+								className="overflow-hidden max-md:mx-[calc(0.75rem*var(--steps-left))] lg:min-h-[calc(28.5rem+3.5rem*var(--step))] lg:[&>div]:min-h-[inherit]"
 							>
 								<m.div
 									data-reveal=""
