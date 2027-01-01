@@ -7,7 +7,7 @@ import { Pill } from "@/shared/components/ui/pill";
 import { PixelScene } from "@/shared/components/ui/pixel-scene";
 import type { Dictionary } from "@/shared/i18n/dictionary";
 import { whatsappUrl } from "@/shared/lib/whatsapp";
-import { CLIMB_COLUMNS, climbScene } from "../data/climb-scene";
+import { CLIMB_FRAME, climbScene } from "../data/climb-scene";
 
 export function Hero({
 	dict,
@@ -86,8 +86,8 @@ export function Hero({
 					variant="hero"
 					className="order-3 col-span-12 mt-12 lg:order-none lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:self-end"
 				>
-					{/* The range spills past the grid and the section clips it at the screen edge. */}
-					<PixelScene rows={climbScene} columns={CLIMB_COLUMNS} />
+					{/* The hill spills past the grid and the section clips it at the screen edge. */}
+					<PixelScene rows={climbScene} {...CLIMB_FRAME} />
 				</Reveal>
 			</div>
 

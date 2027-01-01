@@ -5,7 +5,7 @@ import { defaultLocale, hasLocale, locales } from '@/shared/i18n/config'
 import { getDictionary } from '@/shared/i18n/get-dictionary'
 import { OgLogo } from '../_components/og-logo'
 import { OG_COLORS } from '../_components/og-colors'
-import { loadOgFonts, OG_FONT_FAMILY } from '../_components/og-fonts'
+import { loadOgFonts, OG_PIXEL, OG_SANS } from '../_components/og-fonts'
 
 export const alt = `${site.brand} by ${site.shortName}, My story`
 export const size = { width: 1200, height: 630 }
@@ -44,7 +44,7 @@ export default async function OpengraphImage({
           backgroundColor: OG_COLORS.canvas,
           color: OG_COLORS.text,
           padding: 72,
-          fontFamily: OG_FONT_FAMILY,
+          fontFamily: OG_SANS,
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -60,7 +60,7 @@ export default async function OpengraphImage({
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontSize: 132, lineHeight: 0.9 }}>
+          <div style={{ fontFamily: OG_PIXEL, fontSize: 132, lineHeight: 0.9 }}>
             {dict.story.title}
           </div>
           <div style={{ fontSize: 40, marginTop: 16, color: OG_COLORS.textSecondary }}>

@@ -5,4 +5,8 @@ export const OG_COLORS = {
   textSecondary: '#B3B0A7',
   textMuted: '#8F8C84',
   accent: '#F4B740',
+  hillShade: '#2B3320',
+  hill: '#46532E',
+  hillLight: '#6F7F3E',
+  hillTree: '#1E2618',
 } as const

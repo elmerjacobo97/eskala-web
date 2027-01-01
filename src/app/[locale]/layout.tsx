@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { GeistPixel } from "geist/font/pixel/variable";
 import "../globals.css";
 
 import { getDictionary } from "@/shared/i18n/get-dictionary";
 import { defaultLocale, hasLocale, locales, localeTag } from "@/shared/i18n/config";
+import { fontVariables } from "@/shared/lib/fonts";
 import { site } from "@/shared/lib/site";
 import { buildAlternates } from "@/shared/lib/seo";
 import { MotionProvider } from "@/shared/components/motion/motion-provider";
@@ -84,13 +84,9 @@ export default async function RootLayout({
 	const locale = hasLocale(requestedLocale) ? requestedLocale : defaultLocale;
 
 	return (
-		// The font variable MUST sit on <html>. `--font-sans` is declared at
-		// `:root`, and custom-property substitution happens where the property is
-		// declared — putting it on <body> makes `var(--font-geist-pixel)` resolve
-		// to the guaranteed-invalid value and the whole type system falls back.
 		<html
 			lang={localeTag[locale]}
-			className={GeistPixel.variable}
+			className={fontVariables}
 			// Extensions (LanguageTool, Grammarly…) stamp attributes on <html> before
 			// React hydrates. Suppressing here covers only this element.
 			suppressHydrationWarning

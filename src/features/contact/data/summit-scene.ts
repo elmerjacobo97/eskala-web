@@ -1,45 +1,42 @@
-import type { PixelRows } from "@/shared/components/ui/pixel-scene";
+import {
+	CHEERING,
+	createHill,
+	isDithered,
+	plantFlag,
+	STANDING,
+	type HillFrame,
+} from "@/shared/lib/la-botica";
+import { EMPTY_PIXEL } from "@/shared/lib/pixel-paths";
+
+const FRAME: HillFrame = {
+	columns: 240,
+	rows: 62,
+	summitColumn: 198,
+	summitRow: 14,
+	scale: 0.1,
+	stretch: 0.75,
+};
+
+/** Rows where the hill dissolves into the section below. */
+const FADE = { start: 30, end: 58 };
+
+function drawSummit() {
+	const hill = createHill(FRAME);
+	for (let column = 0; column < FRAME.columns; column++) {
+		const ridge = hill.ridgeRow(column);
+		for (let row = FADE.start; row < FRAME.rows; row++) {
+			if (row === ridge || hill.pixelAt(column, row) === EMPTY_PIXEL) continue;
+			const progress = (row - FADE.start) / (FADE.end - FADE.start);
+			if (isDithered(column + 2, row + 1, progress)) hill.paint(column, row, "s");
+		}
+	}
+	plantFlag(hill, FRAME);
+	for (const [figure, distance] of [[STANDING, 19], [CHEERING, 9]] as const) {
+		const column = FRAME.summitColumn - distance;
+		hill.stand(figure, column, hill.ridgeRow(column + 2));
+	}
+	return hill.toRows();
+}
 
 /** The end of the climb that the hero starts: both people at the flag. `s` joins the section below. */
-export const summitScene: PixelRows = [
-	"................................................................................................................................................................................................................................................",
-	"................................................................................................................................................................................................................................................",
-	"................................................................................................................................................................................................................................................",
-	"................................................................................................................................................................................................................................................",
-	"................................................................................................................................................................................................................................................",
-	"................................................................................................................................................................................................................................................",
-	".........................................................................................................................................................................................c....c.................................................",
-	"...................................................................................................................................................................................cc....c.cc.c...coooooo.......................................",
-	"...................................................................................................................................................................................cc....c.cc.c...coooooooo.....................................",
-	".................................................................................................................................................................................bccc.....cccc....cooooooooo....................................",
-	".................................................................................................................................................................................bcccc.....ccb....coooooooo.....................................",
-	".................................................................................................................................................................................bccc.c....ccb....coooooo.......................................",
-	".................................................................................................................................................................................bccc......ccb....c.............................................",
-	"..................................................................................................................................................................................ccc......ccc....c.............................................",
-	"..................................................................................................................................................................................c.c......c.c....c.............................................",
-	"..................................................................................................................................................................................c.c......c.c....c.............................................",
-	".................................................................................................................................................................................cc.cc....cc.cc...c.............................................",
-	"............................................................................................................................................................................ccccccccccccccccccccccccccccccccc...................................",
-	"..........................................................................................................................................................................ccssssssssssssssssssssssssssssssssscc.................................",
-	".........................................................................................................................................................................csssssssssssssssssssssssssssssssssssssc................................",
-	".......................................................................................................................................................................bbsssssssssssssssssssssssssssssssssssssssc...............................",
-	"......................................................................................................................................................................bssssssssssssssssssssssssssssssssssssssssssb..............................",
-	"....................................................................................................................................................................bbssssssssssssssssssssssssssssssssssssssssssssbb............................",
-	"..................................................................................................................................................................bbssssssssssssssssssssssssssssssssssssssssssssssssbb..........................",
-	".................................................................................................................................................................bssssssssssssssssssssssssssssssssssssssssssssssssssssbbbb......................",
-	"......................................................................................................................................................bbbb.....bbsssssssssssssssssssssssssssssssssssssssssssssssssssssssssbbb...................",
-	".....................................bbbb..........................................................................................................bbbssssbbbbbssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssbb.................",
-	"...................................bbssssbbb......................................................................................................bssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssbb...............",
-	".................................bbsssssssssbbbbbbbbbbbbbbbbbb.................................................................................bbbsssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssbb.............",
-	"...............................bbsssssssssssssssssssssssssssssbbb.............................................................................bssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssb............",
-	"............................bbbssssssssssssssssssssssssssssssssssbbb....................bbbb...............................................bbbssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssbb..........",
-	"...........bbbb...........bbssssssssssssssssssssssssssssssssssssssssbb.............bbbbbssssbbb.........................bbbbb.............bsssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssbb........",
-	"......bbbbbssssbbbbb....bbssssssssssssssssssssssssssssssssssssssssssssbbb....bbbbbbssssssssssssbbb..................bbbbsssssbbbbbbb...bbbssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssbbb.....",
-	"...bbbssssssssssssssbbbbsssssssssssssssssssssssssssssssssssssssssssssssssbbbbsssssssssssssssssssssbb...........bbbbbssssssssssssssssbbbssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssbbb..",
-	"bbbsssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssbbb....bbbbsssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssbb",
-	"sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssbbbbsssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
-	"ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
-	"ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
-	"ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
-	"ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
-];
+export const summitScene = drawSummit();

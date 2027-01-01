@@ -10,7 +10,7 @@ import {
 } from "@/features/portfolio/data/resources";
 import { OgLogo } from "../../_components/og-logo";
 import { OG_COLORS } from "../../_components/og-colors";
-import { loadOgFonts, OG_FONT_FAMILY } from "../../_components/og-fonts";
+import { loadOgFonts, OG_PIXEL, OG_SANS } from "../../_components/og-fonts";
 
 export const alt = `${site.brand} — Resource`;
 export const size = { width: 1200, height: 630 };
@@ -62,7 +62,7 @@ export default async function OpengraphImage({
 					backgroundColor: OG_COLORS.canvas,
 					color: OG_COLORS.text,
 					padding: 72,
-					fontFamily: OG_FONT_FAMILY,
+					fontFamily: OG_SANS,
 				}}
 			>
 				<div
@@ -92,6 +92,7 @@ export default async function OpengraphImage({
 				<div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
 					<div
 						style={{
+							fontFamily: OG_PIXEL,
 							fontSize: titleSize,
 							lineHeight: 1.04,
 							color: OG_COLORS.text,
