@@ -85,7 +85,7 @@ Aim for 2 pages, two columns each. Start from this skeleton; `opencode-cheatshee
 | `.page.snug`, `.page.dense` | Tighter rows, or the smallest readable scale, for a page that overflows |
 | `.page.wide-right` | A wider second column when only that one overflows |
 
-The style comes from `DESIGN.md`: Geist Pixel as the only typeface (one weight, sentence case: hierarchy comes from size and color), the Ocre palette (ink, chalk, ochre), square corners, hairline rules. The header carries the real Eskala logo file (placed by `cheatsheet.css` over the last `<span>`; never redraw it); the footer carries `eskala.dev · por Elmer Jacobo`. Geist Pixel is proportional, so align columns inside `pre` with tabs, never with spaces. Use only the static font in `content/resources/fonts/`: the variable one makes each PDF about 5 MB. Add a class to `cheatsheet.css` only when no component fits, and re-render the other resources afterwards because they share it.
+The style comes from `DESIGN.md`: Geist Pixel for the title, section headings and step numbers, Geist Sans for everything people read, Geist Mono for commands and code (all sentence case), the Ocre palette (ink, chalk, ochre), square corners, hairline rules. The header carries the real Eskala logo file (placed by `cheatsheet.css` over the last `<span>`; never redraw it); the footer carries `eskala.dev · por Elmer Jacobo`. Align columns inside `pre` with spaces, never with tabs: Geist Mono is monospaced. Use only the static fonts in `content/resources/fonts/`: the variable one makes each PDF about 5 MB. Add a class to `cheatsheet.css` only when no component fits, and re-render the other resources afterwards because they share it.
 
 ## Render and check
 

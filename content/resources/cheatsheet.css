@@ -1,13 +1,20 @@
 /* Shared styles for the PDF cheatsheets. Tokens follow DESIGN.md. */
 /* The static file, never the variable one: Chrome turns a variable font into drawings and the PDF grows from 70 KB to 5 MB. */
 @font-face { font-family: "Geist Pixel"; src: url("fonts/geist-pixel-square.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Geist"; src: url("fonts/geist-sans-regular.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Geist"; src: url("fonts/geist-sans-medium.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "Geist Mono"; src: url("fonts/geist-mono-regular.woff2") format("woff2"); font-weight: 400; }
 @page { size: A4; margin: 0; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 :root { --ink: #131312; --paper: #fdfcfa; --rule: #dedbd3; --muted: #6b675f; --accent: #f4b740; --accent-ink: #8a5a00; --copy: #45423b; --tint: #e4e0d5; --chalk: #f0eee8; --soft: #b3b0a7; }
 html { font-synthesis: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { text-rendering: geometricPrecision; font-family: "Geist Pixel", monospace; color: var(--ink); background: var(--paper); font-size: 8pt; line-height: 1.32; }
+body { text-rendering: geometricPrecision; font-family: "Geist", sans-serif; color: var(--ink); background: var(--paper); font-size: 8pt; line-height: 1.32; }
 .page { width: 210mm; height: 297mm; overflow: hidden; display: flex; flex-direction: column; break-after: page; }
-code, pre { font-family: inherit; }
+/* Pixel for titles, Sans for reading, Mono for anything typed in a terminal. */
+.hero h1, h2, .step > i { font-family: "Geist Pixel", monospace; }
+.key, code, pre { font-family: "Geist Mono", monospace; }
+.key.text { font-family: inherit; font-weight: 500; }
+h3, b, .tip b, .step b { font-weight: 500; }
 
 .hero { background: var(--ink); color: var(--chalk); padding: 8mm 12mm 6mm; }
 .hero .top, .strip, footer { display: flex; justify-content: space-between; align-items: center; font-size: 8pt; }
@@ -22,26 +29,26 @@ code, pre { font-family: inherit; }
 
 h2 { display: flex; align-items: baseline; gap: 3mm; border-top: 1.6pt solid var(--ink); padding: 1.6mm 0 0.8mm; font-size: 13pt; font-weight: 400; }
 h2 i { font-style: normal; font-size: 9pt; color: var(--accent-ink); }
-h3 { margin: 1.8mm 0 0.3mm; font-size: 9pt; font-weight: 400; color: var(--accent-ink); }
+h3 { margin: 1.8mm 0 0.3mm; font-size: 9pt; color: var(--accent-ink); }
 
-.row { display: grid; grid-template-columns: 28mm 1fr; gap: 2.4mm; align-items: baseline; padding: 0.7mm 0; border-bottom: 0.5pt solid var(--rule); color: var(--copy); }
+.row { display: grid; grid-template-columns: 31mm 1fr; gap: 2.4mm; align-items: baseline; padding: 0.7mm 0; border-bottom: 0.5pt solid var(--rule); color: var(--copy); }
 .row.wide { grid-template-columns: 1fr; gap: 0.4mm; }
-.key { justify-self: start; font-size: 8pt; color: var(--ink); background: var(--tint); padding: 0.3mm 1.2mm; }
+.key { justify-self: start; font-size: 7.6pt; color: var(--ink); background: var(--tint); padding: 0.3mm 1.2mm; }
 .key.text { background: none; padding: 0; font-size: 8.6pt; }
-code { font-size: 1em; color: var(--ink); background: var(--tint); padding: 0 0.7mm; }
+code { white-space: nowrap; font-size: 0.93em; color: var(--ink); background: var(--tint); padding: 0 0.7mm; }
 .alias { color: var(--muted); }
 .fine { margin-top: 1.2mm; font-size: 7.6pt; color: var(--muted); }
 
 .col > section + .tip { margin-top: auto; }
 .tip { background: var(--ink); color: var(--chalk); padding: 3mm 3.4mm; }
 .tip small { display: block; font-size: 7.6pt; color: var(--accent); }
-.tip b { display: block; margin: 1.2mm 0 1mm; font-size: 10.5pt; font-weight: 400; }
+.tip b { display: block; margin: 1.2mm 0 1mm; font-size: 10.5pt; }
 .tip p { color: var(--soft); }
 .tip code { background: #252522; color: var(--accent); }
 
 .step { color: var(--copy); display: grid; grid-template-columns: 11mm 1fr; gap: 3mm; padding: 1.6mm 0; border-bottom: 0.5pt solid var(--rule); }
 .step > i { font-style: normal; font-size: 20pt; line-height: 1; color: var(--accent-ink); }
-.step b { display: block; font-size: 10.5pt; font-weight: 400; color: var(--ink); }
+.step b { display: block; font-size: 10.5pt; color: var(--ink); }
 .step .keys { margin-top: 1.4mm; display: flex; gap: 1.4mm; flex-wrap: wrap; }
 
 footer { margin: 0 12mm; padding: 3mm 0 5mm; border-top: 0.5pt solid var(--rule); color: var(--muted); margin-top: 3mm; }
@@ -52,7 +59,8 @@ footer a { color: var(--ink); text-decoration: none; }
 
 /* Shorter guides get a larger scale. */
 .roomy { font-size: 8.6pt; }
-.roomy .key { font-size: 8.4pt; }
+.roomy .row:not(.wide) { grid-template-columns: 34.5mm 1fr; }
+.roomy .key { font-size: 8.1pt; }
 .roomy .key.text { font-size: 9.2pt; }
 .roomy .row { padding: 1mm 0; }
 .roomy .fine { font-size: 8pt; }
@@ -60,7 +68,8 @@ footer a { color: var(--ink); text-decoration: none; }
 
 /* Short guides: larger text and more air, so a page never looks half empty. */
 .airy { font-size: 9.6pt; }
-.airy .key { font-size: 9.2pt; }
+.airy .row:not(.wide) { grid-template-columns: 36mm 1fr; }
+.airy .key { font-size: 8.9pt; }
 .airy .key.text { font-size: 10pt; }
 .airy .row { padding: 1.7mm 0; }
 .airy pre { font-size: 9pt; }
@@ -89,7 +98,7 @@ footer a { color: var(--ink); text-decoration: none; }
 .dense h2 { font-size: 12pt; padding: 1.3mm 0 0.5mm; }
 
 /* Code sample block. */
-pre { background: var(--ink); color: var(--chalk); padding: 3mm 3.4mm; margin: 1.2mm 0; font-size: 7.6pt; line-height: 1.5; white-space: pre; tab-size: 16mm; } /* the font is proportional: align columns with tabs, never with spaces */
+pre { background: var(--ink); color: var(--chalk); padding: 3mm 3.4mm; margin: 1.2mm 0; font-size: 7.6pt; line-height: 1.5; white-space: pre; tab-size: 16mm; }
 pre i { font-style: normal; color: var(--accent); }
 .hero .facts { margin-top: 3mm; display: flex; gap: 2mm; font-size: 7.6pt; }
 .hero .facts span { border: 0.6pt solid #4c4b45; padding: 1mm 2mm; }

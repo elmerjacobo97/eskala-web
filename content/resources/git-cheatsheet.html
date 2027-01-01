@@ -59,7 +59,7 @@
 </section>
 <div class="tip"><small>Regla de oro</small><b>Si hiciste commit, casi seguro se recupera</b><p>Lo que nunca llegó a un commit o a un stash no vuelve con <code>reflog</code>.</p></div>
 </div></div><footer><span>Git · Cheatsheet</span><span><a href="https://eskala.dev">eskala.dev</a> · por Elmer Jacobo · 1 / 2</span></footer></div>
-<div class="page dense"><div class="strip"><span>[ Git ]</span><span>Eskala</span></div>
+<div class="page"><div class="strip"><span>[ Git ]</span><span>Eskala</span></div>
 <div class="cols"><div class="col">
 <section><h2><i>09</i>Commit en la rama equivocada</h2>
 <h3>La rama correcta no existe</h3>
@@ -117,8 +117,8 @@ git commit -m "chore: stop tracking .env"</pre>
 <div class="row wide"><span class="key">git log -S "texto" --oneline</span><span>Commits que añadieron o quitaron ese texto</span></div>
 <div class="row wide"><span class="key">git blame -L 10,20 archivo</span><span>Quién tocó esas líneas</span></div>
 <pre>git bisect start
-git bisect <i>bad</i>	# hoy falla
-git bisect <i>good</i> &lt;hash&gt;	# aquí funcionaba
+git bisect <i>bad</i>          # hoy falla
+git bisect <i>good</i> &lt;hash&gt;  # aquí funcionaba
 # prueba, marca good o bad, y repite
 git bisect reset</pre>
 </section>

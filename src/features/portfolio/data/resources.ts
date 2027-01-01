@@ -67,7 +67,7 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["Security", "Code review", "AI Agents", "Checklist"],
 		file: "/resources/ai-code-review-checklist.pdf",
-		sizeKb: 54,
+		sizeKb: 82,
 		pages: 2,
 	},
 	{
@@ -84,7 +84,7 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["Production", "Backups", "Security", "Checklist"],
 		file: "/resources/production-launch-checklist.pdf",
-		sizeKb: 55,
+		sizeKb: 83,
 		pages: 2,
 	},
 	{
@@ -101,7 +101,7 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["CLI", "Slash commands", "Skills", "MCP"],
 		file: "/resources/claude-code-cheatsheet.pdf",
-		sizeKb: 68,
+		sizeKb: 95,
 		pages: 2,
 	},
 	{
@@ -118,7 +118,7 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["CLI", "Slash commands", "Agents", "Config"],
 		file: "/resources/opencode-cheatsheet.pdf",
-		sizeKb: 69,
+		sizeKb: 96,
 		pages: 2,
 	},
 	{
@@ -135,7 +135,7 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["PHP", "Artisan", "Eloquent", "Testing"],
 		file: "/resources/laravel-13-cheatsheet.pdf",
-		sizeKb: 70,
+		sizeKb: 99,
 		pages: 2,
 	},
 	{
@@ -152,7 +152,7 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["Hooks", "Actions", "Suspense", "View Transitions"],
 		file: "/resources/react-19-cheatsheet.pdf",
-		sizeKb: 75,
+		sizeKb: 102,
 		pages: 2,
 	},
 	{
@@ -169,7 +169,7 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["App Router", "Cache Components", "Server Actions", "Turbopack"],
 		file: "/resources/nextjs-16-cheatsheet.pdf",
-		sizeKb: 76,
+		sizeKb: 104,
 		pages: 2,
 	},
 	{
@@ -186,7 +186,7 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["Utilities", "Responsive", "Theme", "v4"],
 		file: "/resources/tailwind-4-cheatsheet.pdf",
-		sizeKb: 82,
+		sizeKb: 110,
 		pages: 2,
 	},
 	{
@@ -203,7 +203,7 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["Types", "Generics", "tsconfig", "Utility types"],
 		file: "/resources/typescript-7-cheatsheet.pdf",
-		sizeKb: 76,
+		sizeKb: 104,
 		pages: 2,
 	},
 	{
@@ -220,7 +220,7 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["macOS", "CLI", "Disk cleanup", "Open source"],
 		file: "/resources/sweep-cheatsheet.pdf",
-		sizeKb: 99,
+		sizeKb: 130,
 		pages: 2,
 	},
 	{
@@ -237,7 +237,7 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["Git", "CLI", "Cheatsheet"],
 		file: "/resources/git-cheatsheet.pdf",
-		sizeKb: 73,
+		sizeKb: 101,
 		pages: 2,
 	},
 	{
@@ -254,7 +254,7 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["Docker", "Compose", "Dockerfile", "CLI"],
 		file: "/resources/docker-cheatsheet.pdf",
-		sizeKb: 73,
+		sizeKb: 101,
 		pages: 2,
 	},
 	{
@@ -271,7 +271,7 @@ export const resources: readonly Resource[] = [
 		},
 		tags: ["Dart", "CLI", "Widget Previews", "Wasm"],
 		file: "/resources/flutter-3-cheatsheet.pdf",
-		sizeKb: 81,
+		sizeKb: 112,
 		pages: 2,
 	},
 ];

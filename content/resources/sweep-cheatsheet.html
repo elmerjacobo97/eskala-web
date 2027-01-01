@@ -16,10 +16,10 @@
 <div class="row wide"><span class="key">sweep scan ~ --depth 1</span><span>Qué ocupa más en una carpeta</span></div>
 <div class="row wide"><span class="key">sweep apps --unused-days 90</span><span>Apps sin uso hace 90 días, con su peso y datos</span></div>
 </section>
-<pre>$ sweep stats	# <i>ejemplo, resumido</i>
-12.4 GB	review	~/.cache		dot-cache
-6.4 GB	<i>safe</i>	Gradle cache	gradle-cache
-3.5 GB	<i>safe</i>	App caches		user-caches
+<pre>$ sweep stats  # <i>ejemplo, resumido</i>
+12.4 GB  review  ~/.cache      dot-cache
+ 6.4 GB  <i>safe</i>    Gradle cache  gradle-cache
+ 3.5 GB  <i>safe</i>    App caches    user-caches
  <i>Safe to clean 10.4 GB · Needs review 18.5 GB</i></pre>
 <section><h2><i>03</i>Explorar y elegir en pantalla</h2>
 <p class="fine">En <code>sweep</code> (<code>Tab</code>/<code>1</code>–<code>6</code> pestañas, <code>r</code> refresca) o con <code>-i</code> en <code>scan</code>, <code>clean</code>, <code>uninstall</code>, <code>tools</code>, <code>prune</code>, <code>dupes</code>, <code>large</code>.</p>
@@ -38,8 +38,8 @@ older_than_days = 30</pre>
 </div>
 <div class="col">
 <section><h2><i>05</i>Limpiar</h2>
-<pre>$ sweep clean	# <i>solo muestra el plan</i>
-$ sweep clean <i>--apply</i>	# confirma y a la Papelera</pre>
+<pre>$ sweep clean          # <i>solo muestra el plan</i>
+$ sweep clean <i>--apply</i>  # confirma y a la Papelera</pre>
 <p class="fine">Sin <code>--apply</code> no se borra nada. Vacía la Papelera para recuperar el espacio.</p>
 <div class="row"><span class="key">sweep clean -i</span><span>Marca en pantalla qué limpiar (incluye <code>review</code>)</span></div>
 <div class="row wide"><span class="key">sweep clean --ids c-…,c-… --apply</span><span>Solo los elementos que elegiste del plan</span></div>

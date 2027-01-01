@@ -47,12 +47,12 @@ document.fonts.ready.then(() => {
       if (bottom > limit + 1) problems.push(`${where}: overflows by ${((bottom - limit) / mm).toFixed(1)}mm`);
       else free.push(`${where}: ${((limit - bottom) / mm).toFixed(1)}mm free`);
     });
-    page.querySelectorAll(".row:not(.wide) > .key:not(.text)").forEach((key) => {
+    page.querySelectorAll(".key:not(.text)").forEach((key) => {
       if (key.getClientRects().length && key.offsetHeight > parseFloat(getComputedStyle(key).fontSize) * 2.2)
-        problems.push(`page ${i + 1}: key wraps, make its row "wide": "${key.textContent}"`);
+        problems.push(`page ${i + 1}: key wraps, make its row "wide", shorten it or use a smaller scale: "${key.textContent}"`);
     });
   });
-  for (const font of ["Geist Pixel"])
+  for (const font of ["Geist Pixel", "Geist", "Geist Mono"])
     if (![...document.fonts].some((f) => f.family.replaceAll('"', "") === font && f.status === "loaded"))
       problems.push(`font not loaded: ${font}`);
   const out = document.createElement("pre");
