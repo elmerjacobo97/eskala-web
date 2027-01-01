@@ -177,7 +177,7 @@ const es = {
         id: "first-job",
         title: "Mi primer empleo",
         paragraphs: [
-          "En 2023 me contactó ABEHA, una empresa de México que buscaba un desarrollador React Native. Hice el proceso, pasé y entré en junio.",
+          "En 2023 postulé a ABEHA, una empresa de México que buscaba un desarrollador React Native. Había buscado en tantos sitios que ya no recuerdo cómo llegué a esa oferta. Hice el proceso, pasé y entré en junio.",
           "Con mi primer sueldo me compré un monitor. Los que tenía cuando estudiaba los había vendido, y la pantalla de mi Mac me quedaba chica.",
           "Los primeros días estaba nervioso. Había proyectos nuevos y otros que ya estaban en marcha, yo no dominaba Git y me daba miedo malograr algo. Fui ganando confianza a medida que me sentía más cómodo en la empresa.",
           "Ese primer empleo me cambió la vida.",

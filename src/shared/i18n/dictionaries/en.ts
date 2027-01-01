@@ -179,7 +179,7 @@ const en = {
         id: "first-job",
         title: "My first job",
         paragraphs: [
-          "In 2023 ABEHA, a company in Mexico that was looking for a React Native developer, contacted me. I went through the process, passed, and started in June.",
+          "In 2023 I applied to ABEHA, a company in Mexico that was looking for a React Native developer. I had searched in so many places that I no longer remember how I found that opening. I went through the process, passed, and started in June.",
           "With my first paycheck I bought a monitor. I had sold the ones I had when I was studying, and my Mac's screen was too small for me.",
           "I was nervous in those first days. Some projects were new and others were already up and running, I wasn't fluent in Git, and I was afraid of breaking something. My confidence grew as I felt more comfortable at the company.",
           "That first job changed my life.",
